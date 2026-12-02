@@ -591,7 +591,7 @@ Most pages need three: page title (h1), section (h2/h3) and card/panel (h4).
 
 | MUI variant | Size / line height | Weight | Use for |
 |---|---|---|---|
-| `h1` | 24 / 32px | 500 | Page title. One per page. |
+| `h1` | 24 / 32px | 500 | Page title. At most one per page (none on list pages, DG-07). |
 | `h2` | 20 / 28px | 500 | Main section, dialog title |
 | `h3` | 18 / 26px | 500 | Subsection |
 | `h4` | 16 / 24px | 500 | **Card title.** Every card, panel, drawer and title above a table, whatever its size |
@@ -626,7 +626,7 @@ Labels in form fields (`TextField`, `Select`, `Autocomplete`) follow the compone
 | TYP-02 🔧 | Weights 400 and 500 only. Never `bold`, 300, 600 or 700. | Adopted |
 | TYP-03 🔧 | Three text colours only: `text.primary`, `text.secondary`, `text.disabled`. Error and success: `error.main` / `success.main`. No custom greys (`#666`, `#777`). | Adopted |
 | TYP-04 | Look and level are two things: `<Typography variant="h4" component="h2">`. Do not skip levels in HTML (h1 → h4). | Adopted |
-| TYP-05 | One `h1` per page. | Adopted |
+| TYP-05 | At most one `h1` per page. List pages have none when the breadcrumbs and/or tabs name the list (DG-07). | Adopted |
 | TYP-06 | Every card, drawer and table title is `h4` (16px / 500). | Adopted |
 | TYP-07 | Sentence case in buttons, titles and column headers ("Save changes"). Never UPPERCASE or Title Case. | Adopted |
 | TYP-08 | Button text has weight 400, as in the production theme (`Button.ts`). | Adopted |
@@ -651,7 +651,7 @@ Changes go into `tokens.json`, `theme/theme.ts` and this file in the same commit
 ## Check before PR
 
 - [ ] No `fontSize`/`fontWeight`/`lineHeight` or grey hex in `sx`/CSS
-- [ ] One `h1`; card, drawer and table titles are `h4`
+- [ ] At most one `h1` (none on list pages); card, drawer and table titles are `h4`
 - [ ] No skipped heading levels
 - [ ] Sentence case
 
@@ -855,7 +855,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-04 | No pagination controls. The count is shown in the footer on the right: "78 users", with a filter "2 of 78 users" (`CountFooter`). | Adopted |
 | DG-05 | Use the built-in column menu (⋮ in the column header) and filter panel. No custom filter fields above the table. Search is the toolbar's quick filter (DG-15). | Adopted |
 | DG-06 | A DataGrid in a card has no border of its own: the card is the frame (`gridInCardSx`). | Adopted |
-| DG-07 | No title in the table card when the page title or a tab already names the list; the toolbar is the top of the card. When a title is needed (several tables on one page): `<Typography variant="h4">` above the toolbar. | Proposed |
+| DG-07 | A list page has no page title (`h1`) and no card title when the breadcrumbs and/or tabs already name the list; the toolbar is the top of the card. When a title is needed (several tables on one page): `<Typography variant="h4">` above the toolbar. | Adopted |
 | DG-08 | Empty cells: `–` in `text.secondary` (EMP-01). | Adopted |
 | DG-09 | An empty table and an empty search each have their own specific text via `localeText` (see [states](states.md)). | Adopted |
 | DG-10 | Loading: `loading` on the DataGrid with `slotProps={{ loadingOverlay: { variant: 'skeleton', noRowsVariant: 'skeleton' } }}`. | Proposed (source: WIP draft) |
@@ -1409,16 +1409,14 @@ Principle: the same kind of screen looks the same everywhere. Pick the pattern f
 Use when the main content is a list of things the user searches and opens (users, cases, price models).
 
 1. Breadcrumbs (BRC-01).
-2. Page title `h1` (TYP-05). The main action is not here but in the table toolbar (DG-15).
-3. Tabs (`<Tabs>`) if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.
-4. One card with the DataGrid. Its toolbar is inside the card, above the column headers (DG-15): quick filters on the left; the add action ("New case", text button with +), Columns, Filters, Density, Export, Search and ⋮ on the right.
-5. No search field, main button or card title above the table (DG-07, DG-16). Filters via the DataGrid panel (DG-05).
-6. DataGrid that fills the height (DG-03).
-7. Clicking a row opens details in a drawer ([edit-in-drawer](edit-in-drawer.md)) or a [detail page](detail-page.md).
+2. Tabs (`<Tabs>`) if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.
+3. One card with the DataGrid. Its toolbar is inside the card, above the column headers (DG-15): quick filters on the left; the add action ("New case", text button with +), Columns, Filters, Density, Export, Search and ⋮ on the right.
+4. No page title, card title, search field or main button above the table when the breadcrumbs and/or tabs name the list (DG-07, DG-16). Filters via the DataGrid panel (DG-05).
+5. DataGrid that fills the height (DG-03).
+6. Clicking a row opens details in a drawer ([edit-in-drawer](edit-in-drawer.md)) or a [detail page](detail-page.md).
 
 ```
 ┌ Home / Case Management ───────────────────────────────────────────────┐
-│ Case Management                                                       │
 │ Cases | Tasks                                                         │
 │ ───────────────────────────────────────────────────────────────────── │
 │ ┌───────────────────────────────────────────────────────────────────┐ │
@@ -1430,7 +1428,7 @@ Use when the main content is a list of things the user searches and opens (users
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
-Check: everything for the table is in its toolbar; nothing above the table but breadcrumbs, title and tabs; no custom filter fields.
+Check: everything for the table is in its toolbar; nothing above the table but breadcrumbs and tabs; no custom filter fields.
 
 ---
 

@@ -12,7 +12,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-04 | No pagination controls. The count is shown in the footer on the right: "78 users", with a filter "2 of 78 users" (`CountFooter`). | Adopted |
 | DG-05 | Use the built-in column menu (⋮ in the column header) and filter panel. No custom filter fields above the table. Search is the toolbar's quick filter (DG-15). | Adopted |
 | DG-06 | A DataGrid in a card has no border of its own: the card is the frame (`gridInCardSx`). | Adopted |
-| DG-07 | No title in the table card when the page title or a tab already names the list; the toolbar is the top of the card. When a title is needed (several tables on one page): `<Typography variant="h4">` above the toolbar. | Proposed |
+| DG-07 | A list page has no page title (`h1`) and no card title when the breadcrumbs and/or tabs already name the list; the toolbar is the top of the card. When a title is needed (several tables on one page): `<Typography variant="h4">` above the toolbar. | Adopted |
 | DG-08 | Empty cells: `–` in `text.secondary` (EMP-01). | Adopted |
 | DG-09 | An empty table and an empty search each have their own specific text via `localeText` (see [states](states.md)). | Adopted |
 | DG-10 | Loading: `loading` on the DataGrid with `slotProps={{ loadingOverlay: { variant: 'skeleton', noRowsVariant: 'skeleton' } }}`. | Proposed (source: WIP draft) |

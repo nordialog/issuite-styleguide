@@ -24,7 +24,7 @@ Most pages need three: page title (h1), section (h2/h3) and card/panel (h4).
 
 | MUI variant | Size / line height | Weight | Use for |
 |---|---|---|---|
-| `h1` | 24 / 32px | 500 | Page title. One per page. |
+| `h1` | 24 / 32px | 500 | Page title. At most one per page (none on list pages, DG-07). |
 | `h2` | 20 / 28px | 500 | Main section, dialog title |
 | `h3` | 18 / 26px | 500 | Subsection |
 | `h4` | 16 / 24px | 500 | **Card title.** Every card, panel, drawer and title above a table, whatever its size |
@@ -59,7 +59,7 @@ Labels in form fields (`TextField`, `Select`, `Autocomplete`) follow the compone
 | TYP-02 🔧 | Weights 400 and 500 only. Never `bold`, 300, 600 or 700. | Adopted |
 | TYP-03 🔧 | Three text colours only: `text.primary`, `text.secondary`, `text.disabled`. Error and success: `error.main` / `success.main`. No custom greys (`#666`, `#777`). | Adopted |
 | TYP-04 | Look and level are two things: `<Typography variant="h4" component="h2">`. Do not skip levels in HTML (h1 → h4). | Adopted |
-| TYP-05 | One `h1` per page. | Adopted |
+| TYP-05 | At most one `h1` per page. List pages have none when the breadcrumbs and/or tabs name the list (DG-07). | Adopted |
 | TYP-06 | Every card, drawer and table title is `h4` (16px / 500). | Adopted |
 | TYP-07 | Sentence case in buttons, titles and column headers ("Save changes"). Never UPPERCASE or Title Case. | Adopted |
 | TYP-08 | Button text has weight 400, as in the production theme (`Button.ts`). | Adopted |
@@ -84,6 +84,6 @@ Changes go into `tokens.json`, `theme/theme.ts` and this file in the same commit
 ## Check before PR
 
 - [ ] No `fontSize`/`fontWeight`/`lineHeight` or grey hex in `sx`/CSS
-- [ ] One `h1`; card, drawer and table titles are `h4`
+- [ ] At most one `h1` (none on list pages); card, drawer and table titles are `h4`
 - [ ] No skipped heading levels
 - [ ] Sentence case

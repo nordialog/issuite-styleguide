@@ -35,8 +35,8 @@ Open the result, then check:
 
 - [ ] **It renders**, from a double-click on `index.html` or in the tool's preview. A blank page is a fail; ask the tool to fix it once.
 - [ ] **Colours and type** look like IS Suite: blue primary `#0e6498`, Roboto, 14px body text, no bold except headings (CLR, TYP).
-- [ ] **Card**: a 1px border, no shadow; the card title is `h4` (16px/500); the DataGrid has no border of its own inside the card (CRD, DG).
-- [ ] **Toolbar** inside the table card: "+ Add metering point" as a text button, then Columns, Filters, Density, Export, Search and ⋮. Nothing above the table except breadcrumbs, title and tabs (DG-15, DG-16).
+- [ ] **Card**: a 1px border, no shadow; the DataGrid has no border of its own inside the card (CRD, DG).
+- [ ] **Toolbar** inside the table card: "+ Add metering point" as a text button, then Columns, Filters, Density, Export, Search and ⋮. Nothing above the table except breadcrumbs and tabs, no page or card title (DG-15, DG-16).
 - [ ] **Drawer buttons**: Cancel is a text button left of Save, both at the right (BTN-04, BTN-10).
 - [ ] **Text**: sentence case everywhere ("Add metering point", not "ADD" or "Add Metering Point") (BTN-17, TYP-07).
 - [ ] **Empty values** shown as `–`, not "N/A" or "None" (EMP-01).
