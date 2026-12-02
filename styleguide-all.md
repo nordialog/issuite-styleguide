@@ -1,0 +1,1681 @@
+# IS Suite style guide, all in one file
+
+Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
+Contains 22 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
+Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
+
+
+---
+
+<!-- file: styleguide/README.md -->
+
+# Style guide for IS Suite (draft)
+
+Status: **draft, 2026-12-02**. Based on the production theme in is-suite-ui (`master-ui-v3/src/themes`), decisions made by the GUI/UX team and the UX team's WIP document. Written for both people and AI agents.
+
+## Why it looks like this
+
+An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<Button>` with no `variant`, placed left of the primary button in a right-aligned button row". So:
+
+1. **Every rule is a decision that can be checked with yes or no.** Each file opens with a one-sentence principle. The rest is rules.
+2. **Every rule has an ID** (`BTN-03`). Use the ID in code review, in Jira and when an AI explains a choice.
+3. **Right and wrong as code.** One pair of examples is worth more than a paragraph of prose.
+4. **Tokens live in code**, not in the text. The text points to `theme.*`; the values are in [`tokens.json`](tokens.json) and the MUI theme.
+5. **Status per rule.** There is no holistic style today, so the guide says what is what:
+   - `Adopted`: exists in the production theme/code, or has been decided by the GUI/UX team.
+   - `Proposed`: everything else, until the UX team decides. Rules taken from the team's WIP document are also proposals, marked `Proposed (source: WIP draft)`, because the WIP document is not finished.
+
+## Contents
+
+| Layer | File | What |
+|---|---|---|
+| 1. Tokens | [`tokens.json`](tokens.json) | Colours (light/dark), spacing roles, radius, typography, breakpoints, widths |
+| | [`foundations.md`](foundations.md) | How tokens are used: colour, spacing, icons, empty values |
+| | [`typography.md`](typography.md) | Scale, roles and rules for MUI typography variants |
+| 2. Components | [`components/buttons.md`](components/buttons.md) | Buttons and button labels |
+| | [`components/selection-controls.md`](components/selection-controls.md) | Switch, radio, checkbox, select, autocomplete, toggle buttons |
+| | [`components/form-fields.md`](components/form-fields.md) | Text fields, validation, read-only fields |
+| | [`components/data-grid.md`](components/data-grid.md) | Tables with MUI X DataGrid |
+| | [`components/card.md`](components/card.md) | Cards (MainCard): title, padding, header actions |
+| | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
+| | [`components/alert-snackbar.md`](components/alert-snackbar.md) | Alert or snackbar, variants and placement |
+| | [`components/menus.md`](components/menus.md) | ⋮ menus: content, order, destructive items |
+| | [`components/breadcrumbs.md`](components/breadcrumbs.md) | Breadcrumbs and menu depth |
+| | [`components/top-menu.md`](components/top-menu.md) | Icons on the right of the top menu |
+| | [`components/states.md`](components/states.md) | Empty, loading, error, no access |
+| 3. Patterns | [`patterns/list-page.md`](patterns/list-page.md) | List page |
+| | [`patterns/detail-page.md`](patterns/detail-page.md) | Detail page |
+| | [`patterns/edit-in-drawer.md`](patterns/edit-in-drawer.md) | View and edit in a drawer |
+| | [`patterns/remove-with-undo.md`](patterns/remove-with-undo.md) | Remove with Undo instead of a confirmation |
+| | [`patterns/save-settings.md`](patterns/save-settings.md) | Settings saved together |
+| 4. Requirements | [`requirements/accessibility.md`](requirements/accessibility.md) | WCAG 2.1 AA, with known contrast failures in today's palette |
+| | [`requirements/responsiveness.md`](requirements/responsiveness.md) | Breakpoints, narrow screens, zoom |
+
+## Core principles (apply everywhere)
+
+- **Standard MUI before custom.** If an MUI component or variant exists, use it with the theme's defaults. No custom colours, shadows or sizes in `sx`.
+- **Minimalist.** No decoration that carries no information (coloured dots, icons next to every heading, gradients). When in doubt, pick the quietest option.
+- **Important actions are visible.** Save, search and a page's main action are never hidden in a menu or behind hover.
+- **English.** UI text and this guide are in English. Translations go through i18n.
+
+## Not covered
+
+Functionality and business rules, special exceptions, Gnist app (native). Gnist web can use the tokens and requirements, but the component rules are written for IS Suite (desktop first).
+
+## For AI agents
+
+Paste this into `AGENTS.md` / `CLAUDE.md` / `.github/copilot-instructions.md` in the repository that uses the guide. If you copy the guide into that repository, replace the URL with the path you copied it to.
+
+```markdown
+## UI style guide
+Follow the IS Suite style guide for all UI work (React + MUI): https://github.com/nordialog/issuite-styleguide
+- Before writing code, read styleguide/README.md, foundations.md, typography.md and the component file for what you build, plus the pattern for the page type.
+- Use the MUI theme in theme/theme.ts. Values (colour, spacing, typography, breakpoints) come from the theme; the numbers are in styleguide/tokens.json. Never hex, px spacing or fontSize in sx.
+- Follow rules marked "Proposed" too, but mention it in the PR description.
+- When you deviate from a rule, give its ID (e.g. BTN-03) and why.
+- Run the "Check before PR" list at the bottom of each component file.
+```
+
+Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
+
+## Rule ID prefixes
+
+| Prefix | File | Prefix | File |
+|---|---|---|---|
+| CLR, SPC, ICN, EMP | foundations.md | TYP | typography.md |
+| BTN, TXT | components/buttons.md | SEL | components/selection-controls.md |
+| FRM | components/form-fields.md | DG | components/data-grid.md |
+| CRD | components/card.md | DLG, DRW, DIA | components/dialog-drawer.md |
+| ALR, SNB | components/alert-snackbar.md | MNU | components/menus.md |
+| BRC | components/breadcrumbs.md | TOP | components/top-menu.md |
+| STA | components/states.md | PAT | patterns/*.md |
+| A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
+
+## How the guide grows
+
+- A new rule is a new row with the next ID, status `Proposed` and one right/wrong pair. The UX team sets `Adopted`.
+- File names are the component name in English (`date-picker.md`, `tabs.md`).
+- Start narrow: the components here appear everywhere. Others (tabs, tooltip, chips, date picker, charts) are added when needed.
+- Next step for enforcement: ESLint rules for what can be checked by machine (marked 🔧 in the rules), and screenshot tests of the patterns in light and dark mode.
+
+---
+
+<!-- file: styleguide/tokens.json -->
+
+```json
+{
+  "$schema": "Design tokens for IS Suite (MUI). Source: is-suite-ui services/master-ui-v3/src/themes (palette.ts, typography.ts, overrides). Implemented in theme/theme.ts. Derived values (light/dark) are what MUI computes from main.",
+  "$status": "Draft 2026-12-02. 'adopted' = exists in the production theme or decided by the GUI/UX team. 'proposed' = must be decided by the UX team before it applies to production.",
+  "color": {
+    "$note": "Always use the theme: color=\"primary\", sx={{ color: 'text.secondary' }}, theme.palette.*. Never hex in components.",
+    "light": {
+      "primary": {
+        "main": "#0e6498",
+        "light": "rgb(62, 131, 172)",
+        "dark": "rgb(9, 70, 106)",
+        "contrastText": "#fff"
+      },
+      "secondary": {
+        "main": "#3a4f5a",
+        "light": "rgb(97, 114, 123)",
+        "dark": "rgb(40, 55, 62)",
+        "contrastText": "#fff"
+      },
+      "error": {
+        "main": "#aa2828",
+        "light": "rgb(187, 83, 83)",
+        "dark": "rgb(118, 28, 28)",
+        "contrastText": "#fff"
+      },
+      "warning": {
+        "main": "#d66e20",
+        "light": "rgb(222, 139, 76)",
+        "dark": "rgb(149, 77, 22)",
+        "contrastText": "#fff"
+      },
+      "info": {
+        "main": "#1986c3",
+        "light": "rgb(71, 158, 207)",
+        "dark": "rgb(17, 93, 136)",
+        "contrastText": "#fff"
+      },
+      "success": {
+        "main": "#4f8352",
+        "light": "rgb(114, 155, 116)",
+        "dark": "rgb(55, 91, 57)",
+        "contrastText": "#fff"
+      },
+      "text": {
+        "primary": "rgba(0, 0, 0, 0.87)",
+        "secondary": "rgba(0, 0, 0, 0.6)",
+        "disabled": "rgba(0, 0, 0, 0.38)"
+      },
+      "background": {
+        "default": "#fff",
+        "paper": "#fff"
+      },
+      "divider": "rgba(0, 0, 0, 0.12)",
+      "inputBorder": "rgba(0, 0, 0, 0.23)",
+      "tableHeader": "rgba(0, 0, 0, 0.04)",
+      "action": {
+        "hover": "rgba(0, 0, 0, 0.04)",
+        "selected": "rgba(0, 0, 0, 0.08)",
+        "disabled": "rgba(0, 0, 0, 0.26)",
+        "disabledBackground": "rgba(0, 0, 0, 0.12)"
+      }
+    },
+    "dark": {
+      "primary": {
+        "main": "#1986c3",
+        "light": "rgb(71, 158, 207)",
+        "dark": "rgb(17, 93, 136)",
+        "contrastText": "#000000"
+      },
+      "secondary": {
+        "main": "#3a4f5a",
+        "light": "rgb(97, 114, 123)",
+        "dark": "rgb(40, 55, 62)",
+        "contrastText": "#fff"
+      },
+      "error": {
+        "main": "#de1c1c",
+        "light": "rgb(228, 73, 73)",
+        "dark": "rgb(155, 19, 19)",
+        "contrastText": "#fff"
+      },
+      "warning": {
+        "main": "#d66e20",
+        "light": "rgb(222, 139, 76)",
+        "dark": "rgb(149, 77, 22)",
+        "contrastText": "#fff"
+      },
+      "info": {
+        "main": "#1986c3",
+        "light": "rgb(71, 158, 207)",
+        "dark": "rgb(17, 93, 136)",
+        "contrastText": "#fff"
+      },
+      "success": {
+        "main": "#4f8352",
+        "light": "rgb(114, 155, 116)",
+        "dark": "rgb(55, 91, 57)",
+        "contrastText": "#fff"
+      },
+      "text": {
+        "primary": "#fff",
+        "secondary": "rgba(255, 255, 255, 0.7)",
+        "disabled": "rgba(255, 255, 255, 0.5)"
+      },
+      "background": {
+        "default": "#121212",
+        "paper": "#121212"
+      },
+      "divider": "rgba(255, 255, 255, 0.12)",
+      "inputBorder": "rgba(255, 255, 255, 0.23)",
+      "tableHeader": "rgba(255, 255, 255, 0.08)",
+      "action": {
+        "hover": "rgba(255, 255, 255, 0.08)",
+        "selected": "rgba(255, 255, 255, 0.16)",
+        "disabled": "rgba(255, 255, 255, 0.3)",
+        "disabledBackground": "rgba(255, 255, 255, 0.12)"
+      }
+    },
+    "lighter": "Extra shade in production (extendPaletteColor): light mode lighten(main, 0.9), dark mode darken(main, 0.82). Used as hover background on text buttons and checkboxes."
+  },
+  "spacing": {
+    "$note": "MUI default: theme.spacing(n) = n × 8px. Use the number in sx (p: 2, gap: 3), never px values.",
+    "unit": 8,
+    "roles": {
+      "buttonGap": {
+        "value": 1,
+        "px": 8,
+        "status": "adopted",
+        "use": "Between buttons in a button row"
+      },
+      "iconTextGap": {
+        "value": 1,
+        "px": 8,
+        "status": "adopted",
+        "use": "Between icon and text, chips in a row"
+      },
+      "fieldGap": {
+        "value": 2,
+        "px": 16,
+        "status": "adopted",
+        "use": "Between form fields in a column"
+      },
+      "cardPadding": {
+        "value": 2,
+        "px": 16,
+        "status": "proposed",
+        "use": "Inner padding in cards (CardContent)"
+      },
+      "cardGap": {
+        "value": 3,
+        "px": 24,
+        "status": "adopted",
+        "use": "Between cards and between main sections on a page"
+      },
+      "drawerPaddingX": {
+        "value": 3,
+        "px": 24,
+        "status": "adopted",
+        "use": "Side padding in drawers and dialogs"
+      },
+      "drawerPaddingTop": {
+        "value": 2,
+        "px": 16,
+        "status": "adopted",
+        "use": "Top padding in drawer content below the title"
+      },
+      "actionsPaddingY": {
+        "value": 1.5,
+        "px": 12,
+        "status": "adopted",
+        "use": "Button row at the bottom of a drawer (with borderTop: 1)"
+      },
+      "dialogActions": {
+        "value": "px: 3, pb: 2",
+        "status": "adopted",
+        "use": "DialogActions"
+      },
+      "pageBottomGap": {
+        "value": 3,
+        "px": 24,
+        "status": "adopted",
+        "use": "Space from a full-height table to the bottom of the window (useFillHeight gap)"
+      }
+    }
+  },
+  "shape": {
+    "borderRadius": {
+      "value": 4,
+      "status": "adopted",
+      "use": "Everything: cards, fields, buttons, chips, icon buttons. sx borderRadius: 1 = 4px."
+    },
+    "card": {
+      "border": "1px solid divider",
+      "shadow": "none",
+      "status": "adopted",
+      "note": "As MainCard in production. Cards have a border, not a shadow."
+    },
+    "popoverShadow": {
+      "light": "0px 1px 4px rgba(0,0,0,0.08)",
+      "status": "adopted"
+    }
+  },
+  "typography": {
+    "$note": "Production uses the MUI default scale today (h1 = 96px etc.). The scale below is proposed for production and used in mockups. See typography.md.",
+    "status": "proposed for production",
+    "fontFamily": "\"Roboto\", \"Helvetica\", \"Arial\", sans-serif",
+    "weights": {
+      "regular": 400,
+      "medium": 500
+    },
+    "variants": {
+      "h1": {
+        "size": "24px",
+        "lineHeight": "32px",
+        "weight": 500,
+        "use": "Page title, one per page"
+      },
+      "h2": {
+        "size": "20px",
+        "lineHeight": "28px",
+        "weight": 500,
+        "use": "Main section, dialog title"
+      },
+      "h3": {
+        "size": "18px",
+        "lineHeight": "26px",
+        "weight": 500,
+        "use": "Subsection"
+      },
+      "h4": {
+        "size": "16px",
+        "lineHeight": "24px",
+        "weight": 500,
+        "use": "Card title, drawer title, title above a DataGrid"
+      },
+      "h5": {
+        "size": "14px",
+        "lineHeight": "20px",
+        "weight": 500,
+        "use": "Group in a form, small panel title"
+      },
+      "h6": {
+        "size": "12px",
+        "lineHeight": "16px",
+        "weight": 500,
+        "use": "Label above a group of values"
+      },
+      "bodyLarge": {
+        "size": "16px",
+        "lineHeight": "24px",
+        "weight": 400,
+        "use": "Lead text, empty state"
+      },
+      "bodyMedium": {
+        "size": "14px",
+        "lineHeight": "20px",
+        "weight": 400,
+        "use": "All normal text (default)"
+      },
+      "bodySmall": {
+        "size": "12px",
+        "lineHeight": "16px",
+        "weight": 400,
+        "use": "Helper text, metadata, counters"
+      }
+    },
+    "disabledVariants": [
+      "subtitle1",
+      "subtitle2",
+      "overline"
+    ],
+    "button": {
+      "weight": 400,
+      "textTransform": "none",
+      "status": "adopted",
+      "note": "Sentence case, never UPPERCASE. Weight 400 as in production Button.ts."
+    },
+    "colors": {
+      "primary": "text.primary",
+      "secondary": "text.secondary",
+      "disabled": "text.disabled",
+      "error": "error.main",
+      "success": "success.main"
+    },
+    "roles": {
+      "pageTitle": {
+        "variant": "h1"
+      },
+      "cardTitle": {
+        "variant": "h4",
+        "note": "also drawer and table title"
+      },
+      "fieldLabel": {
+        "variant": "bodyMedium",
+        "color": "text.secondary",
+        "note": "label in a display field"
+      },
+      "groupLabel": {
+        "variant": "h5"
+      },
+      "helper": {
+        "variant": "bodySmall"
+      },
+      "button": {
+        "size": "14px",
+        "lineHeight": "20px",
+        "weight": 400
+      },
+      "tableHeader": {
+        "size": "14px",
+        "lineHeight": "20px",
+        "weight": 500
+      },
+      "tableCell": {
+        "variant": "bodyMedium"
+      }
+    }
+  },
+  "breakpoints": {
+    "$note": "From the production theme. Use theme.breakpoints.up('md') etc., never custom media query numbers.",
+    "status": "adopted",
+    "xs": 0,
+    "sm": 768,
+    "md": 1024,
+    "lg": 1266,
+    "xl": 1440
+  },
+  "layout": {
+    "navDrawerWidth": {
+      "value": 260,
+      "status": "adopted",
+      "source": "config.ts DRAWER_WIDTH"
+    },
+    "editDrawerWidth": {
+      "value": "32rem",
+      "status": "adopted",
+      "use": "Drawer with a form (add, edit)"
+    },
+    "detailDrawerWidth": {
+      "value": "36rem",
+      "status": "adopted",
+      "use": "Drawer with details and tables"
+    },
+    "drawerMaxWidth": {
+      "value": "100vw",
+      "status": "adopted"
+    },
+    "minTableHeight": {
+      "value": 320,
+      "status": "adopted",
+      "use": "Minimum height of a full-height table"
+    }
+  },
+  "feedback": {
+    "snackbarDuration": {
+      "value": 2600,
+      "status": "adopted",
+      "use": "Confirmation without an action"
+    },
+    "snackbarUndoDuration": {
+      "value": 6000,
+      "status": "adopted",
+      "use": "Snackbar with an Undo button"
+    },
+    "focusOutline": {
+      "value": "2px solid palette[color].dark, outlineOffset 2",
+      "status": "adopted",
+      "use": "Visible focus on buttons"
+    }
+  }
+}
+```
+
+---
+
+<!-- file: styleguide/foundations.md -->
+
+# Foundations: using the tokens
+
+Principle: every visual value comes from the MUI theme. The values are in [`tokens.json`](tokens.json). 🔧 = can be enforced with lint.
+
+## Colour
+
+| ID | Rule | Status |
+|---|---|---|
+| CLR-01 🔧 | No hex, rgb or named colours in components. Use `color="primary"` or theme paths in `sx` (`'text.secondary'`, `'divider'`, `'error.main'`). | Adopted |
+| CLR-02 | Text has three levels: `text.primary` (default), `text.secondary` (metadata, labels, empty values), `text.disabled`. No other greys. | Adopted |
+| CLR-03 | `primary` is for actions and links. Not for headings, decorative icons or background areas. | Proposed |
+| CLR-04 | `error`, `warning`, `success`, `info` are only for status (error, warning, confirmation). Never decoration or to tell categories apart. | Adopted |
+| CLR-05 | Colour is never the only carrier of information. Status always has text or an icon as well. | Adopted (WCAG 1.4.1) |
+| CLR-06 | Everything must work in light and dark mode. Use theme paths, not fixed colours, and dark mode follows automatically. | Adopted |
+| CLR-07 | Cards have a border (`border: 1, borderColor: 'divider'`), not a shadow. | Adopted |
+
+```jsx
+// Right
+<Typography variant="bodySmall" color="text.secondary">Last changed 24.11.2026</Typography>
+<Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}>…</Box>
+
+// Wrong
+<Typography sx={{ color: '#777', fontSize: 12 }}>Last changed 24.11.2026</Typography>
+<Paper elevation={3}>…</Paper>
+```
+
+## Spacing
+
+Scale: `theme.spacing(n)` = n × 8px. In `sx` you write the number (`gap: 2`), not px.
+
+| ID | Rule | Value | Status |
+|---|---|---|---|
+| SPC-01 🔧 | No px values for margin, padding or gap in `sx`. Use spacing numbers. | – | Adopted |
+| SPC-02 | Between buttons in a row | `gap: 1` (8px) | Adopted |
+| SPC-03 | Between form fields in a column | `gap: 2` (16px) | Adopted |
+| SPC-04 | Between cards and between main sections | `gap: 3` (24px) | Adopted |
+| SPC-05 | Inner padding in cards | `p: 2` (16px) | Proposed |
+| SPC-06 | Drawer and dialog: side padding `px: 3`, top padding below the title `pt: 2` | 24 / 16px | Adopted |
+| SPC-07 | Spacing follows proximity: things that belong together sit closer than separate groups. Use the next step up (1 → 2 → 3), not in-between values such as `1.25`. | – | Adopted |
+
+This replaces "small / medium / large" in the WIP document: small = 1, medium = 2, large = 3.
+
+```jsx
+// Right
+<Stack spacing={3}>{cards}</Stack>
+<Stack direction="row" spacing={1}><Button>Cancel</Button><Button variant="contained">Save</Button></Stack>
+
+// Wrong
+<Box sx={{ marginBottom: '22px' }}>…</Box>
+<Stack spacing={1.25}>…</Stack>
+```
+
+## Typography
+
+Own file: [`typography.md`](typography.md) (TYP-01 to TYP-12). Short version: base 14px, weights 400 and 500 only, three text colours, never `fontSize`/`fontWeight` in `sx`, card and table titles `h4`.
+
+## Icons
+
+| ID | Rule | Status |
+|---|---|---|
+| ICN-01 | Only `@mui/icons-material`, the `Outlined` variant when one exists. | Proposed |
+| ICN-02 | Icons are only used in: the toolbar above a table (columns, filter, import, search, history, add, refresh), the top menu (see [top-menu.md](components/top-menu.md)), alerts (`Alert`: success, info, warning, error) and icon buttons (close, ⋮, edit). Other icons are agreed with the UX team. | Proposed (source: WIP draft) |
+| ICN-03 | No decorative icons next to headings, menu items or button text. | Adopted |
+| ICN-04 | An icon without visible text has an `aria-label` and a `Tooltip` with the same text. | Adopted |
+
+## Empty values
+
+| ID | Rule | Status |
+|---|---|---|
+| EMP-01 | An empty cell or display field is shown as an en dash `–` in `text.secondary`. Never "None", "N/A", "Empty" or "null". | Adopted |
+| EMP-02 | Use words only when the absence *is* the information: "No access", "Not signed in yet". | Adopted |
+
+```jsx
+export const Dash = () => <Box component="span" sx={{ color: 'text.secondary' }}>–</Box>;
+// Right
+renderCell: ({ value }) => value || <Dash />
+// Wrong
+renderCell: ({ value }) => value || 'N/A'
+```
+
+---
+
+<!-- file: styleguide/typography.md -->
+
+# Typography
+
+Principle: one scale, two weights, three text colours. Pick the look with the variant and the document level with the tag.
+
+The values are in [`tokens.json`](tokens.json) (`typography`). Use them with `<Typography variant="…">`. The scale is **proposed for production**: the production theme uses the MUI default scale today (h1 = 96px). Mockups use the scale below.
+
+🔧 = can be enforced with lint.
+
+## Scale
+
+### Body text
+
+| MUI variant | Size / line height | Weight | Use for | Not for |
+|---|---|---|---|---|
+| `bodyLarge` | 16 / 24px | 400 | Lead text, empty states, short explanations at the top of a page | Normal content, tables, forms |
+| `bodyMedium` | 14 / 20px | 400 | All normal text, table cells, lists, dialog text (default) | – |
+| `bodySmall` | 12 / 16px | 400 | Helper text, metadata (date, ID, "last changed"), counters | Text the user *must* read to finish the task |
+
+Until `bodyLarge/Medium/Small` are in the production theme: use `body1`, `body2`, `caption`.
+
+### Headings
+
+Most pages need three: page title (h1), section (h2/h3) and card/panel (h4).
+
+| MUI variant | Size / line height | Weight | Use for |
+|---|---|---|---|
+| `h1` | 24 / 32px | 500 | Page title. One per page. |
+| `h2` | 20 / 28px | 500 | Main section, dialog title |
+| `h3` | 18 / 26px | 500 | Subsection |
+| `h4` | 16 / 24px | 500 | **Card title.** Every card, panel, drawer and title above a table, whatever its size |
+| `h5` | 14 / 20px | 500 | Group in a form, small panel title |
+| `h6` | 12 / 16px | 500 | Label above a group of values ("Address" above the address fields) |
+
+`subtitle1`, `subtitle2` and `overline` are switched off in the MUI theme. Use `h5`/`h6`.
+
+### Roles
+
+Fixed choices for common roles, so nobody has to pick a size.
+
+| Role | MUI | Value |
+|---|---|---|
+| Page title | `variant="h1"` | h1 |
+| Card, drawer and table title | `variant="h4"` | h4 |
+| Label in a display field | `variant="bodyMedium" color="text.secondary"` | body-m |
+| Value in a display field | `variant="bodyMedium"` | body-m |
+| Heading for a radio/checkbox group | `FormLabel` (theme) | h5 |
+| Helper text and error below a field | `helperText` (theme) | body-s |
+| Button text | `Button` (theme) | 14 / 20px, **400** |
+| Column header | DataGrid (theme) | 14 / 20px, 500 |
+| Table cell | DataGrid (theme) | body-m |
+
+Labels in form fields (`TextField`, `Select`, `Autocomplete`) follow the component and are not styled on the page.
+
+## Rules
+
+| ID | Rule | Status |
+|---|---|---|
+| TYP-01 🔧 | No `fontSize`, `fontWeight` or `lineHeight` with custom numbers in `sx` or CSS. Use a variant, token or class. | Adopted |
+| TYP-02 🔧 | Weights 400 and 500 only. Never `bold`, 300, 600 or 700. | Adopted |
+| TYP-03 🔧 | Three text colours only: `text.primary`, `text.secondary`, `text.disabled`. Error and success: `error.main` / `success.main`. No custom greys (`#666`, `#777`). | Adopted |
+| TYP-04 | Look and level are two things: `<Typography variant="h4" component="h2">`. Do not skip levels in HTML (h1 → h4). | Adopted |
+| TYP-05 | One `h1` per page. | Adopted |
+| TYP-06 | Every card, drawer and table title is `h4` (16px / 500). | Adopted |
+| TYP-07 | Sentence case in buttons, titles and column headers ("Save changes"). Never UPPERCASE or Title Case. | Adopted |
+| TYP-08 | Button text has weight 400, as in the production theme (`Button.ts`). | Adopted |
+| TYP-09 | Display field: label above value, both `bodyMedium`, label in secondary colour. Empty value is `–` (EMP-01). Use `dl`/`dt`/`dd`. | Adopted |
+| TYP-10 | No bold body text instead of a heading. | Adopted |
+| TYP-11 | Spacing comes from the layout (`Stack`, `gap`), not from margins on the text. | Adopted |
+
+```jsx
+// Right (MUI)
+<Typography variant="h4" component="h2">Grid area</Typography>
+<Typography variant="bodySmall" color="text.secondary">Last changed 24.11.2026</Typography>
+
+// Wrong
+<Typography variant="h6" sx={{ fontWeight: 700, fontSize: 15 }}>Grid area</Typography>
+<Typography sx={{ color: '#777', fontSize: 12 }}>Last changed 24.11.2026</Typography>
+```
+
+## Changing the scale
+
+Changes go into `tokens.json`, `theme/theme.ts` and this file in the same commit, and are agreed with the GUI/UX team first.
+
+## Check before PR
+
+- [ ] No `fontSize`/`fontWeight`/`lineHeight` or grey hex in `sx`/CSS
+- [ ] One `h1`; card, drawer and table titles are `h4`
+- [ ] No skipped heading levels
+- [ ] Sentence case
+
+---
+
+<!-- file: styleguide/components/buttons.md -->
+
+# Buttons and button labels
+
+Principle: one clear main action per area, everything else quieter. The button label says what happens.
+
+## Types
+
+| ID | Type | MUI | Use for | Not for | Status |
+|---|---|---|---|---|---|
+| BTN-01 | Primary | `<Button variant="contained">` | The most important action in a page, dialog, drawer or toolbar. **At most one per area.** | Navigation, Cancel | Adopted |
+| BTN-02 | Secondary | `<Button variant="outlined">` | An alternative action that also does something (Preview, Export, Add filter) next to a primary | Cancel, Close (see BTN-04) | Proposed |
+| BTN-03 | Text button | `<Button>` (variant `text` is the default) | Low priority: "Show all 12", "Show details", Cancel | The main action | Adopted |
+| BTN-04 | Cancel | `<Button>` (text button) labelled `Cancel` | Closing without saving in a dialog, drawer, form or wizard | – | Adopted |
+| BTN-05 | Destructive | `color="error"` on the same variant as otherwise | Deleting something that cannot be undone. `variant="contained" color="error"` only in the confirmation dialog | Remove with Undo (see [remove-with-undo](../patterns/remove-with-undo.md)) | Adopted |
+| BTN-06 | Icon button | `<IconButton aria-label="…">` inside `<Tooltip title="…">` | Close (×), edit, ⋮, toolbar icons | Actions without a well-known icon. Use a text button | Adopted |
+| BTN-07 | Menu button | `<IconButton aria-label="More actions"><MoreVert /></IconButton>` + `<Menu>` | Rare or secondary actions (Rename, Delete, Export). See [menus.md](menus.md) | Save, search or the page's main action | Adopted |
+| BTN-08 | Link | `<Link href>` / `component={RouterLink}` | Navigating to another page | Performing an action. Use a button | Adopted |
+
+## Rules
+
+| ID | Rule | Status |
+|---|---|---|
+| BTN-10 | **Right-aligned button row** (dialog, drawer, wizard): Cancel first, primary at the far right. | Adopted |
+| BTN-11 | **Left-aligned button row** (below a form on a page): primary first, Cancel right after it. | Adopted |
+| BTN-12 | ⋮ menus are always vertical: `MoreVert`. Never `MoreHoriz` (⋯). | Adopted |
+| BTN-13 | Waiting for a response: use `loading` on the button that was pressed. Not a separate spinner next to it. | Adopted |
+| BTN-14 | Do not disable the primary button to show that the form is incomplete. Keep it enabled, validate on press and move focus to the first error. | Proposed |
+| BTN-15 | Size: default (`medium`) in dialogs, drawers and forms. `size="small"` in toolbars, table cells and dense panels. Never `large`. | Proposed |
+| BTN-16 | No icon in the button text (`startIcon`) except "Add" (`Add`) in a toolbar above a table. | Proposed |
+| BTN-17 | Sentence case: "Add user", not "ADD USER" or "Add User". | Adopted |
+
+```jsx
+// Right: right-aligned (dialog/drawer)
+<DialogActions sx={{ px: 3, pb: 2 }}>
+  <Button onClick={onClose}>Cancel</Button>
+  <Button variant="contained" type="submit" loading={busy}>Save</Button>
+</DialogActions>
+
+// Right: left-aligned (below a form on a page)
+<Stack direction="row" spacing={1}>
+  <Button variant="contained" type="submit">Save</Button>
+  <Button onClick={reset}>Cancel</Button>
+</Stack>
+
+// Wrong: Cancel outlined, wrong order, two primary buttons
+<DialogActions>
+  <Button variant="contained">Save</Button>
+  <Button variant="contained">Save and close</Button>
+  <Button variant="outlined">Cancel</Button>
+</DialogActions>
+
+// Right: menu button
+<Tooltip title="More actions">
+  <IconButton aria-label="More actions" onClick={openMenu}><MoreVert /></IconButton>
+</Tooltip>
+
+// Wrong: horizontal, no name
+<IconButton onClick={openMenu}><MoreHoriz /></IconButton>
+```
+
+> Differs from the WIP document, where Cancel is a secondary button. Here Cancel is a text button (MUI default, decided by the GUI/UX team). Outlined is kept for alternative actions that actually do something.
+
+## Button labels
+
+| ID | Label | When | Expected behaviour |
+|---|---|---|---|
+| TXT-01 | Save | Save changes and stay in the same view | Confirmation in a snackbar |
+| TXT-02 | Save and close | Saving also closes the view | – |
+| TXT-03 | Cancel | Leave without saving | Ask only if significant work would be lost |
+| TXT-04 | Delete | The content is deleted for good | Confirmation dialog that names what is deleted |
+| TXT-05 | Remove | Taken out of a list, group or link; the content still exists | No confirmation, Undo in a snackbar |
+| TXT-06 | Archive | Kept, but out of the active overview | Undo in a snackbar |
+| TXT-07 | Next / Back | Between steps in a wizard | Data is kept between steps |
+| TXT-08 | Create / Submit / Register … | Last step. Use the verb that describes the result | – |
+| TXT-09 | Reset filters | Back to a defined starting state. Always say *what* is reset | – |
+| TXT-10 | Close | Close a view with no unsaved changes (read only) | – |
+
+Rule TXT-11: The primary button uses a verb that describes the action ("Create group"), never "OK" or "Yes".
+
+## Check before PR
+
+- [ ] At most one `variant="contained"` per dialog, drawer or section
+- [ ] Cancel is a text button, in the right order for the alignment
+- [ ] Every `IconButton` has an `aria-label` and a `Tooltip`
+- [ ] No `MoreHoriz`
+- [ ] Button labels in sentence case with a verb
+
+---
+
+<!-- file: styleguide/components/selection-controls.md -->
+
+# Selection controls
+
+Principle: pick the control from how many options there are and whether the change takes effect at once.
+
+| ID | Need | MUI | Status |
+|---|---|---|---|
+| SEL-01 | One setting on/off that takes effect immediately | `<Switch>` with `FormControlLabel` | Adopted |
+| SEL-02 | Exactly one of 2–5 options, all visible | `<RadioGroup>` with a `FormLabel` heading | Adopted |
+| SEL-03 | Several independent choices, or confirming one choice | `<Checkbox>` with `FormControlLabel` | Adopted |
+| SEL-04 | One of 6–15 options | `<TextField select>` | Proposed |
+| SEL-05 | One or more of many (over 15), or search | `<Autocomplete>` (`multiple` for several) | Proposed |
+| SEL-06 | Switching view in a toolbar (list/map, day/week) | `<ToggleButtonGroup exclusive size="small">` | Proposed |
+| SEL-07 | No `Switch` in a form that must be saved. Use `Checkbox` there; `Switch` means "takes effect now". | – | Adopted |
+
+Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fields.md](form-fields.md).
+
+```jsx
+// Right
+<FormControl>
+  <FormLabel>Delivery</FormLabel>
+  <RadioGroup value={v} onChange={…}>
+    <FormControlLabel value="email" control={<Radio size="small" />} label="Email" />
+    <FormControlLabel value="letter" control={<Radio size="small" />} label="Letter" />
+  </RadioGroup>
+</FormControl>
+
+// Wrong: switch in a form that is saved later, select for two options
+<FormControlLabel control={<Switch />} label="Send invoice by email" />
+<TextField select label="Active"><MenuItem>Yes</MenuItem><MenuItem>No</MenuItem></TextField>
+```
+
+---
+
+<!-- file: styleguide/components/form-fields.md -->
+
+# Form fields
+
+Principle: MUI outlined fields with the label in the outline. An error is stated once, below the field, when the user tries to move on.
+
+| ID | Rule | Status |
+|---|---|---|
+| FRM-01 | `<TextField>` with `variant="outlined"` (default) and `label`. The label sits in the outline (notch), never as separate text above the field. | Adopted |
+| FRM-02 | Size: `size="small"` in toolbars, filters and dense panels; default in dialogs, drawers and form pages. The same size for every field in one form. | Proposed |
+| FRM-03 | Fields stand in one column with `gap: 2`. Two fields side by side only when they belong together (From/To, Postcode/City). | Proposed |
+| FRM-04 | Width follows the expected content: date 170px, postcode 120px, otherwise full width in a drawer/dialog. Do not stretch short fields across the whole page. | Proposed |
+| FRM-05 | Required fields: `required` (MUI shows `*`). Optional fields are not marked. | Proposed |
+| FRM-06 | Validate on submit and on `blur` of the field that changed. Not while the user is typing for the first time. | Adopted |
+| FRM-07 | Errors: `error` + `helperText` saying what to do ("Enter an email address."), not what is wrong ("Invalid input"). Focus moves to the first field with an error. | Adopted |
+| FRM-08 | Reserve room for helper text (`helperText={error \|\| ' '}`) where errors can appear, so the form does not jump. | Adopted |
+| FRM-09 | A placeholder never replaces a label. Use placeholders only for format ("dd.mm.yyyy") or in search fields. | Adopted |
+| FRM-10 | Choosing options: see [selection-controls.md](selection-controls.md) (SEL-01 to SEL-07). | – |
+| FRM-11 | Read-only values are shown as text (label in `text.secondary` + value), not as a disabled field. In an edit form they stand as text at the top, and only the fields that can be changed are form fields. | Adopted |
+| FRM-12 | A `<form>` with `onSubmit`, so Enter submits. The primary button is `type="submit"`. | Adopted |
+| FRM-13 | Radio buttons and checkboxes in drawers, dialogs and forms: `size="small"`, text `body2` (`slotProps={{ typography: { variant: 'body2' } }}`), and the group label (`FormLabel`) in `body2`/`text.secondary` like the labels in display fields. That puts them on the same scale as the fields around them. | Adopted |
+
+```jsx
+// Right
+<Box component="form" noValidate onSubmit={submit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+  <TextField label="Name" value={name} onChange={…} autoFocus />
+  <TextField label="Email" type="email" required value={email} onChange={…}
+    error={!!error} helperText={error || ' '} />
+</Box>
+
+// Wrong
+<Typography>Email</Typography>
+<TextField placeholder="Email" sx={{ fontSize: 13 }} />
+{error && <Typography color="red">Invalid input!</Typography>}
+```
+
+## Display fields (read only)
+
+Label and value are both `bodyMedium`; the label in secondary colour (TYP-09).
+
+```jsx
+// Label above value, empty value as an en dash
+<Box>
+  <Typography variant="bodyMedium" color="text.secondary" component="dt">Grid area</Typography>
+  <Typography variant="bodyMedium" component="dd">{gridArea || <Dash />}</Typography>
+</Box>
+```
+
+## Check before PR
+
+- [ ] Every field has a `label`; no label as separate text above the field
+- [ ] Error messages say what the user should do
+- [ ] Enter submits the form
+- [ ] The same field size throughout the form
+
+---
+
+<!-- file: styleguide/components/data-grid.md -->
+
+# Tables (MUI X DataGrid)
+
+Principle: the table is the workspace on list pages. It fills the height, the columns fit their content, and the tools are the ones MUI provides.
+
+Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10 rows, no sorting) can use `<Table size="small">`.
+
+| ID | Rule | Status |
+|---|---|---|
+| DG-01 | `density="compact"`. | Adopted |
+| DG-02 | Columns have a fixed `width` that fits the content. Not `flex` on every column. One long text column may have `flex: 1` with a `minWidth`. | Adopted |
+| DG-03 | The table fills the window height down to the bottom (at least 320px) and the page itself does not scroll. Use the shared `useFillHeight` hook. | Adopted |
+| DG-04 | No pagination controls. The count is shown in the footer on the right: "78 users", with a filter "2 of 78 users" (`CountFooter`). | Adopted |
+| DG-05 | Use the built-in column menu (⋮ in the column header) and filter panel. No custom filter fields above the table, except one search field. | Adopted |
+| DG-06 | A DataGrid in a card has no border of its own: the card is the frame (`gridInCardSx`). | Adopted |
+| DG-07 | Title above the table: `<Typography variant="h4">`. | Proposed for production |
+| DG-08 | Empty cells: `–` in `text.secondary` (EMP-01). | Adopted |
+| DG-09 | An empty table and an empty search each have their own specific text via `localeText` (see [states](states.md)). | Adopted |
+| DG-10 | Loading: `loading` on the DataGrid with `slotProps={{ loadingOverlay: { variant: 'skeleton', noRowsVariant: 'skeleton' } }}`. | Proposed (source: WIP draft) |
+| DG-11 | Clicking a row opens details (drawer or page). `disableRowSelectionOnClick`. Checkboxes only when there are bulk actions. | Adopted |
+| DG-12 | Actions per row: one visible icon button or one ⋮ menu in the last column. Never more than one icon button. | Proposed |
+| DG-13 | Numbers are right-aligned (`type: 'number'`), dates formatted `dd.MM.yyyy`. Relative time ("3 days ago") only for the last two weeks, with the exact date in a tooltip. | Adopted |
+| DG-14 | Long text does not wrap: one line with an ellipsis and the full text in `title`. | Adopted |
+
+```jsx
+// Right
+<Box sx={cardSx}>
+  <Typography variant="h4" component="h2" sx={{ p: 2 }}>Users</Typography>
+  <Box ref={ref} sx={{ height }}>
+    <DataGrid
+      rows={rows}
+      columns={[
+        { field: 'name', headerName: 'Name', width: 220 },
+        { field: 'email', headerName: 'Email', width: 250 },
+        { field: 'groups', headerName: 'Groups', width: 260, renderCell: ({ value }) => value || <Dash /> },
+      ]}
+      {...gridDefaults('user')}
+      localeText={{ noRowsLabel: 'No users yet.', noResultsOverlayLabel: 'No users match the search.' }}
+      sx={gridInCardSx}
+    />
+  </Box>
+</Box>
+
+// Wrong
+<DataGrid
+  rows={rows}
+  columns={columns.map((c) => ({ ...c, flex: 1 }))}  // stretches everything
+  pageSizeOptions={[10, 25, 50]}                      // pagination
+  sx={{ border: '1px solid #ddd', fontSize: 13 }}     // hex and fontSize
+/>
+```
+
+## Check before PR
+
+- [ ] `density="compact"`, no pagination, count in the footer
+- [ ] No `flex: 1` on more than one column
+- [ ] `noRowsLabel` and `noResultsOverlayLabel` are set and specific
+- [ ] Empty cells show `–`
+
+---
+
+<!-- file: styleguide/components/card.md -->
+
+# Card (Card / MainCard)
+
+Principle: a card groups content that belongs together under one title. The card is the frame; the content needs no frame of its own.
+
+In production the component is `MainCard` (`components/MainCard.tsx`, built on MUI `Card` + `CardHeader` + `CardContent`). Without MainCard: `cardSx` from [`theme/theme.ts`](../../theme/theme.ts).
+
+## When
+
+| ID | Rule | Status |
+|---|---|---|
+| CRD-01 | Use cards to split a detail page or a dashboard into distinct parts (Overview, Registers, Contact). | Adopted |
+| CRD-02 | No card around the page's whole content when there is only one part. A list page with one table has one card around the table, not cards in cards. | Proposed |
+| CRD-03 | Never a card inside a card. If a card needs sub-parts: `h5` headings or a `Divider` inside the card. | Adopted |
+
+## Look
+
+| ID | Rule | Status |
+|---|---|---|
+| CRD-10 | Border `1px solid divider`, radius 4px, no shadow (`border: true, boxShadow: false` on MainCard). | Adopted |
+| CRD-11 | Title at the top left with `variant="h4"` (16px / 500) and the right `component` for the level. | Proposed for production* |
+| CRD-12 | Inner padding `p: 2` (16px) in header and content. | Proposed* |
+| CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. | Proposed |
+| CRD-14 | Cards in the same row have equal height (`height: '100%'` in the grid cell). | Proposed |
+| CRD-15 | Spacing between cards `gap: 3` (24px) (SPC-04). | Adopted |
+| CRD-16 | A table in a card has no border of its own (DG-06). The content runs edge to edge: `content={false}` on MainCard. | Adopted |
+
+\* Production `MainCard` currently uses `variant="h6"` (20px on the production scale) and `p: 2.5` (20px). 20px is outside the spacing scale (SPC-07) and h6 is a different size from the card title in the typography scale (TYP-06). Both must be settled with the team before `MainCard` is changed.
+
+## Actions in the card
+
+| ID | Rule | Status |
+|---|---|---|
+| CRD-20 | Actions for the whole card sit on the right of the header (`secondary` on MainCard, `action` on CardHeader). | Adopted |
+| CRD-21 | At most one visible action in the header (text button or icon button). More actions: one ⋮ menu ([menus](menus.md)). | Proposed |
+| CRD-22 | No `variant="contained"` in the card header. The card's actions are secondary to the page's. | Proposed |
+| CRD-23 | The whole card is not clickable. Navigation happens with a link or button in the card. | Proposed |
+
+```jsx
+// Right (production)
+<MainCard title="Registers" secondary={<Button size="small">Edit</Button>} content={false}>
+  <DataGrid … sx={gridInCardSx} />
+</MainCard>
+
+// Right (without MainCard, cardSx from theme/theme.ts)
+<Box sx={cardSx}>
+  <Box sx={{ display: 'flex', alignItems: 'center', p: 2 }}>
+    <Typography variant="h4" component="h2" sx={{ flex: 1 }}>Contact</Typography>
+    <MoreMenu items={…} />
+  </Box>
+  <Box sx={{ px: 2, pb: 2 }}>…</Box>
+</Box>
+
+// Wrong: shadow, custom title size, card in card, two filled buttons in the header
+<Paper elevation={3} sx={{ p: '18px' }}>
+  <Typography sx={{ fontSize: 18, fontWeight: 700 }}>Contact</Typography>
+  <Button variant="contained">Edit</Button><Button variant="contained">Export</Button>
+  <Card>…</Card>
+</Paper>
+```
+
+## Check before PR
+
+- [ ] Border, no shadow, no card in card
+- [ ] Title `h4`, actions on the right of the header, at most one visible
+- [ ] Table in a card without its own border
+
+---
+
+<!-- file: styleguide/components/dialog-drawer.md -->
+
+# Dialog and drawer
+
+Principle: a drawer for viewing and editing without losing the list, a dialog only for short questions.
+
+## Which one
+
+| ID | Need | Component | Status |
+|---|---|---|---|
+| DLG-01 | View details of, or edit, an item from a list | `<Drawer anchor="right">` | Adopted |
+| DLG-02 | Create something with more than two fields | `<Drawer anchor="right">` | Adopted |
+| DLG-03 | Give a name, one or two fields | `<Dialog maxWidth="xs" fullWidth>` | Adopted |
+| DLG-04 | Confirm an action that cannot be undone (Delete) | `<Dialog maxWidth="xs">` | Adopted |
+| DLG-05 | Confirmation after an action | `<Snackbar>` ([alert-snackbar](alert-snackbar.md)) | Adopted |
+| DLG-06 | An action that can be undone (Remove, Archive) | No dialog. `<Snackbar>` with Undo | Adopted |
+| DLG-07 | A process in several steps | Own page or full-width view with `<Stepper>`, not a dialog | Proposed |
+
+## Drawer
+
+| ID | Rule | Status |
+|---|---|---|
+| DRW-01 | Right side. Width `32rem` for a form, `36rem` for details with tables. `maxWidth: '100vw'`. | Adopted |
+| DRW-02 | Header: title `variant="h4"` on the left, close button (`IconButton` with `Close`, `aria-label="Close"`) on the right. | Adopted |
+| DRW-03 | Content: `px: 3, pt: 2, pb: 3`, scrolls on its own (`overflowY: 'auto'`). Header and button row stay fixed. | Adopted |
+| DRW-04 | Button row at the bottom: right-aligned, `borderTop: 1, borderColor: 'divider'`, `px: 3, py: 1.5`, Cancel then primary (BTN-10). | Adopted |
+| DRW-05 | A drawer that only shows (no editing) has no button row. Editing is opened with a text or icon button in the content. | Proposed |
+| DRW-06 | Esc and clicking outside close it. If the drawer has unsaved changes, ask first (a DLG-04 dialog: "Discard changes?"). | Proposed |
+
+```jsx
+<Drawer anchor="right" open={open} onClose={onClose}
+  slotProps={{ paper: { sx: { width: '32rem', maxWidth: '100vw', display: 'flex', flexDirection: 'column' } } }}>
+  <Box sx={{ display: 'flex', alignItems: 'center', px: 3, py: 1.5 }}>
+    <Typography variant="h4" component="h2" sx={{ flex: 1 }}>Register user</Typography>
+    <Tooltip title="Close"><IconButton aria-label="Close" onClick={onClose}><Close /></IconButton></Tooltip>
+  </Box>
+  <Box component="form" onSubmit={submit} sx={{ px: 3, pt: 2, pb: 3, display: 'flex', flexDirection: 'column', gap: 2, flex: 1, overflowY: 'auto' }}>
+    …
+  </Box>
+  <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1, px: 3, py: 1.5, borderTop: 1, borderColor: 'divider' }}>
+    <Button onClick={onClose}>Cancel</Button>
+    <Button variant="contained" onClick={submit} loading={busy}>Register</Button>
+  </Box>
+</Drawer>
+```
+
+## Dialog
+
+| ID | Rule | Status |
+|---|---|---|
+| DIA-01 | The title is a question or an action that names the object: "Delete group "Data analysts"?" | Adopted |
+| DIA-02 | The text states the consequence in one or two sentences: "12 members lose access. This cannot be undone." | Adopted |
+| DIA-03 | The primary button repeats the verb from the title ("Delete"), never "OK"/"Yes". Destructive: `color="error"`. | Adopted |
+| DIA-04 | `DialogActions sx={{ px: 3, pb: 2 }}`, Cancel then primary. | Adopted |
+| DIA-05 | No dialog on top of a dialog. No dialog just to show information (use a drawer). | Adopted |
+
+```jsx
+// Right
+<Dialog open onClose={onClose} maxWidth="xs" fullWidth>
+  <DialogTitle>Delete group "Data analysts"?</DialogTitle>
+  <DialogContent><DialogContentText>12 members lose access. This cannot be undone.</DialogContentText></DialogContent>
+  <DialogActions sx={{ px: 3, pb: 2 }}>
+    <Button onClick={onClose}>Cancel</Button>
+    <Button variant="contained" color="error" onClick={confirm}>Delete</Button>
+  </DialogActions>
+</Dialog>
+
+// Wrong
+<DialogTitle>Are you sure?</DialogTitle>
+<DialogActions><Button>No</Button><Button>Yes</Button></DialogActions>
+```
+
+## Check before PR
+
+- [ ] No dialog for Remove/Archive (use Undo)
+- [ ] The dialog title names the object; the primary button repeats the verb
+- [ ] Drawer: title h4, close button with `aria-label`, fixed button row
+
+---
+
+<!-- file: styleguide/components/alert-snackbar.md -->
+
+# Alert and snackbar
+
+Principle: a message stands where it applies, for as long as it applies. Confirmations disappear on their own; errors that need action stay.
+
+## Which one
+
+| ID | Situation | Component | Status |
+|---|---|---|---|
+| ALR-01 | Confirmation after an action the user took ("User registered") | `Snackbar` (SNB-01–03) | Adopted |
+| ALR-02 | An action that can be undone | `Snackbar` with Undo ([remove-with-undo](../patterns/remove-with-undo.md)) | Adopted |
+| ALR-03 | Loading or saving failed | `Alert severity="error"` where the content or form is | Proposed |
+| ALR-04 | A state the user needs to know about while working ("This price model is a draft", "Read only: you lack edit access") | `Alert severity="info"` or `"warning"` at the top of the content it applies to | Proposed |
+| ALR-05 | An error in one field | `helperText` on the field (FRM-07), not an Alert | Adopted |
+| ALR-06 | A system message for the whole solution (outage) | One `Alert` at the top of the page, below the breadcrumbs | Proposed |
+| ALR-07 | Confirming something that cannot be undone | Dialog (DLG-04), not an Alert | Adopted |
+
+## Alert
+
+| ID | Rule | Status |
+|---|---|---|
+| ALR-10 | The standard variant (`variant="standard"`, light background). Not `filled` or `outlined`. | Proposed |
+| ALR-11 | `severity` follows the meaning: `error` = something failed, `warning` = something may go wrong or is incomplete, `info` = neutral state, `success` = not used in Alert (use a snackbar). | Proposed |
+| ALR-12 | Stands where the error or state applies: at the top of the card, drawer or form. Not floating, not at the bottom of the page. | Proposed |
+| ALR-13 | At most one Alert per area. Several errors are collected in one Alert with a list. | Proposed |
+| ALR-14 | Text: what happened and what the user can do, in one or two sentences. `AlertTitle` only when the text is more than one sentence. | Proposed |
+| ALR-15 | Action in an Alert (`action`): at most one text button ("Try again", "Show details"). | Proposed |
+| ALR-16 | An error Alert cannot be closed by the user (no ×); it goes away when the error is fixed. An info Alert may have × if it is not important for the task. | Proposed |
+| ALR-17 | The icon is the theme default per `severity`. Do not swap or remove it (CLR-05: colour alone does not carry the meaning). | Adopted |
+
+```jsx
+// Right
+<Alert severity="error" action={<Button color="inherit" size="small" onClick={retry}>Try again</Button>}>
+  Could not load registers. Check your connection and try again.
+</Alert>
+
+<Alert severity="info">This price model is a draft. Customers are not affected until it is published.</Alert>
+
+// Wrong
+<Alert variant="filled" severity="success">Saved!</Alert>                      // a confirmation belongs in a snackbar
+<Alert severity="error" icon={false} sx={{ bgcolor: '#fdd' }}>Error 500</Alert> // no icon, hex, technical text
+<Alert severity="error">Email is required</Alert>                                // a field error belongs below the field
+```
+
+## Snackbar
+
+| ID | Rule | Status |
+|---|---|---|
+| SNB-01 | Bottom left (MUI default). One at a time; a new one replaces the old. | Adopted |
+| SNB-02 | Confirmation without an action: `autoHideDuration={2600}`. With Undo: `6000`. | Adopted |
+| SNB-03 | The text says what happened, in the past tense: "Anna Berg removed from Data analysts". | Adopted |
+| SNB-04 | Errors the user must act on are not shown in a snackbar, but in an `Alert` where the error is. | Proposed |
+
+## Check before PR
+
+- [ ] Confirmations are snackbars, not Alerts
+- [ ] Alert is the `standard` variant, stands where it applies, with the default icon
+- [ ] Error text says what the user can do
+
+---
+
+<!-- file: styleguide/components/menus.md -->
+
+# Menus (⋮ and action menus)
+
+Principle: the menu collects rare and secondary actions. What the user does often stays visible outside the menu.
+
+## When
+
+| ID | Rule | Status |
+|---|---|---|
+| MNU-01 | Use a menu for 2 or more secondary actions on the same object (row, card, page). One action: show it as a button. | Proposed |
+| MNU-02 | Save, search and the page's main action are never put in a menu. | Adopted |
+| MNU-03 | The menu opens from a ⋮ button: `<IconButton aria-label="More actions"><MoreVert /></IconButton>` with a `Tooltip`. Never `MoreHoriz` (BTN-12). | Adopted |
+| MNU-04 | At most two levels: a menu never opens a submenu inside a submenu (BRC-08). In action menus: no submenus at all. | Proposed |
+
+## Content and order
+
+| ID | Rule | Status |
+|---|---|---|
+| MNU-10 | Menu items are verbs in sentence case, without "…" unless the item opens a dialog or drawer that asks for more ("Rename…"). | Proposed |
+| MNU-11 | Order: most common first, then rarer. Destructive items (Delete, Remove) are always last, separated from the rest by a `<Divider />`. | Proposed |
+| MNU-12 | Destructive items use the normal text colour, not red. The consequence is explained in the confirmation dialog or with Undo. | Proposed |
+| MNU-13 | No icons in menu items (ICN-03). | Proposed |
+| MNU-14 | Items that are unavailable right now are shown disabled (`disabled`) when the user can understand why; hidden when the user can never use them (no access). | Proposed |
+| MNU-15 | At most 7 items. More: split, or move something to its own page. | Proposed |
+| MNU-16 | The menu is anchored to the button (`anchorEl`), opens downwards and right-aligned to the button (`anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}`, `transformOrigin={{ vertical: 'top', horizontal: 'right' }}`). | Proposed |
+| MNU-17 | Keyboard: arrow keys move, Enter selects, Esc closes and focus returns to the ⋮ button (MUI does this; do not override). | Adopted (A11Y-04) |
+
+```jsx
+// Right
+<Tooltip title="More actions">
+  <IconButton aria-label="More actions" onClick={(e) => setAnchor(e.currentTarget)}><MoreVert /></IconButton>
+</Tooltip>
+<Menu anchorEl={anchor} open={!!anchor} onClose={close}
+  anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
+  <MenuItem onClick={rename}>Rename…</MenuItem>
+  <MenuItem onClick={exportCsv}>Export CSV</MenuItem>
+  <Divider />
+  <MenuItem onClick={askDelete}>Delete…</MenuItem>
+</Menu>
+
+// Wrong
+<IconButton onClick={open}><MoreHoriz /></IconButton>             // horizontal, no name
+<Menu …>
+  <MenuItem><DeleteIcon /> <span style={{ color: 'red' }}>Delete</span></MenuItem>  // icon, red, first
+  <MenuItem>Save</MenuItem>                                         // main action in a menu
+  <MenuItem>More ▸</MenuItem>                                       // submenu
+</Menu>
+```
+
+## Check before PR
+
+- [ ] ⋮ is `MoreVert` with an `aria-label` and a `Tooltip`
+- [ ] No main action in the menu
+- [ ] Destructive items last, after a `Divider`
+- [ ] No icons, no submenus
+
+---
+
+<!-- file: styleguide/components/breadcrumbs.md -->
+
+# Breadcrumbs
+
+Principle: the user always sees where they are and can go one level up.
+
+| ID | Rule | Status |
+|---|---|---|
+| BRC-01 | Every page below the top level has breadcrumbs at the top, above the page title. | Adopted |
+| BRC-02 | The first crumb is "Home" and is a link. | Adopted |
+| BRC-03 | Crumbs with their own page are links. Crumbs without their own page (a group in the menu) are shown as text without a link. | Adopted |
+| BRC-04 | The last crumb is the current page, without a link, in a muted colour (`text.secondary`). | Adopted |
+| BRC-05 | Look as in production (`components/@extended/Breadcrumbs.tsx`): normal text colour, weight 500, underline and `primary.dark` (light) / `primary.light` (dark) only on hover and focus. Do not style breadcrumbs per page. | Adopted |
+| BRC-06 | Crumb names are the same as in the menu and the page title. | Adopted |
+| BRC-07 | Detail page: the last crumb is the object's name or ID ("GSRN 707057500012345678"). | Adopted |
+| BRC-08 | Menus have at most two levels. A submenu never opens another submenu. | Proposed (source: WIP draft) |
+
+```jsx
+// Right
+<Breadcrumbs aria-label="Breadcrumb">
+  <Link component={RouterLink} to="/">Home</Link>
+  <Typography color="text.primary">Admin</Typography>       {/* group, no page of its own */}
+  <Link component={RouterLink} to="/admin/iam">Users and access</Link>
+  <Typography color="text.secondary" aria-current="page">Anna Berg</Typography>
+</Breadcrumbs>
+
+// Wrong: last crumb is a link, custom colour, decorative icon
+<Breadcrumbs>
+  <Link href="/"><HomeIcon /> Home</Link>
+  <Link href="/admin/iam/anna" sx={{ color: '#0e6498', fontWeight: 700 }}>Anna Berg</Link>
+</Breadcrumbs>
+```
+
+---
+
+<!-- file: styleguide/components/top-menu.md -->
+
+# Top menu (icons on the right)
+
+Principle: what the user must see without searching is always visible. The rest is in one ⋮ menu with text. Nothing slides out or moves.
+
+| ID | Rule | Status |
+|---|---|---|
+| TOP-01 | Always visible icon buttons, from the left: Notifications, Documentation, (Language on bilingual pages), light/dark, profile. Each has a tooltip and an `aria-label` (BTN-06). | Adopted |
+| TOP-02 | The ⋮ button (`MoreVert`, BTN-12) is at the far right, after the profile, and opens a normal `Menu` with text: Data exchange, Developer. No icons in the menu items (ICN-03). | Adopted |
+| TOP-03 | Notifications shows the unread count with a `Badge` (`color="error"`). No badge when everything is read. Notifications are never hidden in a menu. | Adopted |
+| TOP-04 | No grid icon (Apps) for "more actions": it means "switch app". No button that slides out more icons. | Adopted |
+| TOP-05 | Help, Send us feedback and Settings are not shown in the top menu (Settings can go back into ⋮ if it is used). | Adopted |
+
+```jsx
+// Right
+<Tooltip title="Notifications"><IconButton aria-label="Notifications, 3 unread">
+  <Badge badgeContent={3} color="error"><NotificationsOutlined /></Badge>
+</IconButton></Tooltip>
+<Tooltip title="Documentation"><IconButton aria-label="Documentation"><MenuBookOutlined /></IconButton></Tooltip>
+{/* light/dark, profile */}
+<IconButton aria-label="More" onClick={openMenu}><MoreVert /></IconButton>
+<Menu …><MenuItem>Data exchange</MenuItem><MenuItem>Developer</MenuItem></Menu>
+```
+
+Decided by the GUI/UX team 2026-12-02. ⋮ is at the far right so it matches the ⋮ menus elsewhere in the solution (always last in the row).
+
+---
+
+<!-- file: styleguide/components/states.md -->
+
+# Empty, loading, error and no access
+
+Principle: the user always knows whether something is loading, whether it is empty, and why. One indicator at a time.
+
+## Empty
+
+| ID | Rule | Status |
+|---|---|---|
+| STA-01 | The text says what is missing *in this context*, not "No rows". Pattern: "No [things] [context]." Example: "No cases assigned to you." | Proposed (source: WIP draft) |
+| STA-02 | Tell an empty table from an empty search: `noRowsLabel` ("No users yet.") and `noResultsOverlayLabel` ("No users match the search."). | Adopted |
+| STA-03 | If the user can fix the emptiness, say how in the same sentence or with one text button: "No members yet. Add people above." | Adopted |
+| STA-04 | No illustrations or large icons in empty states. | Adopted |
+| STA-05 | Empty page (not a table): `<Typography variant="bodyLarge" color="text.secondary">`, left-aligned where the content would have been. | Proposed |
+
+## Loading
+
+| ID | Rule | Status |
+|---|---|---|
+| STA-10 | Table: skeleton via DataGrid `loading` (DG-10). | Proposed (source: WIP draft) |
+| STA-11 | A card or panel that fetches data: `<Skeleton variant="rounded">` at the height of the content. | Proposed |
+| STA-12 🔧 | The loading indicator is `<LinearProgress />` (indeterminate), at the top of the area that is loading (page, card, drawer). No `CircularProgress` in new code. Exception: `loading` on a `Button` (BTN-13), which MUI draws itself. | Adopted |
+| STA-13 | A button waiting for a response: `loading` on the button (BTN-13). | Adopted |
+| STA-14 | Never more than one loading indicator for the same content (no spinner on top of a skeleton). | Proposed (source: WIP draft) |
+| STA-15 | Show no indicator until 300 ms have passed, so fast responses do not flicker. | Proposed |
+
+> Decision 2026-12-02 (GUI/UX team): linear is the new indicator. Production uses `CircularProgress` in about 90 places today; those are to be replaced over time. Lint candidate: forbid importing `CircularProgress` in new files.
+
+## Error
+
+| ID | Rule | Status |
+|---|---|---|
+| STA-20 | Loading failed: `<Alert severity="error">` where the content should have been, saying what failed, with a "Try again" button (`action`). See [alert-snackbar](alert-snackbar.md). | Proposed |
+| STA-21 | Error text says what the user can do, not technical codes. A code/ID can go in `bodySmall` below. | Proposed |
+
+## No access
+
+| ID | Rule | Status |
+|---|---|---|
+| STA-30 | The page is shown with the normal shell (menu, breadcrumbs). The content is an `h1` title "No access", one sentence on why and who can give access, and one "Go to Home" button (`variant="contained"`). | Proposed (source: WIP draft) |
+| STA-31 | Part of a page without access: hide the part completely if the user gains nothing from knowing it exists; otherwise show "No access" in `text.secondary` where the content would have been. | Proposed |
+
+```jsx
+// Right: no access
+<Stack spacing={2} sx={{ maxWidth: 480 }}>
+  <Typography variant="h1">No access</Typography>
+  <Typography variant="bodyMedium">You don't have access to Price models. Ask an administrator in your organisation.</Typography>
+  <Box><Button variant="contained" component={RouterLink} to="/">Go to Home</Button></Box>
+</Stack>
+
+// Wrong: empty state
+localeText={{ noRowsLabel: 'No rows' }}
+<Box sx={{ textAlign: 'center' }}><InboxIcon sx={{ fontSize: 96 }} /><Typography>Nothing here!</Typography></Box>
+```
+
+---
+
+<!-- file: styleguide/patterns/list-page.md -->
+
+# Pattern: list page (PAT-1)
+
+Principle: the same kind of screen looks the same everywhere. Pick the pattern first, then the components.
+
+Use when the main content is a list of things the user searches and opens (users, cases, price models).
+
+1. Breadcrumbs (BRC-01).
+2. Page title `h1`. The main action ("Add user", `variant="contained"`) on the right of the same line.
+3. Tabs (`<Tabs>`) below the title if the page has several lists. No more than five tabs.
+4. One search field (`size="small"`, placeholder "Search") above the table on the left. Filters via the DataGrid panel (DG-05).
+5. DataGrid that fills the height (DG-03), count in the footer (DG-04).
+6. Clicking a row opens details in a drawer ([edit-in-drawer](edit-in-drawer.md)) or a [detail page](detail-page.md).
+
+```
+┌ Home / Admin / Users and access ──────────────────────────────┐
+│ Users and access                                [Add user]    │
+│ Users | Groups | Clients                                      │
+│ [Search            ]                                          │
+│ ┌ Name ─────── Email ─────────── Groups ────── Last signed in┐│
+│ │ …                                                          ││
+│ └──────────────────────────────────────────────── 78 users ──┘│
+└───────────────────────────────────────────────────────────────┘
+```
+
+Check: one primary button, one search field, no custom filter fields, no pagination.
+
+---
+
+<!-- file: styleguide/patterns/detail-page.md -->
+
+# Pattern: detail page (PAT-2)
+
+Use when one object has so much content that it needs its own page (metering point, case).
+
+1. Breadcrumbs where the last crumb is the object's name/ID (BRC-07).
+2. Title `h1` with the object's name. Key facts (status, ID) in `bodyMedium`/`text.secondary` below.
+3. Actions: one primary on the right of the title if there is an obvious main action, the rest in a ⋮ menu next to it ([menus](../components/menus.md)).
+4. Content in cards ([card](../components/card.md)) with `gap: 3`. Card title `h4`. Tabs only if the content is clearly divided.
+5. Display fields as label above value (see [form-fields](../components/form-fields.md#display-fields-read-only)), empty values `–`.
+
+---
+
+<!-- file: styleguide/patterns/edit-in-drawer.md -->
+
+# Pattern: view and edit in a drawer (PAT-3)
+
+Use to view or change one item without leaving the list.
+
+1. Clicking a row or "Add …" opens a `Drawer` from the right (DRW-01).
+2. View first: values as text. "Edit" (text button or icon button) makes the fields editable, or the drawer opens straight into editing when creating.
+3. Fixed button row at the bottom: Cancel, primary (DRW-04).
+4. Saving: `loading` on the button, the drawer closes, snackbar "User registered", the list shows the change.
+5. Errors: field errors below the field (FRM-07), other errors in an `Alert` at the top of the drawer. The drawer stays open.
+
+See [dialog-drawer](../components/dialog-drawer.md) for the code.
+
+---
+
+<!-- file: styleguide/patterns/remove-with-undo.md -->
+
+# Pattern: remove with Undo (PAT-4)
+
+Use when something is taken out of a list, group or link and can be put back (Remove, Archive). Replaces a confirmation dialog.
+
+1. One click on "Remove" (text button in the row or item in ⋮) removes at once.
+2. Snackbar: "Anna Berg removed from Data analysts" with `Undo`, `autoHideDuration={6000}`.
+3. Undo puts the item back in the same place.
+4. No dialog. Confirmation (DLG-04) only for a Delete that cannot be undone.
+
+```jsx
+const remove = (row) => {
+  setRows((r) => r.filter((x) => x.id !== row.id));
+  toast(`${row.name} removed from ${group.name}`, () => setRows((r) => insertAt(r, row, index)));
+};
+
+<Snackbar open={open} message={text} autoHideDuration={undo ? 6000 : 2600}
+  action={undo && <Button color="inherit" size="small" onClick={() => { undo(); setOpen(false); }}>Undo</Button>}
+  onClose={(_e, reason) => reason !== 'clickaway' && setOpen(false)} />
+```
+
+---
+
+<!-- file: styleguide/patterns/save-settings.md -->
+
+# Pattern: settings saved together (PAT-5, proposed)
+
+Use on configuration pages where several changes are saved together.
+
+1. "Unsaved changes" in `bodySmall`/`text.secondary` appears when something has changed.
+2. Save and Revert are visible buttons when there are changes (Save `contained`, Revert a text button). When navigating away with unsaved changes: a "Discard changes?" dialog.
+
+---
+
+<!-- file: styleguide/requirements/accessibility.md -->
+
+# Requirements: accessibility (WCAG 2.1 AA)
+
+These are requirements, not style. All new UI must meet them. Use the MUI components as they are and you get most of it for free.
+
+| ID | Requirement | WCAG | Check |
+|---|---|---|---|
+| A11Y-01 | Text contrast at least 4.5:1; large text (24px, or 18.7px at weight 500+) at least 3:1. | 1.4.3 | Contrast tool on every colour combination in light and dark mode |
+| A11Y-02 | Borders, icons and states needed to understand a component: at least 3:1 against the background. | 1.4.11 | Field border, checkbox, focus ring |
+| A11Y-03 | Colour is never the only carrier of information (CLR-05). | 1.4.1 | View the screen in greyscale |
+| A11Y-04 | Everything can be used with a keyboard, in a logical order, and focus is always visible (the theme's `focus-visible` ring). | 2.1.1, 2.4.7 | Tab through the page without a mouse |
+| A11Y-05 | Dialogs and drawers trap focus, Esc closes, focus returns to the button that opened them. (MUI does this; do not override.) | 2.4.3 | – |
+| A11Y-06 | Every icon button and field has an accessible name (`aria-label` or `label`). | 4.1.2 | Axe / Lighthouse with no errors |
+| A11Y-07 | Information and actions do not depend on hover. A tooltip is an extra, never the only place the information exists. | 1.4.13 | Use on a touch screen |
+| A11Y-08 | The page works at 200 % zoom and 400 % reflow (320px width) without losing content. Tables may scroll sideways. | 1.4.4, 1.4.10 | Browser zoom |
+| A11Y-09 | Headings in the right order (TYP-04), one `h1` per page, `aria-current="page"` on the last breadcrumb. | 1.3.1 | Heading list in Axe |
+| A11Y-10 | Click targets at least 24×24px (AA in WCAG 2.2, recommended). | 2.5.8 | – |
+| A11Y-11 | Status messages (snackbar, "Saved") are read out without moving focus. (MUI Snackbar has `role="alert"`.) | 4.1.3 | Screen reader |
+
+## Known contrast failures in today's production palette
+
+Calculated from `palette.ts` (2026-12-02). The UX team must decide on these; do not fix them on individual pages.
+
+| Combination | Contrast | Required | Where it hits |
+|---|---|---|---|
+| White text on `warning.main` #d66e20 | 3.44:1 | 4.5:1 | `Button variant="contained" color="warning"`, filled `Chip`/`Badge` |
+| White text on `info.main` #1986c3 | 4.01:1 | 4.5:1 | Filled info button, chip, badge |
+| White text on `success.main` #4f8352 | 4.47:1 | 4.5:1 | Filled success button, chip (just below) |
+| `info.main` #1986c3 as text on white | 4.01:1 | 4.5:1 | Info text and icons in light mode |
+| Dark mode: `secondary.main` #3a4f5a on #121212 | 2.18:1 | 4.5:1 | Everything with `color="secondary"` in dark mode |
+| Dark mode: `error.main` #de1c1c on #121212 | 3.83:1 | 4.5:1 | Error text below fields in dark mode |
+
+Proposal: use `warning.dark`/`info.dark`/`success.dark` as the fill colour (all above 4.5:1 with white text), and define separate `secondary` and `error` colours for dark mode.
+
+---
+
+<!-- file: styleguide/requirements/responsiveness.md -->
+
+# Requirements: responsiveness
+
+These are requirements, not style. IS Suite is desktop first, but must cope with small windows and zoom. Gnist web is mobile first and needs its own patterns (not covered yet).
+
+## Breakpoints (from the production theme)
+
+| Name | From | Typical |
+|---|---|---|
+| `xs` | 0 | Mobile, heavy zoom |
+| `sm` | 768px | Tablet, narrow window |
+| `md` | 1024px | Small laptop, split screen |
+| `lg` | 1266px | Normal desktop |
+| `xl` | 1440px | Large screen |
+
+| ID | Requirement | Status |
+|---|---|---|
+| RES-01 🔧 | Use `theme.breakpoints.up('md')` / responsive `sx` values (`{ xs: 1, md: 2 }`). Never custom media query numbers. | Adopted |
+| RES-02 | No horizontal scrolling of the whole page down to 320px (A11Y-08). Only tables scroll sideways, inside their card. | Adopted |
+| RES-03 | Tables on narrow screens: the columns keep their width (DG-02) and the table scrolls sideways. The first column (name/ID) may be pinned. No automatic card view in IS Suite. | Proposed |
+| RES-04 | Below `md`: cards that sit side by side are stacked. | Proposed |
+| RES-05 | Drawers are `maxWidth: '100vw'` and become full width on small screens. | Adopted |
+| RES-06 | Primary action, search and Save are visible at every width. Less important actions move into the ⋮ menu below `sm`. | Proposed (source: WIP draft) |
+| RES-07 | Page margins: `px: { xs: 2, md: 3 }`. | Proposed |
+| RES-08 | Text can be enlarged to 200 % without anything being cut off. No fixed heights on boxes with text. | Adopted |
+| RES-09 | Click targets on touch screens: at least 44×44px below `sm`. | Proposed |
+
+---
+
+<!-- file: theme/theme.ts -->
+
+# Appendix: MUI theme (theme/theme.ts)
+
+```ts
+// MUI theme for IS Suite, light and dark mode.
+// Mirrors the production theme in is-suite-ui (services/master-ui-v3/src/themes: palette.ts, typography.ts
+// and the component overrides that are visible on normal pages). Values are documented in
+// ../styleguide/tokens.json. Change both together.
+//
+// Usage (React + MUI 9):
+//   import { ThemeProvider, CssBaseline } from '@mui/material';
+//   import { makeTheme } from './theme';
+//   <ThemeProvider theme={makeTheme('light')}><CssBaseline /><App /></ThemeProvider>
+//
+// Font: Roboto 400 and 500, e.g. `npm i @fontsource/roboto` and
+//   import '@fontsource/roboto/400.css'; import '@fontsource/roboto/500.css';
+// MUI X DataGrid styling types (remove this line and MuiDataGrid below if you do not use DataGrid).
+import type {} from '@mui/x-data-grid/themeAugmentation';
+import { alpha, createTheme, darken, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
+
+declare module '@mui/material/styles' {
+	interface PaletteColor {
+		lighter: string;
+		darker: string;
+	}
+	interface SimplePaletteColorOptions {
+		lighter?: string;
+		darker?: string;
+	}
+	interface Palette {
+		inputBorder: string;
+		tableHeader: string;
+	}
+	interface PaletteOptions {
+		inputBorder?: string;
+		tableHeader?: string;
+	}
+}
+
+export type Mode = 'light' | 'dark';
+
+// Dark palette as in prod (palette.ts): primary #1986c3, error #de1c1c, otherwise MUI's dark defaults.
+export function makeTheme(mode: Mode = 'light'): Theme {
+	const dark = mode === 'dark';
+	const base = createTheme({
+		palette: {
+			mode,
+			primary: dark ? { main: '#1986c3', contrastText: '#000000' } : { main: '#0e6498' },
+			secondary: { main: '#3a4f5a' },
+			error: { main: dark ? '#de1c1c' : '#aa2828' },
+			warning: { main: '#d66e20' },
+			info: { main: '#1986c3' },
+			success: { main: '#4f8352' },
+		},
+	});
+	const p = base.palette;
+	const extend = (c: PaletteColor) => ({
+		...c,
+		lighter: dark ? darken(c.main, 0.82) : lighten(c.main, 0.9),
+		darker: darken(c.main, 0.7),
+	});
+	const tableHeader = p.action.hover;
+	const z1 = dark
+		? '0px 1px 1px rgb(0 0 0 / 14%), 0px 2px 1px rgb(0 0 0 / 12%), 0px 1px 3px rgb(0 0 0 / 20%)'
+		: `0px 1px 4px ${alpha(p.common.black, 0.08)}`;
+
+	const t = createTheme(base, {
+		palette: {
+			primary: extend(p.primary),
+			secondary: extend(p.secondary),
+			error: extend(p.error),
+			warning: extend(p.warning),
+			info: extend(p.info),
+			success: extend(p.success),
+			inputBorder: alpha(dark ? p.common.white : p.common.black, 0.23),
+			tableHeader,
+			DataGrid: { headerBg: tableHeader },
+		},
+		breakpoints: { values: { xs: 0, sm: 768, md: 1024, lg: 1266, xl: 1440 } },
+		typography: {
+			htmlFontSize: 16,
+			fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+			fontSize: 14,
+			fontWeightLight: 300,
+			fontWeightRegular: 400,
+			fontWeightMedium: 500,
+			fontWeightBold: 700,
+		},
+	});
+
+	const colors = ['primary', 'secondary', 'error', 'success', 'info', 'warning'] as const;
+	const focus = (c: (typeof colors)[number]) => ({
+		'&:focus-visible': { outline: `2px solid ${t.palette[c].dark}`, outlineOffset: 2 },
+	});
+
+	t.components = {
+		MuiButtonBase: { defaultProps: { disableRipple: true } },
+		MuiButton: {
+			defaultProps: { disableElevation: true },
+			styleOverrides: {
+				root: {
+					fontWeight: 400,
+					textTransform: 'none',
+					variants: colors.flatMap((c) => [
+						{ props: { variant: 'contained', color: c }, style: { '&:hover': { backgroundColor: t.palette[c].dark }, ...focus(c) } },
+						{ props: { variant: 'outlined', color: c }, style: { borderColor: t.palette[c].main, '&:hover': { color: t.palette[c].dark, backgroundColor: 'transparent', borderColor: t.palette[c].dark }, ...focus(c) } },
+						{ props: { variant: 'text', color: c }, style: { '&:hover': { color: t.palette[c].dark, backgroundColor: t.palette[c].lighter }, ...focus(c) } },
+					]),
+				},
+				contained: { '&.Mui-disabled': { backgroundColor: t.palette.action.disabledBackground } },
+				outlined: { '&.Mui-disabled': { backgroundColor: t.palette.action.disabledBackground } },
+				startIcon: { '&>*:nth-of-type(1)': { fontSize: 'inherit' } },
+				endIcon: { '&>*:nth-of-type(1)': { fontSize: 'inherit' } },
+			},
+		},
+		MuiIconButton: { styleOverrides: { root: { borderRadius: 4 } } },
+		MuiCheckbox: {
+			styleOverrides: {
+				root: { borderRadius: 0, color: t.palette.primary.main },
+				colorPrimary: {
+					'&:hover': { backgroundColor: t.palette.primary.lighter, color: t.palette.primary.main },
+					'&.Mui-focusVisible': { outline: `2px solid ${t.palette.primary.dark}`, outlineOffset: -4 },
+				},
+			},
+		},
+		MuiSwitch: {
+			styleOverrides: {
+				track: { opacity: 1, backgroundColor: t.palette.primary.main, boxSizing: 'border-box', '.MuiSwitch-switchBase:not(.Mui-checked) + &': { backgroundColor: t.palette.grey[600] } },
+				thumb: { borderRadius: '50%', transition: t.transitions.create(['width'], { duration: 200 }) },
+				switchBase: {
+					color: t.palette.common.white,
+					'&.Mui-checked': { color: t.palette.common.white, '& + .MuiSwitch-track': { opacity: 1 }, '&.Mui-disabled': { color: t.palette.background.paper } },
+					'&.Mui-disabled': { color: t.palette.background.paper, '+.MuiSwitch-track': { opacity: 0.3 } },
+				},
+				root: {
+					color: t.palette.text.primary, padding: 0, margin: 8, display: 'flex',
+					'& ~ .MuiFormControlLabel-label': { margin: 6 },
+					width: 44, height: 22,
+					'& .MuiSwitch-switchBase': { padding: 3, '&.Mui-checked': { transform: 'translateX(22px)' } },
+					'& .MuiSwitch-thumb': { width: 16, height: 16 },
+					'& .MuiSwitch-track': { borderRadius: 16 },
+				},
+				sizeSmall: {
+					width: 28, height: 16,
+					'& .MuiSwitch-switchBase': { padding: 3, '&.Mui-checked': { transform: 'translateX(12px)' } },
+					'& .MuiSwitch-thumb': { width: 10, height: 10 },
+					'& .MuiSwitch-track': { borderRadius: 8 },
+				},
+			},
+		},
+		MuiChip: { styleOverrides: { root: { borderRadius: 4, '&:active': { boxShadow: 'none' } } } },
+		MuiTooltip: { styleOverrides: { tooltip: { color: t.palette.background.paper } } },
+		MuiListItemButton: { styleOverrides: { root: { '&.Mui-selected': { color: t.palette.primary.main, '& .MuiListItemIcon-root': { color: t.palette.primary.main } } } } },
+		MuiMenuItem: { styleOverrides: { root: { fontSize: t.typography.body2.fontSize, '& .MuiListItemText-primary': { fontSize: 'inherit' } } } },
+		MuiPopover: { styleOverrides: { paper: { boxShadow: z1 } } },
+		MuiLink: { defaultProps: { underline: 'hover' } },
+		MuiInputBase: { styleOverrides: { root: { fontSize: t.typography.body2.fontSize } } },
+		MuiOutlinedInput: {
+			styleOverrides: {
+				input: { padding: '10.5px 14px 10.5px 12px' },
+				notchedOutline: { fontSize: t.typography.body1.fontSize, borderColor: t.palette.inputBorder },
+				root: {
+					'&:hover .MuiOutlinedInput-notchedOutline': { borderColor: t.palette.primary.light },
+					'&.Mui-focused .MuiOutlinedInput-notchedOutline': { border: `1px solid ${t.palette.primary.light}` },
+					'&.Mui-error:hover .MuiOutlinedInput-notchedOutline': { borderColor: t.palette.error.light },
+					'&.Mui-error.Mui-focused .MuiOutlinedInput-notchedOutline': { border: `1px solid ${t.palette.error.light}` },
+					'& .MuiInputBase-inputSizeSmall': { padding: '7.5px 8px 7.5px 12px' },
+					'& .MuiInputBase-inputMultiline': { padding: 0 },
+				},
+			},
+		},
+		MuiInputLabel: {
+			styleOverrides: {
+				root: { color: t.palette.text.secondary, '&:not(.MuiInputLabel-shrink)': { fontSize: t.typography.body2.fontSize } },
+				outlined: {
+					lineHeight: '0.8em',
+					'&.MuiInputLabel-sizeSmall': { lineHeight: '1em' },
+					'&.MuiInputLabel-shrink': { background: 'transparent', padding: '0 8px', marginLeft: -6, lineHeight: '1.4375em' },
+				},
+			},
+		},
+		MuiAutocomplete: {
+			styleOverrides: {
+				root: { '& .MuiOutlinedInput-root': { padding: '3px 9px' }, '& .MuiButtonBase-root': { color: t.palette.text.primary } },
+				option: { fontSize: t.typography.body2.fontSize },
+				popupIndicator: { width: 'auto', height: 'auto' },
+				clearIndicator: { width: 'auto', height: 'auto' },
+			},
+		},
+		MuiTab: {
+			styleOverrides: {
+				root: {
+					minHeight: 46, color: t.palette.text.primary, borderRadius: 4,
+					'&:hover': { backgroundColor: alpha(t.palette.primary.main, t.palette.action.hoverOpacity), color: t.palette.primary.main },
+					'&:focus-visible': { borderRadius: 4, outline: `2px solid ${t.palette.primary.main}`, outlineOffset: -3 },
+				},
+			},
+		},
+		MuiTabs: { styleOverrides: { vertical: { overflow: 'visible' } } },
+		MuiDialog: { styleOverrides: { root: { '& .MuiBackdrop-root': { backgroundColor: alpha('#000', 0.7) } } } },
+		MuiDialogTitle: { styleOverrides: { root: { fontSize: t.typography.h6.fontSize, fontWeight: 500 } } },
+		MuiDialogContentText: { styleOverrides: { root: { fontSize: t.typography.body2.fontSize, color: t.palette.text.primary } } },
+		MuiTypography: { styleOverrides: { gutterBottom: { marginBottom: 12 } } },
+		MuiDataGrid: {
+			styleOverrides: {
+				root: {
+					'--DataGrid-rowBorderColor': t.palette.divider,
+					borderColor: t.palette.divider,
+					fontSize: t.typography.body2.fontSize,
+					'& .MuiDataGrid-topContainer': { backgroundColor: t.palette.background.paper },
+					'& .MuiDataGrid-withBorderColor': { borderColor: t.palette.divider },
+				},
+			},
+		},
+	};
+	return t;
+}
+
+// Card as MainCard in IS Suite: 1px border in divider colour, radius 4, no shadow.
+export const cardSx = { border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'background.paper', minWidth: 0 } as const;
+
+// MUI X DataGrid inside a card: the card is the frame (dataGridInMainCardSx in prod).
+export const gridInCardSx = { border: 0, borderRadius: 0, '--DataGrid-t-color-background-base': 'transparent', backgroundColor: 'transparent' } as const;
+```

@@ -1,0 +1,65 @@
+# Card (Card / MainCard)
+
+Principle: a card groups content that belongs together under one title. The card is the frame; the content needs no frame of its own.
+
+In production the component is `MainCard` (`components/MainCard.tsx`, built on MUI `Card` + `CardHeader` + `CardContent`). Without MainCard: `cardSx` from [`theme/theme.ts`](../../theme/theme.ts).
+
+## When
+
+| ID | Rule | Status |
+|---|---|---|
+| CRD-01 | Use cards to split a detail page or a dashboard into distinct parts (Overview, Registers, Contact). | Adopted |
+| CRD-02 | No card around the page's whole content when there is only one part. A list page with one table has one card around the table, not cards in cards. | Proposed |
+| CRD-03 | Never a card inside a card. If a card needs sub-parts: `h5` headings or a `Divider` inside the card. | Adopted |
+
+## Look
+
+| ID | Rule | Status |
+|---|---|---|
+| CRD-10 | Border `1px solid divider`, radius 4px, no shadow (`border: true, boxShadow: false` on MainCard). | Adopted |
+| CRD-11 | Title at the top left with `variant="h4"` (16px / 500) and the right `component` for the level. | Proposed for production* |
+| CRD-12 | Inner padding `p: 2` (16px) in header and content. | Proposed* |
+| CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. | Proposed |
+| CRD-14 | Cards in the same row have equal height (`height: '100%'` in the grid cell). | Proposed |
+| CRD-15 | Spacing between cards `gap: 3` (24px) (SPC-04). | Adopted |
+| CRD-16 | A table in a card has no border of its own (DG-06). The content runs edge to edge: `content={false}` on MainCard. | Adopted |
+
+\* Production `MainCard` currently uses `variant="h6"` (20px on the production scale) and `p: 2.5` (20px). 20px is outside the spacing scale (SPC-07) and h6 is a different size from the card title in the typography scale (TYP-06). Both must be settled with the team before `MainCard` is changed.
+
+## Actions in the card
+
+| ID | Rule | Status |
+|---|---|---|
+| CRD-20 | Actions for the whole card sit on the right of the header (`secondary` on MainCard, `action` on CardHeader). | Adopted |
+| CRD-21 | At most one visible action in the header (text button or icon button). More actions: one ⋮ menu ([menus](menus.md)). | Proposed |
+| CRD-22 | No `variant="contained"` in the card header. The card's actions are secondary to the page's. | Proposed |
+| CRD-23 | The whole card is not clickable. Navigation happens with a link or button in the card. | Proposed |
+
+```jsx
+// Right (production)
+<MainCard title="Registers" secondary={<Button size="small">Edit</Button>} content={false}>
+  <DataGrid … sx={gridInCardSx} />
+</MainCard>
+
+// Right (without MainCard, cardSx from theme/theme.ts)
+<Box sx={cardSx}>
+  <Box sx={{ display: 'flex', alignItems: 'center', p: 2 }}>
+    <Typography variant="h4" component="h2" sx={{ flex: 1 }}>Contact</Typography>
+    <MoreMenu items={…} />
+  </Box>
+  <Box sx={{ px: 2, pb: 2 }}>…</Box>
+</Box>
+
+// Wrong: shadow, custom title size, card in card, two filled buttons in the header
+<Paper elevation={3} sx={{ p: '18px' }}>
+  <Typography sx={{ fontSize: 18, fontWeight: 700 }}>Contact</Typography>
+  <Button variant="contained">Edit</Button><Button variant="contained">Export</Button>
+  <Card>…</Card>
+</Paper>
+```
+
+## Check before PR
+
+- [ ] Border, no shadow, no card in card
+- [ ] Title `h4`, actions on the right of the header, at most one visible
+- [ ] Table in a card without its own border
