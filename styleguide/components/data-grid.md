@@ -9,7 +9,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-01 | `density="compact"`. | Adopted |
 | DG-02 | Columns have a fixed `width` that fits the content. Not `flex` on every column. One long text column may have `flex: 1` with a `minWidth`. | Adopted |
 | DG-03 | The table fills the window height down to the bottom (at least 320px) and the page itself does not scroll. Use the shared `useFillHeight` hook. | Adopted |
-| DG-04 | No pagination controls. The count is shown in the footer on the right: "78 users", with a filter "2 of 78 users" (`CountFooter`). | Adopted |
+| DG-04 | The footer depends on data volume and query cost, decided by the developer per table. **Small or cheap data:** show all rows, no pagination; the footer shows only the count on the right: "78 users", with a filter "2 of 78 users" (`CountFooter`). **Large data** (thousands or millions of hits) **or expensive queries:** MUI pagination with "Rows per page", server-side (`paginationMode="server"`, `rowCount`). Rule of thumb in mockups: under 100 rows, show all; over 100, paginate. | Adopted |
 | DG-05 | Use the built-in column menu (⋮ in the column header) and filter panel. No custom filter fields above the table. Search is the toolbar's quick filter (DG-15). | Adopted |
 | DG-06 | A DataGrid in a card has no border of its own: the card is the frame (`gridInCardSx`). | Adopted |
 | DG-07 | A list page has no page title (`h1`) and no card title when the breadcrumbs and/or tabs already name the list; the toolbar is the top of the card. When a title is needed (several tables on one page): `<Typography variant="h4">` above the toolbar. | Adopted |
@@ -80,6 +80,17 @@ function GridToolbar({ view, onView, onAdd }) {
   </Box>
 </Box>
 
+// Right: large data set, server-side pagination (DG-04)
+<DataGrid
+  rows={page.rows}
+  rowCount={page.total}
+  paginationMode="server"
+  paginationModel={paginationModel}
+  onPaginationModelChange={setPaginationModel}
+  pageSizeOptions={[25, 50, 100]}
+  …
+/>
+
 // Wrong: title, search field and contained button outside the table, stretched columns, pagination options, custom styling
 <Typography variant="h4">Active cases</Typography>
 <Stack direction="row" justifyContent="space-between">
@@ -89,14 +100,14 @@ function GridToolbar({ view, onView, onAdd }) {
 <DataGrid
   rows={rows}
   columns={columns.map((c) => ({ ...c, flex: 1 }))}  // stretches everything
-  pageSizeOptions={[10, 25, 50]}                      // pagination
+  pageSizeOptions={[10, 25, 50]}                      // pagination on 15 rows (DG-04)
   sx={{ border: '1px solid #ddd', fontSize: 13 }}     // hex and fontSize
 />
 ```
 
 ## Check before PR
 
-- [ ] `density="compact"`, no pagination, count in the footer
+- [ ] `density="compact"`; small data: all rows and the count in the footer; large data: server-side pagination
 - [ ] Toolbar inside the card: quick filters left; add action (text button with +), Columns, Filters, Density, Export, Search, ⋮ right
 - [ ] No search field, primary button or redundant title above the table
 - [ ] No `flex: 1` on more than one column

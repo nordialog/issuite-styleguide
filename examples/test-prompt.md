@@ -40,7 +40,7 @@ Open the result, then check:
 - [ ] **Drawer buttons**: Cancel is a text button left of Save, both at the right (BTN-04, BTN-10).
 - [ ] **Text**: sentence case everywhere ("Add metering point", not "ADD" or "Add Metering Point") (BTN-17, TYP-07).
 - [ ] **Empty values** shown as `–`, not "N/A" or "None" (EMP-01).
-- [ ] **Grid**: columns fit their content, the count is in the footer, no decoration such as coloured dots (DG).
+- [ ] **Grid**: columns fit their content, all 15 rows shown with the count in the footer and no pagination (DG-04), no decoration such as coloured dots (DG).
 - [ ] **Dark mode** works and text stays readable.
 - [ ] **Rule list** at the end: the tool names rule IDs, and explains any deviation.
 
