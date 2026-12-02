@@ -15,7 +15,7 @@ Build a "Metering points" list page in React + MUI with the IS Suite theme (make
 - Tabs: Active and Inactive.
 - A card with a DataGrid (free MUI X DataGrid) with the columns GSRN, Address, Grid area, Meter type, Last reading, Status.
 - 15 rows of realistic, clearly fake Norwegian data (18-digit GSRN starting with 7070575, Norwegian street addresses and postcodes, short grid area codes).
-- A search field above the grid that filters the rows, and an "Add" button.
+- The grid's toolbar inside the card (rule DG-15): an "Add metering point" text button with +, then the standard Columns, Filters, Density, Export and Search icons (search expands from the icon), then ⋮. No search field or button above the table.
 - Clicking a row opens a drawer where the metering point can be edited (Save and Cancel).
 - A light/dark mode toggle.
 - At the end of your answer, list the rule IDs from the guide you applied, and any you deviated from with the reason.
@@ -36,7 +36,8 @@ Open the result, then check:
 - [ ] **It renders**, from a double-click on `index.html` or in the tool's preview. A blank page is a fail; ask the tool to fix it once.
 - [ ] **Colours and type** look like IS Suite: blue primary `#0e6498`, Roboto, 14px body text, no bold except headings (CLR, TYP).
 - [ ] **Card**: a 1px border, no shadow; the card title is `h4` (16px/500); the DataGrid has no border of its own inside the card (CRD, DG).
-- [ ] **Buttons**: one contained primary per area ("Add"); in the drawer Cancel is a text button left of Save, both at the right (BTN-01, BTN-04, BTN-10).
+- [ ] **Toolbar** inside the table card: "+ Add metering point" as a text button, then Columns, Filters, Density, Export, Search and ⋮. Nothing above the table except breadcrumbs, title and tabs (DG-15, DG-16).
+- [ ] **Drawer buttons**: Cancel is a text button left of Save, both at the right (BTN-04, BTN-10).
 - [ ] **Text**: sentence case everywhere ("Add metering point", not "ADD" or "Add Metering Point") (BTN-17, TYP-07).
 - [ ] **Empty values** shown as `–`, not "N/A" or "None" (EMP-01).
 - [ ] **Grid**: columns fit their content, the count is in the footer, no decoration such as coloured dots (DG).

@@ -686,7 +686,7 @@ Principle: one clear main action per area, everything else quieter. The button l
 | BTN-13 | Waiting for a response: use `loading` on the button that was pressed. Not a separate spinner next to it. | Adopted |
 | BTN-14 | Do not disable the primary button to show that the form is incomplete. Keep it enabled, validate on press and move focus to the first error. | Proposed |
 | BTN-15 | Size: default (`medium`) in dialogs, drawers and forms. `size="small"` in toolbars, table cells and dense panels. Never `large`. | Proposed |
-| BTN-16 | No icon in the button text (`startIcon`) except "Add" (`Add`) in a toolbar above a table. | Proposed |
+| BTN-16 | No icon in the button text (`startIcon`) except the add action (`Add`, +) in a DataGrid toolbar (DG-15). | Proposed |
 | BTN-17 | Sentence case: "Add user", not "ADD USER" or "Add User". | Adopted |
 
 ```jsx
@@ -853,9 +853,9 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-02 | Columns have a fixed `width` that fits the content. Not `flex` on every column. One long text column may have `flex: 1` with a `minWidth`. | Adopted |
 | DG-03 | The table fills the window height down to the bottom (at least 320px) and the page itself does not scroll. Use the shared `useFillHeight` hook. | Adopted |
 | DG-04 | No pagination controls. The count is shown in the footer on the right: "78 users", with a filter "2 of 78 users" (`CountFooter`). | Adopted |
-| DG-05 | Use the built-in column menu (⋮ in the column header) and filter panel. No custom filter fields above the table, except one search field. | Adopted |
+| DG-05 | Use the built-in column menu (⋮ in the column header) and filter panel. No custom filter fields above the table. Search is the toolbar's quick filter (DG-15). | Adopted |
 | DG-06 | A DataGrid in a card has no border of its own: the card is the frame (`gridInCardSx`). | Adopted |
-| DG-07 | Title above the table: `<Typography variant="h4">`. | Proposed for production |
+| DG-07 | No title in the table card when the page title or a tab already names the list; the toolbar is the top of the card. When a title is needed (several tables on one page): `<Typography variant="h4">` above the toolbar. | Proposed |
 | DG-08 | Empty cells: `–` in `text.secondary` (EMP-01). | Adopted |
 | DG-09 | An empty table and an empty search each have their own specific text via `localeText` (see [states](states.md)). | Adopted |
 | DG-10 | Loading: `loading` on the DataGrid with `slotProps={{ loadingOverlay: { variant: 'skeleton', noRowsVariant: 'skeleton' } }}`. | Proposed (source: WIP draft) |
@@ -863,27 +863,72 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-12 | Actions per row: one visible icon button or one ⋮ menu in the last column. Never more than one icon button. | Proposed |
 | DG-13 | Numbers are right-aligned (`type: 'number'`), dates formatted `dd.MM.yyyy`. Relative time ("3 days ago") only for the last two weeks, with the exact date in a tooltip. | Adopted |
 | DG-14 | Long text does not wrap: one line with an ellipsis and the full text in `title`. | Adopted |
+| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button startIcon={<Add />}>New case</Button>`), then the standard icon buttons Columns, Filters, Density, Export, Search, then ⋮ for other actions (BTN-07). Every icon button has a tooltip. As in production (Case Management). | Adopted |
+| DG-16 | Search is the toolbar's quick filter: a search icon that expands into a field (`QuickFilter`). No search field and no primary button above or outside the table. The add action in the toolbar is a text button, not `contained` (exception to BTN-01 for list pages). | Adopted |
 
 ```jsx
-// Right
+// Right: toolbar inside the card (DG-15, DG-16)
+import {
+  DataGrid, Toolbar, ToolbarButton, ColumnsPanelTrigger, FilterPanelTrigger, ExportCsv,
+  QuickFilter, QuickFilterTrigger, QuickFilterControl, useGridApiContext,
+} from '@mui/x-data-grid';
+
+function GridToolbar({ view, onView, onAdd }) {
+  const apiRef = useGridApiContext();
+  const [densityEl, setDensityEl] = useState(null);
+  const setDensity = (d) => { apiRef.current.setDensity(d); setDensityEl(null); };
+  return (
+    <Toolbar>
+      <ToggleButtonGroup size="small" exclusive value={view} onChange={(e, v) => v && onView(v)}>
+        <ToggleButton value="mine">My cases <Chip size="small" label={15} sx={{ ml: 1 }} /></ToggleButton>
+        <ToggleButton value="all">All</ToggleButton>
+      </ToggleButtonGroup>
+      <Box sx={{ flex: 1 }} />
+      <Button startIcon={<Add />} onClick={onAdd}>New case</Button>
+      <Tooltip title="Columns"><ColumnsPanelTrigger render={<ToolbarButton />}><ViewColumn fontSize="small" /></ColumnsPanelTrigger></Tooltip>
+      <Tooltip title="Filters"><FilterPanelTrigger render={<ToolbarButton />}><FilterList fontSize="small" /></FilterPanelTrigger></Tooltip>
+      <Tooltip title="Density"><ToolbarButton onClick={(e) => setDensityEl(e.currentTarget)}><TableRows fontSize="small" /></ToolbarButton></Tooltip>
+      <Menu anchorEl={densityEl} open={!!densityEl} onClose={() => setDensityEl(null)}>
+        <MenuItem onClick={() => setDensity('compact')}>Compact</MenuItem>
+        <MenuItem onClick={() => setDensity('standard')}>Standard</MenuItem>
+        <MenuItem onClick={() => setDensity('comfortable')}>Comfortable</MenuItem>
+      </Menu>
+      <Tooltip title="Export"><ExportCsv render={<ToolbarButton />}><FileDownload fontSize="small" /></ExportCsv></Tooltip>
+      <QuickFilter>
+        <QuickFilterTrigger render={<ToolbarButton aria-label="Search" />}><Search fontSize="small" /></QuickFilterTrigger>
+        <QuickFilterControl placeholder="Search" />
+      </QuickFilter>
+      <Tooltip title="More actions"><ToolbarButton aria-label="More actions"><MoreVert fontSize="small" /></ToolbarButton></Tooltip>
+    </Toolbar>
+  );
+}
+
 <Box sx={cardSx}>
-  <Typography variant="h4" component="h2" sx={{ p: 2 }}>Users</Typography>
   <Box ref={ref} sx={{ height }}>
     <DataGrid
       rows={rows}
       columns={[
-        { field: 'name', headerName: 'Name', width: 220 },
-        { field: 'email', headerName: 'Email', width: 250 },
-        { field: 'groups', headerName: 'Groups', width: 260, renderCell: ({ value }) => value || <Dash /> },
+        { field: 'id', headerName: 'Case', width: 110 },
+        { field: 'title', headerName: 'Title', width: 280 },
+        { field: 'team', headerName: 'Team', width: 160, renderCell: ({ value }) => value || <Dash /> },
       ]}
-      {...gridDefaults('user')}
-      localeText={{ noRowsLabel: 'No users yet.', noResultsOverlayLabel: 'No users match the search.' }}
+      showToolbar
+      slots={{ toolbar: GridToolbar }}
+      slotProps={{ toolbar: { view, onView: setView, onAdd: openNewCase } }}
+      density="compact"
+      disableRowSelectionOnClick
+      localeText={{ noRowsLabel: 'No cases yet.', noResultsOverlayLabel: 'No cases match the search.' }}
       sx={gridInCardSx}
     />
   </Box>
 </Box>
 
-// Wrong
+// Wrong: title, search field and contained button outside the table, stretched columns, pagination options, custom styling
+<Typography variant="h4">Active cases</Typography>
+<Stack direction="row" justifyContent="space-between">
+  <TextField placeholder="Search" />
+  <Button variant="contained">New case</Button>
+</Stack>
 <DataGrid
   rows={rows}
   columns={columns.map((c) => ({ ...c, flex: 1 }))}  // stretches everything
@@ -895,6 +940,8 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 ## Check before PR
 
 - [ ] `density="compact"`, no pagination, count in the footer
+- [ ] Toolbar inside the card: quick filters left; add action (text button with +), Columns, Filters, Density, Export, Search, ⋮ right
+- [ ] No search field, primary button or redundant title above the table
 - [ ] No `flex: 1` on more than one column
 - [ ] `noRowsLabel` and `noResultsOverlayLabel` are set and specific
 - [ ] Empty cells show `–`
@@ -1362,24 +1409,28 @@ Principle: the same kind of screen looks the same everywhere. Pick the pattern f
 Use when the main content is a list of things the user searches and opens (users, cases, price models).
 
 1. Breadcrumbs (BRC-01).
-2. Page title `h1`. The main action ("Add user", `variant="contained"`) on the right of the same line.
-3. Tabs (`<Tabs>`) below the title if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.
-4. One search field (`size="small"`, placeholder "Search") above the table on the left. Filters via the DataGrid panel (DG-05).
-5. DataGrid that fills the height (DG-03), count in the footer (DG-04).
-6. Clicking a row opens details in a drawer ([edit-in-drawer](edit-in-drawer.md)) or a [detail page](detail-page.md).
+2. Page title `h1` (TYP-05). The main action is not here but in the table toolbar (DG-15).
+3. Tabs (`<Tabs>`) if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.
+4. One card with the DataGrid. Its toolbar is inside the card, above the column headers (DG-15): quick filters on the left; the add action ("New case", text button with +), Columns, Filters, Density, Export, Search and ⋮ on the right.
+5. No search field, main button or card title above the table (DG-07, DG-16). Filters via the DataGrid panel (DG-05).
+6. DataGrid that fills the height (DG-03).
+7. Clicking a row opens details in a drawer ([edit-in-drawer](edit-in-drawer.md)) or a [detail page](detail-page.md).
 
 ```
-┌ Home / Admin / Users and access ──────────────────────────────┐
-│ Users and access                                [Add user]    │
-│ Users | Groups | Clients                                      │
-│ [Search            ]                                          │
-│ ┌ Name ─────── Email ─────────── Groups ────── Last signed in┐│
-│ │ …                                                          ││
-│ └──────────────────────────────────────────────── 78 users ──┘│
-└───────────────────────────────────────────────────────────────┘
+┌ Home / Case Management ───────────────────────────────────────────────┐
+│ Case Management                                                       │
+│ Cases | Tasks                                                         │
+│ ───────────────────────────────────────────────────────────────────── │
+│ ┌───────────────────────────────────────────────────────────────────┐ │
+│ │ [My cases 15|Metering 11|All]   + New case  ▥  ≡  ⇅  ⤓  🔍  ⋮     │ │
+│ │ Case ──── Title ─────────── Status ──── Priority ──── Team        │ │
+│ │ …                                                                 │ │
+│ │                                                             footer│ │
+│ └───────────────────────────────────────────────────────────────────┘ │
+└───────────────────────────────────────────────────────────────────────┘
 ```
 
-Check: one primary button, one search field, no custom filter fields, no pagination.
+Check: everything for the table is in its toolbar; nothing above the table but breadcrumbs, title and tabs; no custom filter fields.
 
 ---
 
