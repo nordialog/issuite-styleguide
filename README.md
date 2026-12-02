@@ -21,6 +21,7 @@ Maintained by the GUI/UX team. Status: draft, 2026-12-02.
 | [`theme/theme.ts`](theme/theme.ts) | Ready MUI theme (`makeTheme('light' \| 'dark')`), the same as the production theme in is-suite-ui |
 | [`styleguide-all.md`](styleguide-all.md) | Everything above in one file for uploading to AI tools. Generated, do not edit. |
 | [`AI-INSTRUCTIONS.md`](AI-INSTRUCTIONS.md) | Ready instruction text to paste into AI tools |
+| [`examples/test-prompt.md`](examples/test-prompt.md) | Test prompt for trying the guide in an AI tool, with a checklist for the result |
 | [`AGENTS.md`](AGENTS.md) | For AI agents working in this repository: how to use and how to edit the guide |
 
 ## Using the theme in a React project

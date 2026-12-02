@@ -16,7 +16,17 @@ Follow the attached IS Suite style guide (styleguide-all.md) for all UI:
 - When you deviate from a rule, name its ID (e.g. BTN-04) and say why.
 
 The style guide decides look and interaction. It does not decide business rules or data; use realistic, clearly fake sample data.
+
+Delivery (mockups made in a chat or prototyping tool):
+- Deliver ONE self-contained index.html that opens by double-clicking it
+  (load React, MUI and Emotion from esm.sh or unpkg; no build step, no local server).
+- If your tool has a live preview/artifact, also show it there.
+- If a build step is truly unavoidable, give the exact commands
+  (e.g. npm install && npm run dev) and the URL to open.
+- Before you answer, verify the page actually renders (not a blank page).
 ```
+
+If you cannot upload files, link to the combined file instead: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md (not every tool can open links, so uploading is safer).
 
 ## Where to put it
 
@@ -30,6 +40,10 @@ The style guide decides look and interaction. It does not decide business rules 
 | One chat, no project | Paste the text first in the chat | Attach `styleguide-all.md` |
 
 Coding agents that work in a repository do better with the separate files than with the combined one, because they open only the files they need. Chat tools do better with the single file.
+
+## Try it
+
+[`examples/test-prompt.md`](examples/test-prompt.md) is a ready test prompt (a metering point list with an edit drawer) and a checklist for judging the result.
 
 ## Check the result
 

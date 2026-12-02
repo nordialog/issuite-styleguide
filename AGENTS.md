@@ -22,6 +22,8 @@ Status and rule IDs:
 - When you deviate from a rule, give its ID and the reason.
 - Run the "Check before PR" list at the bottom of each component file you used.
 
+**Delivery of a mockup** (unless the project you work in says otherwise): one self-contained `index.html` that opens by double-clicking it, with React, MUI and Emotion from esm.sh or unpkg (no build step, no server). Show it in your live preview too if you have one. If a build is unavoidable, give the exact commands and the URL. Check that the page actually renders before you answer.
+
 A chat tool without file access can use [`styleguide-all.md`](styleguide-all.md) instead: the whole guide and the theme in one file.
 
 ## 2. Editing the guide
