@@ -1,0 +1,13 @@
+# Changelog
+
+Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one each time the guide or the theme changes; the number and date are at the top of the file. If you uploaded the file to an AI tool, compare its version with the newest one here and upload it again when it has changed.
+
+Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
+
+## 1.0 · 2026-12-02
+
+First shared version.
+- Guide: foundations, typography, buttons, selection controls, form fields, DataGrid, card, dialog and drawer, alert and snackbar, menus, breadcrumbs, top menu, states, tabs; list page, detail page, edit in drawer, remove with undo, save settings; accessibility and responsiveness.
+- Tabs: full-width divider under tabs (TAB-01).
+- DataGrid: toolbar inside the table card with the add action, standard icons and search (DG-15, DG-16); footer by data volume, show all under 100 rows and paginate above (DG-04); no page or card title on list pages when breadcrumbs or tabs name the list (DG-07).
+- MUI theme in `theme/theme.ts`.

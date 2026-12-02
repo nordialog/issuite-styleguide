@@ -8,6 +8,8 @@ This repository is the UI style guide for IS Suite (React + MUI). It contains no
 
 If you were pointed here to build a screen, mockup or component:
 
+**Use the newest version.** If you have web access, fetch the newest combined file at the start of each task: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md. Use it instead of a local or uploaded copy when its version is newer; if the fetch fails, use the local copy. If you have no web access, tell the user which version and date you use (the `Version:` line at the top of `styleguide-all.md`) and suggest they check [CHANGELOG.md](CHANGELOG.md) for a newer one.
+
 1. Read [`styleguide/README.md`](styleguide/README.md) first: principles, contents and rule ID prefixes.
 2. Then read [`foundations.md`](styleguide/foundations.md) and [`typography.md`](styleguide/typography.md).
 3. Then the component files for what you build (`styleguide/components/*.md`) and the pattern for the page type (`styleguide/patterns/*.md`: list page, detail page, edit in drawer ...).
@@ -36,7 +38,8 @@ A chat tool without file access can use [`styleguide-all.md`](styleguide-all.md)
   - Everything else is `Proposed`.
   - A rule taken from the UX team's WIP document is `Proposed (source: WIP draft)`, never `Adopted`, until the team decides.
 - **Tokens and theme:** a change to colours, spacing or typography goes into `styleguide/tokens.json` and `theme/theme.ts` in the same commit, and the text that refers to it.
-- **`styleguide-all.md` is generated.** Never edit it. The GitHub Action rebuilds it on every push to `main`. You may run `node scripts/build-all.mjs` locally to check the result.
+- **`styleguide-all.md` is generated.** Never edit it. Run `node scripts/build-all.mjs` before you commit: it rebuilds the file and raises the version (`1.N`, with today's date) when the content changed. The GitHub Action does the same on push to `main` if you forget.
+- **Changelog:** for every change that raises the version, add an entry at the top of [CHANGELOG.md](CHANGELOG.md) with the new version, the date and one line per change, naming the rule IDs.
 - **Keep it general.** No names of internal prototype tools, projects, customers or people. Write "the GUI/UX team" for decisions.
 - **Minimal rules.** One decision per row, checkable with yes or no, with one right/wrong example. No decoration in examples.
 
@@ -46,4 +49,4 @@ A chat tool without file access can use [`styleguide-all.md`](styleguide-all.md)
 - [ ] New rules have the next free ID and a status
 - [ ] Nothing from the WIP draft marked `Adopted`
 - [ ] `tokens.json` and `theme/theme.ts` agree
-- [ ] `styleguide-all.md` not edited by hand
+- [ ] `styleguide-all.md` not edited by hand; build run, new version in CHANGELOG.md

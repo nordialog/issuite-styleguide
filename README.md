@@ -10,7 +10,7 @@ Maintained by the GUI/UX team. Status: draft, 2026-12-02.
 2. Copy the text in [`AI-INSTRUCTIONS.md`](AI-INSTRUCTIONS.md) into your AI tool's custom instructions or project.
 3. Upload `styleguide-all.md` to the same project, and ask for your screen as usual.
 
-[`AI-INSTRUCTIONS.md`](AI-INSTRUCTIONS.md) also says where this goes in each tool.
+[`AI-INSTRUCTIONS.md`](AI-INSTRUCTIONS.md) also says where this goes in each tool. The file has a version number and date at the top; when [CHANGELOG.md](CHANGELOG.md) shows a newer version, download it again and replace the old one.
 
 ## What is in the repository
 
@@ -21,6 +21,7 @@ Maintained by the GUI/UX team. Status: draft, 2026-12-02.
 | [`theme/theme.ts`](theme/theme.ts) | Ready MUI theme (`makeTheme('light' \| 'dark')`), the same as the production theme in is-suite-ui |
 | [`styleguide-all.md`](styleguide-all.md) | Everything above in one file for uploading to AI tools. Generated, do not edit. |
 | [`AI-INSTRUCTIONS.md`](AI-INSTRUCTIONS.md) | Ready instruction text to paste into AI tools |
+| [`CHANGELOG.md`](CHANGELOG.md) | Version of `styleguide-all.md` and what changed |
 | [`examples/test-prompt.md`](examples/test-prompt.md) | Test prompt for trying the guide in an AI tool, with a checklist for the result |
 | [`AGENTS.md`](AGENTS.md) | For AI agents working in this repository: how to use and how to edit the guide |
 

@@ -1,5 +1,11 @@
 # IS Suite style guide, all in one file
 
+Version: 1.0 · 2026-12-02 · content 1c2c9d53e36d
+
+Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
+Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
+AI tools: tell the user which version and date of the style guide you use. If you can fetch the newest version link, do so and use it when it is newer.
+
 Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
 Contains 23 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
 Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
