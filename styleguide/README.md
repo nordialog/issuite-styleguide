@@ -29,6 +29,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
 | | [`components/alert-snackbar.md`](components/alert-snackbar.md) | Alert or snackbar, variants and placement |
 | | [`components/menus.md`](components/menus.md) | ⋮ menus: content, order, destructive items |
+| | [`components/tabs.md`](components/tabs.md) | Tabs: divider line, when to use, horizontal or vertical, URL |
 | | [`components/breadcrumbs.md`](components/breadcrumbs.md) | Breadcrumbs and menu depth |
 | | [`components/top-menu.md`](components/top-menu.md) | Icons on the right of the top menu |
 | | [`components/states.md`](components/states.md) | Empty, loading, error, no access |
@@ -77,6 +78,7 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | CRD | components/card.md | DLG, DRW, DIA | components/dialog-drawer.md |
 | ALR, SNB | components/alert-snackbar.md | MNU | components/menus.md |
 | BRC | components/breadcrumbs.md | TOP | components/top-menu.md |
+| TAB | components/tabs.md | | |
 | STA | components/states.md | PAT | patterns/*.md |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
@@ -84,5 +86,5 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 
 - A new rule is a new row with the next ID, status `Proposed` and one right/wrong pair. The UX team sets `Adopted`.
 - File names are the component name in English (`date-picker.md`, `tabs.md`).
-- Start narrow: the components here appear everywhere. Others (tabs, tooltip, chips, date picker, charts) are added when needed.
+- Start narrow: the components here appear everywhere. Others (tooltip, chips, date picker, charts) are added when needed.
 - Next step for enforcement: ESLint rules for what can be checked by machine (marked 🔧 in the rules), and screenshot tests of the patterns in light and dark mode.

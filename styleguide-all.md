@@ -1,7 +1,7 @@
 # IS Suite style guide, all in one file
 
 Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
-Contains 22 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
+Contains 23 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
 Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
 
 
@@ -40,6 +40,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
 | | [`components/alert-snackbar.md`](components/alert-snackbar.md) | Alert or snackbar, variants and placement |
 | | [`components/menus.md`](components/menus.md) | ⋮ menus: content, order, destructive items |
+| | [`components/tabs.md`](components/tabs.md) | Tabs: divider line, when to use, horizontal or vertical, URL |
 | | [`components/breadcrumbs.md`](components/breadcrumbs.md) | Breadcrumbs and menu depth |
 | | [`components/top-menu.md`](components/top-menu.md) | Icons on the right of the top menu |
 | | [`components/states.md`](components/states.md) | Empty, loading, error, no access |
@@ -88,6 +89,7 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | CRD | components/card.md | DLG, DRW, DIA | components/dialog-drawer.md |
 | ALR, SNB | components/alert-snackbar.md | MNU | components/menus.md |
 | BRC | components/breadcrumbs.md | TOP | components/top-menu.md |
+| TAB | components/tabs.md | | |
 | STA | components/states.md | PAT | patterns/*.md |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
@@ -95,7 +97,7 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 
 - A new rule is a new row with the next ID, status `Proposed` and one right/wrong pair. The UX team sets `Adopted`.
 - File names are the component name in English (`date-picker.md`, `tabs.md`).
-- Start narrow: the components here appear everywhere. Others (tabs, tooltip, chips, date picker, charts) are added when needed.
+- Start narrow: the components here appear everywhere. Others (tooltip, chips, date picker, charts) are added when needed.
 - Next step for enforcement: ESLint rules for what can be checked by machine (marked 🔧 in the rules), and screenshot tests of the patterns in light and dark mode.
 
 ---
@@ -1170,6 +1172,65 @@ Principle: the menu collects rare and secondary actions. What the user does ofte
 
 ---
 
+<!-- file: styleguide/components/tabs.md -->
+
+# Tabs
+
+Principle: tabs switch between views of the same thing at the same level. A full-width line under the tabs shows where the tab area ends.
+
+## Rules
+
+| ID | Rule | Status |
+|---|---|---|
+| TAB-01 | Tabs always have a full-width divider line underneath: wrap `<Tabs>` in a `Box` with `borderBottom: 1, borderColor: 'divider'`. The line runs the full width of the area, not only under the tabs. As in production. | Adopted |
+| TAB-02 | Use tabs for parallel views of the same object or list (Active / Inactive, Overview / Registers / Readings). Not for steps in a process (use a stepper), not for navigation to other pages, and not to hide a single short section. | Proposed |
+| TAB-03 | At most five horizontal tabs. More than that: rethink the structure, or use vertical tabs on a detail page (TAB-04). | Proposed |
+| TAB-04 | Horizontal tabs are the default. Vertical tabs (`orientation="vertical"`) only on a detail page with many sections, at the left, with the divider on the right (`borderRight: 1, borderColor: 'divider'`). | Proposed |
+| TAB-05 | The selected tab is in the URL (`?tab=registers`), so a link, reload and the Back button open the same tab. | Proposed |
+| TAB-06 | Tabs sit directly above the content they switch, below the page title and breadcrumbs. Not inside a card header. | Proposed |
+| TAB-07 | Tab labels are one or two words, nouns, no icons. A count may follow in the label: "Inactive (3)". | Proposed |
+| TAB-08 | Use the theme's `Tabs`/`Tab` unchanged: no custom colours, indicator or font size in `sx`. | Adopted |
+
+```jsx
+// Right: full-width divider, selected tab in the URL
+const [params, setParams] = useSearchParams();
+const tab = params.get('tab') ?? 'active';
+
+<Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+  <Tabs value={tab} onChange={(e, v) => setParams({ tab: v })} aria-label="Metering points">
+    <Tab label="Active" value="active" />
+    <Tab label="Inactive" value="inactive" />
+  </Tabs>
+</Box>
+<Box sx={{ pt: 2 }}>{tab === 'active' ? <ActiveGrid /> : <InactiveGrid />}</Box>
+
+// Right: vertical tabs on a detail page
+<Box sx={{ display: 'flex', gap: 3 }}>
+  <Tabs orientation="vertical" value={tab} onChange={onChange} sx={{ borderRight: 1, borderColor: 'divider', flexShrink: 0 }}>
+    <Tab label="Overview" value="overview" />
+    <Tab label="Registers" value="registers" />
+    <Tab label="Readings" value="readings" />
+  </Tabs>
+  <Box sx={{ flex: 1, minWidth: 0 }}>{content}</Box>
+</Box>
+
+// Wrong: no divider, state only in memory, custom styling, icons, steps as tabs
+const [tab, setTab] = useState(0);
+<Tabs value={tab} onChange={(e, v) => setTab(v)} sx={{ '& .MuiTab-root': { fontSize: 13, color: '#0e6498' } }}>
+  <Tab icon={<ListIcon />} label="Step 1: Choose customer" />
+  <Tab icon={<EditIcon />} label="Step 2: Enter details" />
+</Tabs>
+```
+
+## Check before PR
+
+- [ ] `Tabs` wrapped in a `Box` with a full-width `borderBottom` (or `borderRight` for vertical tabs)
+- [ ] At most five horizontal tabs
+- [ ] Selected tab in the URL
+- [ ] Short noun labels, no icons, no custom styling
+
+---
+
 <!-- file: styleguide/components/breadcrumbs.md -->
 
 # Breadcrumbs
@@ -1302,7 +1363,7 @@ Use when the main content is a list of things the user searches and opens (users
 
 1. Breadcrumbs (BRC-01).
 2. Page title `h1`. The main action ("Add user", `variant="contained"`) on the right of the same line.
-3. Tabs (`<Tabs>`) below the title if the page has several lists. No more than five tabs.
+3. Tabs (`<Tabs>`) below the title if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.
 4. One search field (`size="small"`, placeholder "Search") above the table on the left. Filters via the DataGrid panel (DG-05).
 5. DataGrid that fills the height (DG-03), count in the footer (DG-04).
 6. Clicking a row opens details in a drawer ([edit-in-drawer](edit-in-drawer.md)) or a [detail page](detail-page.md).
