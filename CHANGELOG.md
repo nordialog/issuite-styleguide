@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.4 · 2026-12-03
+
+- DataGrid toolbar: 1.2 is reversed. The add action and other action buttons always sit to the left of the standard icons (DG-15, list page pattern). Decided by the GUI/UX team.
+
 ## 1.2 · 2026-12-03
 
 - DataGrid toolbar: the list's main action (text button with +) now sits at the far right, after the standard icons and ⋮ (DG-15, list page pattern). Decided by the GUI/UX team.
