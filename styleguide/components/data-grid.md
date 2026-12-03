@@ -20,7 +20,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-12 | Actions per row: one visible icon button or one ⋮ menu in the last column. Never more than one icon button. | Proposed |
 | DG-13 | Numbers are right-aligned (`type: 'number'`), dates formatted `dd.MM.yyyy`. Relative time ("3 days ago") only for the last two weeks, with the exact date in a tooltip. | Adopted |
 | DG-14 | Long text does not wrap: one line with an ellipsis and the full text in `title`. | Adopted |
-| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button startIcon={<Add />}>New case</Button>`), then the standard icon buttons Columns, Filters, Density, Export, Search, then ⋮ for other actions (BTN-07). Every icon button has a tooltip. As in production (Case Management). | Adopted |
+| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the standard icon buttons Columns, Filters, Density, Export, Search, then ⋮ for other actions (BTN-07), and last, at the far right, the list's main action as a text button with a plus (`<Button startIcon={<Add />}>New case</Button>`). Every icon button has a tooltip. Decided by the GUI/UX team (production Case Management still has the action before the icons). | Adopted |
 | DG-16 | Search is the toolbar's quick filter: a search icon that expands into a field (`QuickFilter`). No search field and no primary button above or outside the table. The add action in the toolbar is a text button, not `contained` (exception to BTN-01 for list pages). | Adopted |
 
 ```jsx
@@ -41,7 +41,6 @@ function GridToolbar({ view, onView, onAdd }) {
         <ToggleButton value="all">All</ToggleButton>
       </ToggleButtonGroup>
       <Box sx={{ flex: 1 }} />
-      <Button startIcon={<Add />} onClick={onAdd}>New case</Button>
       <Tooltip title="Columns"><ColumnsPanelTrigger render={<ToolbarButton />}><ViewColumn fontSize="small" /></ColumnsPanelTrigger></Tooltip>
       <Tooltip title="Filters"><FilterPanelTrigger render={<ToolbarButton />}><FilterList fontSize="small" /></FilterPanelTrigger></Tooltip>
       <Tooltip title="Density"><ToolbarButton onClick={(e) => setDensityEl(e.currentTarget)}><TableRows fontSize="small" /></ToolbarButton></Tooltip>
@@ -56,6 +55,7 @@ function GridToolbar({ view, onView, onAdd }) {
         <QuickFilterControl placeholder="Search" />
       </QuickFilter>
       <Tooltip title="More actions"><ToolbarButton aria-label="More actions"><MoreVert fontSize="small" /></ToolbarButton></Tooltip>
+      <Button startIcon={<Add />} onClick={onAdd} sx={{ ml: 1 }}>New case</Button>
     </Toolbar>
   );
 }
@@ -108,7 +108,7 @@ function GridToolbar({ view, onView, onAdd }) {
 ## Check before PR
 
 - [ ] `density="compact"`; small data: all rows and the count in the footer; large data: server-side pagination
-- [ ] Toolbar inside the card: quick filters left; add action (text button with +), Columns, Filters, Density, Export, Search, ⋮ right
+- [ ] Toolbar inside the card: quick filters left; Columns, Filters, Density, Export, Search, ⋮, then the add action (text button with +) at the far right
 - [ ] No search field, primary button or redundant title above the table
 - [ ] No `flex: 1` on more than one column
 - [ ] `noRowsLabel` and `noResultsOverlayLabel` are set and specific

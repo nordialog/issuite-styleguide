@@ -6,7 +6,7 @@ Use when the main content is a list of things the user searches and opens (users
 
 1. Breadcrumbs (BRC-01).
 2. Tabs (`<Tabs>`) if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.
-3. One card with the DataGrid. Its toolbar is inside the card, above the column headers (DG-15): quick filters on the left; the add action ("New case", text button with +), Columns, Filters, Density, Export, Search and ⋮ on the right.
+3. One card with the DataGrid. Its toolbar is inside the card, above the column headers (DG-15): quick filters on the left; Columns, Filters, Density, Export, Search and ⋮ on the right, then the add action ("New case", text button with +) at the far right.
 4. No page title, card title, search field or main button above the table when the breadcrumbs and/or tabs name the list (DG-07, DG-16). Filters via the DataGrid panel (DG-05).
 5. DataGrid that fills the height (DG-03). Footer: count only for small data, pagination for large data (DG-04).
 6. Clicking a row opens details in a drawer ([edit-in-drawer](edit-in-drawer.md)) or a [detail page](detail-page.md).
@@ -16,7 +16,7 @@ Use when the main content is a list of things the user searches and opens (users
 │ Cases | Tasks                                                         │
 │ ───────────────────────────────────────────────────────────────────── │
 │ ┌───────────────────────────────────────────────────────────────────┐ │
-│ │ [My cases 15|Metering 11|All]   + New case  ▥  ≡  ⇅  ⤓  🔍  ⋮     │ │
+│ │ [My cases 15|Metering 11|All]   ▥  ≡  ⇅  ⤓  🔍  ⋮  + New case     │ │
 │ │ Case ──── Title ─────────── Status ──── Priority ──── Team        │ │
 │ │ …                                                                 │ │
 │ │                                                             footer│ │
