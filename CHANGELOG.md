@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.13 · 2026-12-03
+
+- DataGrid toolbar: action buttons (the add action and links such as an errors page) are neutral text buttons in the normal text colour with a grey hover, not blue (DG-15, list page pattern, example code). As in production.
+
 ## 1.12 · 2026-12-03
 
 - New component file splitter.md: resizable panels with a 1px divider line and a DragIndicator grip, keyboard and screen reader support, as in production (SPL-01 to SPL-06).
