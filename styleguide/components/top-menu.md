@@ -9,8 +9,7 @@ Principle: what the user must see without searching is always visible. The rest 
 | TOP-03 | Notifications shows the unread count with a `Badge` (`color="error"`). No badge when everything is read. Notifications are never hidden in a menu. | Adopted |
 | TOP-04 | No grid icon (Apps) for "more actions": it means "switch app". No button that slides out more icons. | Adopted |
 | TOP-05 | Help and Send us feedback are not shown in the top menu. Settings is not a separate icon button; it is the last item in ⋮ (TOP-02). | Adopted |
-| TOP-06 | Settings (last item in ⋮) opens a right `Drawer` (DRW-01), not a dialog. Each change applies at once and is remembered for the user, so there is no button row: only the close button in the header (no Save, Done or Close buttons). Personal: Language and Number format as select fields (FRM-01). Workspace: Manage widgets as a list row (`ListItemButton` with primary and secondary text and a `ChevronRight`). Section titles `h5`. | Proposed (on trial) |
-| TOP-07 | The Documentation icon (`MenuBookOutlined`, tooltip "Help") opens a small `Menu`: Documentation, Restart guided tour. The guided tour is help, not a setting, so it is not in Settings. | Proposed (on trial) |
+| TOP-06 | Settings (last item in ⋮) opens a right `Drawer` (DRW-01), not a dialog. Each change applies at once and is remembered for the user, so there is no button row: only the close button in the header (no Save, Done or Close buttons). Personal: Language and Number format as select fields (FRM-01). Workspace: Manage widgets. Other (replaces a collapsible "Advanced settings"): Mark as test (`Switch` at the right end of the row; shows a `Chip` "Test" (`color="warning"`) next to the logo) and Restart guided tour. Rows are `ListItemButton` with primary and secondary text and a `ChevronRight` (or the `Switch`). Section titles `h5`. | Proposed (on trial) |
 
 ```jsx
 // Right
@@ -28,4 +27,4 @@ Principle: what the user must see without searching is always visible. The rest 
 </Menu>
 ```
 
-Decided by the GUI/UX team 2026-12-02. ⋮ is at the far right so it matches the ⋮ menus elsewhere in the solution (always last in the row). Settings added to the bottom of ⋮ 2026-12-03, since it is used in prod. Its dialog with both Close and Done (which did the same thing) was replaced by an instant-apply drawer (TOP-06).
+Decided by the GUI/UX team 2026-12-02. ⋮ is at the far right so it matches the ⋮ menus elsewhere in the solution (always last in the row). Settings added to the bottom of ⋮ 2026-12-03, since it is used in prod. Its dialog with both Close and Done (which did the same thing) was replaced by an instant-apply drawer (TOP-06). The Documentation icon stays a direct link.
