@@ -5,7 +5,7 @@ Principle: what the user must see without searching is always visible. The rest 
 | ID | Rule | Status |
 |---|---|---|
 | TOP-01 | Always visible icon buttons, from the left: Notifications, Documentation, (Language on bilingual pages), light/dark, profile. Each has a tooltip and an `aria-label` (BTN-06). | Adopted |
-| TOP-02 | The ⋮ button (`MoreVert`, BTN-12) is at the far right, after the profile, and opens a normal `Menu` with text: Data exchange, Developer, then a `Divider` and Settings. Only Settings has an icon (`ListItemIcon` with `SettingsOutlined`) so it stands apart; the other items have none (ICN-03). | Adopted |
+| TOP-02 | The ⋮ button (`MoreVert`, BTN-12) is at the far right, after the profile, and opens a normal `Menu` with text: Data exchange, Developer, then a `Divider` and Settings. No icons in the menu items (ICN-03). | Adopted |
 | TOP-03 | Notifications shows the unread count with a `Badge` (`color="error"`). No badge when everything is read. Notifications are never hidden in a menu. | Adopted |
 | TOP-04 | No grid icon (Apps) for "more actions": it means "switch app". No button that slides out more icons. | Adopted |
 | TOP-05 | Help and Send us feedback are not shown in the top menu. Settings is not a separate icon button; it is the last item in ⋮ (TOP-02). | Adopted |
@@ -22,7 +22,7 @@ Principle: what the user must see without searching is always visible. The rest 
   <MenuItem>Data exchange</MenuItem>
   <MenuItem>Developer</MenuItem>
   <Divider />
-  <MenuItem><ListItemIcon><SettingsOutlined fontSize="small" /></ListItemIcon>Settings</MenuItem>
+  <MenuItem>Settings</MenuItem>
 </Menu>
 ```
 
