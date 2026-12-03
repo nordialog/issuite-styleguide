@@ -20,10 +20,11 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-12 | Actions per row: one visible icon button or one ⋮ menu in the last column. Never more than one icon button. | Proposed |
 | DG-13 | Numbers are right-aligned (`type: 'number'`), dates formatted `dd.MM.yyyy`. Relative time ("3 days ago") only for the last two weeks, with the exact date in a tooltip. | Adopted |
 | DG-14 | Long text does not wrap: one line with an ellipsis and the full text in `title`. | Adopted |
-| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button color="inherit" startIcon={<Add />} sx={{ color: 'text.primary' }}>New case</Button>`), then the standard icon buttons Columns, Filters, Density, Export, Search, then ⋮ for other actions (BTN-07). Action buttons (text buttons such as the add action or a link like "Import errors" with a fitting icon) always sit to the left of the standard icons, never after them. They are neutral text buttons (`color="inherit"`, text in `text.primary`, grey hover background), never blue (`color="primary"`) or contained. Every icon button has a tooltip. As in production (Case Management). | Adopted |
+| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button color="inherit" startIcon={<Add />} sx={{ color: 'text.primary' }}>New case</Button>`), then the standard icon buttons Refresh (when the data can change while the page is open), Columns, Filters, Density, Export, Search, then ⋮ for other actions (BTN-07). Action buttons (text buttons such as the add action or a link like "Import errors" with a fitting icon) always sit to the left of the standard icons, never after them. They are neutral text buttons (`color="inherit"`, text in `text.primary`, grey hover background), never blue (`color="primary"`) or contained. Every icon button has a tooltip. As in production (Case Management). | Adopted |
 | DG-16 | Search is the toolbar's quick filter: a search icon that expands into a field (`QuickFilter`). No search field and no primary button above or outside the table. The add action in the toolbar is a text button, not `contained` (exception to BTN-01 for list pages). | Adopted |
 | DG-17 | Important tables (work lists, large data sets) let the user save their own layout: which columns are shown, their order and width. The toolbar's ⋮ (last, at the far right) has **Save layout** and **Reset layout**, in that order. Reset goes back to the table's default layout. Small tables and tables in drawers have no saved layout. As in production. | Adopted |
 | DG-18 | **Variants of the same list are a segmented quick filter, not tabs.** When the choices show the same kind of rows from the same source (Ongoing / FASIT, My cases / All), put them as a `ToggleButtonGroup size="small" exclusive` at the left of the toolbar (DG-15), styled as segments: a thin frame around the group, normal case text, the selected segment raised (`segmentedSx` below). Size small: text `body2`, the same size as the cells, and the group about as high as the toolbar icon buttons (32px). Columns and the toolbar action may change with the choice. The choice is kept in the URL. Counts in the segments only when they are small and cheap to get; the footer already shows the count. Tabs are for different content (TAB-09). As in production (Case Management). | Adopted |
+| DG-19 | **Each variant loads once.** With a segmented quick filter (DG-18), each variant fetches its data the first time it is shown, with skeleton rows while it loads (DG-10), and is then kept in memory for the page visit. Switching back is instant, with no new fetch and no skeleton, and the variant keeps its own search, filter, sorting and page. Refresh (the toolbar's first icon, DG-15) loads the current variant again. This matters for slow sources (external systems). | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -39,7 +40,7 @@ import {
   QuickFilter, QuickFilterTrigger, QuickFilterControl, useGridApiContext,
 } from '@mui/x-data-grid';
 
-function GridToolbar({ view, onView, onAdd }) {
+function GridToolbar({ view, onView, onAdd, onRefresh }) {
   const apiRef = useGridApiContext();
   const [densityEl, setDensityEl] = useState(null);
   const [moreEl, setMoreEl] = useState(null); // ⋮ with Save layout / Reset layout (DG-17)
@@ -55,6 +56,7 @@ function GridToolbar({ view, onView, onAdd }) {
       </ToggleButtonGroup>
       <Box sx={{ flex: 1 }} />
       <Button color="inherit" startIcon={<Add />} onClick={onAdd} sx={{ color: 'text.primary' }}>New case</Button>
+      <Tooltip title="Refresh"><ToolbarButton onClick={onRefresh}><Refresh fontSize="small" /></ToolbarButton></Tooltip>
       <Tooltip title="Columns"><ColumnsPanelTrigger render={<ToolbarButton />}><ViewColumn fontSize="small" /></ColumnsPanelTrigger></Tooltip>
       <Tooltip title="Filters"><FilterPanelTrigger render={<ToolbarButton />}><FilterList fontSize="small" /></FilterPanelTrigger></Tooltip>
       <Tooltip title="Density"><ToolbarButton onClick={(e) => setDensityEl(e.currentTarget)}><TableRows fontSize="small" /></ToolbarButton></Tooltip>
@@ -128,6 +130,7 @@ function GridToolbar({ view, onView, onAdd }) {
 - [ ] Toolbar inside the card: quick filters left; add action (neutral text button with +, not blue) left of Columns, Filters, Density, Export, Search, ⋮ on the right
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
 - [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
+- [ ] Each variant loads once with skeleton rows, is kept when switching, and Refresh reloads it (DG-19)
 - [ ] No search field, primary button or redundant title above the table
 - [ ] No `flex: 1` on more than one column
 - [ ] `noRowsLabel` and `noResultsOverlayLabel` are set and specific

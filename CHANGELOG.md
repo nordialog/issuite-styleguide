@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.18 · 2026-12-03
+
+- DataGrid: each variant of a segmented quick filter loads once with skeleton rows and is kept for the visit; switching back is instant and keeps search, filter and sorting; Refresh reloads (new DG-19). Refresh is the first standard toolbar icon when the data can change (DG-15). As in production.
+
 ## 1.17 · 2026-12-03
 
 - Buttons: the example icon for a toolbar link is no longer named; any fitting icon is allowed (BTN-16, DG-15).
