@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.12 · 2026-12-03
+
+- New component file splitter.md: resizable panels with a 1px divider line and a DragIndicator grip, keyboard and screen reader support, as in production (SPL-01 to SPL-06).
+
 ## 1.6 · 2026-12-03
 
 - DataGrid: important tables have Save layout and Reset layout in the toolbar's ⋮, so users keep their own columns, order and widths (new DG-17). As in production.

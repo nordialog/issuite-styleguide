@@ -30,6 +30,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/alert-snackbar.md`](components/alert-snackbar.md) | Alert or snackbar, variants and placement |
 | | [`components/menus.md`](components/menus.md) | ⋮ menus: content, order, destructive items |
 | | [`components/tabs.md`](components/tabs.md) | Tabs: divider line, when to use, horizontal or vertical, URL |
+| | [`components/splitter.md`](components/splitter.md) | Resizable panels: handle look, keyboard, accessibility |
 | | [`components/breadcrumbs.md`](components/breadcrumbs.md) | Breadcrumbs and menu depth |
 | | [`components/top-menu.md`](components/top-menu.md) | Icons on the right of the top menu |
 | | [`components/states.md`](components/states.md) | Empty, loading, error, no access |
@@ -78,7 +79,7 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | CRD | components/card.md | DLG, DRW, DIA | components/dialog-drawer.md |
 | ALR, SNB | components/alert-snackbar.md | MNU | components/menus.md |
 | BRC | components/breadcrumbs.md | TOP | components/top-menu.md |
-| TAB | components/tabs.md | | |
+| TAB | components/tabs.md | SPL | components/splitter.md |
 | STA | components/states.md | PAT | patterns/*.md |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
