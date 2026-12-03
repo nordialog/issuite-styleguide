@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.14 · 2026-12-03 · content 9114ed6676a5
+Version: 1.15 · 2026-12-03 · content 484f53711c15
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -873,8 +873,16 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button color="inherit" startIcon={<Add />} sx={{ color: 'text.primary' }}>New case</Button>`), then the standard icon buttons Columns, Filters, Density, Export, Search, then ⋮ for other actions (BTN-07). Action buttons (text buttons such as the add action or a link like "Import errors" with `ErrorOutlineOutlined` as its icon) always sit to the left of the standard icons, never after them. They are neutral text buttons (`color="inherit"`, text in `text.primary`, grey hover background), never blue (`color="primary"`) or contained. Every icon button has a tooltip. As in production (Case Management). | Adopted |
 | DG-16 | Search is the toolbar's quick filter: a search icon that expands into a field (`QuickFilter`). No search field and no primary button above or outside the table. The add action in the toolbar is a text button, not `contained` (exception to BTN-01 for list pages). | Adopted |
 | DG-17 | Important tables (work lists, large data sets) let the user save their own layout: which columns are shown, their order and width. The toolbar's ⋮ (last, at the far right) has **Save layout** and **Reset layout**, in that order. Reset goes back to the table's default layout. Small tables and tables in drawers have no saved layout. As in production. | Adopted |
+| DG-18 | **Variants of the same list are a segmented quick filter, not tabs.** When the choices show the same kind of rows from the same source (Ongoing / FASIT, My cases / All), put them as a `ToggleButtonGroup size="small" exclusive` at the left of the toolbar (DG-15), styled as segments: a thin frame around the group, normal case text, the selected segment raised (`segmentedSx` below). Columns and the toolbar action may change with the choice. The choice is kept in the URL. Counts in the segments only when they are small and cheap to get; the footer already shows the count. Tabs are for different content (TAB-09). As in production (Case Management). | Adopted |
 
 ```jsx
+// Segmented quick filter (DG-18)
+const segmentedSx = {
+  border: 1, borderColor: 'divider', borderRadius: 2, p: 0.5, gap: 0.5,
+  '& .MuiToggleButtonGroup-grouped': { border: 0, borderRadius: 1.5, textTransform: 'none', typography: 'body1', px: 1.5, py: 0.25, color: 'text.secondary' },
+  '& .MuiToggleButtonGroup-grouped.Mui-selected': { bgcolor: 'action.selected', color: 'text.primary', boxShadow: 1 },
+};
+
 // Right: toolbar inside the card (DG-15, DG-16, DG-17)
 import {
   DataGrid, Toolbar, ToolbarButton, ColumnsPanelTrigger, FilterPanelTrigger, ExportCsv,
@@ -891,7 +899,7 @@ function GridToolbar({ view, onView, onAdd }) {
   const setDensity = (d) => { apiRef.current.setDensity(d); setDensityEl(null); };
   return (
     <Toolbar>
-      <ToggleButtonGroup size="small" exclusive value={view} onChange={(e, v) => v && onView(v)}>
+      <ToggleButtonGroup size="small" exclusive value={view} onChange={(e, v) => v && onView(v)} sx={segmentedSx}>
         <ToggleButton value="mine">My cases <Chip size="small" label={15} sx={{ ml: 1 }} /></ToggleButton>
         <ToggleButton value="all">All</ToggleButton>
       </ToggleButtonGroup>
@@ -969,6 +977,7 @@ function GridToolbar({ view, onView, onAdd }) {
 - [ ] `density="compact"`; small data: all rows and the count in the footer; large data: server-side pagination
 - [ ] Toolbar inside the card: quick filters left; add action (neutral text button with +, not blue) left of Columns, Filters, Density, Export, Search, ⋮ on the right
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
+- [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
 - [ ] No search field, primary button or redundant title above the table
 - [ ] No `flex: 1` on more than one column
 - [ ] `noRowsLabel` and `noResultsOverlayLabel` are set and specific
@@ -1267,6 +1276,7 @@ Principle: tabs switch between views of the same thing at the same level. A full
 | TAB-06 | Tabs sit directly above the content they switch, below the page title and breadcrumbs. Not inside a card header. | Proposed |
 | TAB-07 | Tab labels are one or two words, nouns, no icons. A count may follow in the label: "Inactive (3)". | Proposed |
 | TAB-08 | Use the theme's `Tabs`/`Tab` unchanged: no custom colours, indicator or font size in `sx`. | Adopted |
+| TAB-09 | Tabs switch between **different content**: another kind of object, another table, another view (Cases / Tasks, Outages / Timeline). When the choices are only variants or subsets of the same list (Ongoing / FASIT, My cases / All), use the segmented quick filter in the DataGrid toolbar instead (DG-18). | Adopted |
 
 ```jsx
 // Right: full-width divider, selected tab in the URL

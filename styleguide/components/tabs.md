@@ -14,6 +14,7 @@ Principle: tabs switch between views of the same thing at the same level. A full
 | TAB-06 | Tabs sit directly above the content they switch, below the page title and breadcrumbs. Not inside a card header. | Proposed |
 | TAB-07 | Tab labels are one or two words, nouns, no icons. A count may follow in the label: "Inactive (3)". | Proposed |
 | TAB-08 | Use the theme's `Tabs`/`Tab` unchanged: no custom colours, indicator or font size in `sx`. | Adopted |
+| TAB-09 | Tabs switch between **different content**: another kind of object, another table, another view (Cases / Tasks, Outages / Timeline). When the choices are only variants or subsets of the same list (Ongoing / FASIT, My cases / All), use the segmented quick filter in the DataGrid toolbar instead (DG-18). | Adopted |
 
 ```jsx
 // Right: full-width divider, selected tab in the URL
