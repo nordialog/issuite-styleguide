@@ -25,7 +25,7 @@ Principle: one clear main action per area, everything else quieter. The button l
 | BTN-13 | Waiting for a response: use `loading` on the button that was pressed. Not a separate spinner next to it. | Adopted |
 | BTN-14 | Do not disable the primary button to show that the form is incomplete. Keep it enabled, validate on press and move focus to the first error. | Proposed |
 | BTN-15 | Size: default (`medium`) in dialogs, drawers and forms. `size="small"` in toolbars, table cells and dense panels. Never `large`. | Proposed |
-| BTN-16 | No icon in the button text (`startIcon`) except action buttons in a DataGrid toolbar (DG-15): the add action (`Add`, +) and other actions with a fitting icon, such as `ErrorOutlineOutlined` on a link to an errors page. | Proposed |
+| BTN-16 | No icon in the button text (`startIcon`) except action buttons in a DataGrid toolbar (DG-15): the add action (`Add`, +) and other actions with a fitting icon, such as a link to a related page. | Proposed |
 | BTN-17 | Sentence case: "Add user", not "ADD USER" or "Add User". | Adopted |
 
 ```jsx

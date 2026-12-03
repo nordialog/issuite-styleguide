@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.17 · 2026-12-03
+
+- Buttons: the example icon for a toolbar link is no longer named; any fitting icon is allowed (BTN-16, DG-15).
+
 ## 1.16 · 2026-12-03
 
 - DataGrid: the segmented quick filter is size small, with text the same size as the cells and the height of the toolbar icon buttons (DG-18, example code). As in production.
