@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.5 · 2026-12-03
+
+- Dialog and drawer: forms with one or two fields now open in a drawer, like larger forms (DLG-03, on trial). Dialogs are for confirmations (DLG-04) and for opening a larger object inside another task (new DLG-08). DIA-05 and the principle updated to match. Decided by the GUI/UX team as a trial.
+
 ## 1.4 · 2026-12-03
 
 - DataGrid toolbar: 1.2 is reversed. The add action and other action buttons always sit to the left of the standard icons (DG-15, list page pattern). Decided by the GUI/UX team.

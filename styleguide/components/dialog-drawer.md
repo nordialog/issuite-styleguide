@@ -1,6 +1,6 @@
 # Dialog and drawer
 
-Principle: a drawer for viewing and editing without losing the list, a dialog only for short questions.
+Principle: a drawer for viewing, creating and editing without losing the list. A dialog interrupts, so keep it for confirmations and for larger things that take over the task. When in doubt, use a drawer.
 
 ## Which one
 
@@ -8,11 +8,12 @@ Principle: a drawer for viewing and editing without losing the list, a dialog on
 |---|---|---|---|
 | DLG-01 | View details of, or edit, an item from a list | `<Drawer anchor="right">` | Adopted |
 | DLG-02 | Create something with more than two fields | `<Drawer anchor="right">` | Adopted |
-| DLG-03 | Give a name, one or two fields | `<Dialog maxWidth="xs" fullWidth>` | Adopted |
+| DLG-03 | Create or edit with one or two fields (give a name, change a start and end time) | `<Drawer anchor="right">`, same as DLG-02, so small and large forms look alike | Proposed (on trial, replaces the earlier dialog rule) |
 | DLG-04 | Confirm an action that cannot be undone (Delete) | `<Dialog maxWidth="xs">` | Adopted |
 | DLG-05 | Confirmation after an action | `<Snackbar>` ([alert-snackbar](alert-snackbar.md)) | Adopted |
 | DLG-06 | An action that can be undone (Remove, Archive) | No dialog. `<Snackbar>` with Undo | Adopted |
 | DLG-07 | A process in several steps | Own page or full-width view with `<Stepper>`, not a dialog | Proposed |
+| DLG-08 | Open a larger, self-contained object in the middle of another task, where the user should come back to where they were (open a case from inside a customer view) | Large `<Dialog maxWidth="lg" fullWidth>` | Proposed (judgment call: use it when a drawer would be too narrow for the object) |
 
 ## Drawer
 
@@ -50,7 +51,7 @@ Principle: a drawer for viewing and editing without losing the list, a dialog on
 | DIA-02 | The text states the consequence in one or two sentences: "12 members lose access. This cannot be undone." | Adopted |
 | DIA-03 | The primary button repeats the verb from the title ("Delete"), never "OK"/"Yes". Destructive: `color="error"`. | Adopted |
 | DIA-04 | `DialogActions sx={{ px: 3, pb: 2 }}`, Cancel then primary. | Adopted |
-| DIA-05 | No dialog on top of a dialog. No dialog just to show information (use a drawer). | Adopted |
+| DIA-05 | No dialog on top of a dialog. No dialog just to show details of an item or to edit a few fields (use a drawer, DLG-01, DLG-03). | Adopted |
 
 ```jsx
 // Right
@@ -70,6 +71,7 @@ Principle: a drawer for viewing and editing without losing the list, a dialog on
 
 ## Check before PR
 
+- [ ] Create and edit forms open in a drawer, also with one or two fields
 - [ ] No dialog for Remove/Archive (use Undo)
 - [ ] The dialog title names the object; the primary button repeats the verb
 - [ ] Drawer: title h4, close button with `aria-label`, fixed button row
