@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.14 · 2026-12-03
+
+- Buttons: a DataGrid toolbar action other than add may also have a fitting icon, such as an outlined error icon on a link to an errors page (BTN-16, DG-15).
+
 ## 1.13 · 2026-12-03
 
 - DataGrid toolbar: action buttons (the add action and links such as an errors page) are neutral text buttons in the normal text colour with a grey hover, not blue (DG-15, list page pattern, example code). As in production.
