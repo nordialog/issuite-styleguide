@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.6 · 2026-12-03
+
+- DataGrid: important tables have Save layout and Reset layout in the toolbar's ⋮, so users keep their own columns, order and widths (new DG-17). As in production.
+
 ## 1.5 · 2026-12-03
 
 - Dialog and drawer: forms with one or two fields now open in a drawer, like larger forms (DLG-03, on trial). Dialogs are for confirmations (DLG-04) and for opening a larger object inside another task (new DLG-08). DIA-05 and the principle updated to match. Decided by the GUI/UX team as a trial.

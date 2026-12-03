@@ -22,9 +22,10 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-14 | Long text does not wrap: one line with an ellipsis and the full text in `title`. | Adopted |
 | DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button startIcon={<Add />}>New case</Button>`), then the standard icon buttons Columns, Filters, Density, Export, Search, then ⋮ for other actions (BTN-07). Action buttons (text buttons such as the add action) always sit to the left of the standard icons, never after them. Every icon button has a tooltip. As in production (Case Management). | Adopted |
 | DG-16 | Search is the toolbar's quick filter: a search icon that expands into a field (`QuickFilter`). No search field and no primary button above or outside the table. The add action in the toolbar is a text button, not `contained` (exception to BTN-01 for list pages). | Adopted |
+| DG-17 | Important tables (work lists, large data sets) let the user save their own layout: which columns are shown, their order and width. The toolbar's ⋮ (last, at the far right) has **Save layout** and **Reset layout**, in that order. Reset goes back to the table's default layout. Small tables and tables in drawers have no saved layout. As in production. | Adopted |
 
 ```jsx
-// Right: toolbar inside the card (DG-15, DG-16)
+// Right: toolbar inside the card (DG-15, DG-16, DG-17)
 import {
   DataGrid, Toolbar, ToolbarButton, ColumnsPanelTrigger, FilterPanelTrigger, ExportCsv,
   QuickFilter, QuickFilterTrigger, QuickFilterControl, useGridApiContext,
@@ -33,6 +34,10 @@ import {
 function GridToolbar({ view, onView, onAdd }) {
   const apiRef = useGridApiContext();
   const [densityEl, setDensityEl] = useState(null);
+  const [moreEl, setMoreEl] = useState(null); // ⋮ with Save layout / Reset layout (DG-17)
+  // Saved per user; columns, order and widths come from apiRef.current.exportState()
+  const saveLayout = () => { saveUserLayout(apiRef.current.exportState().columns); setMoreEl(null); };
+  const resetLayout = () => { clearUserLayout(); apiRef.current.restoreState(defaultState); setMoreEl(null); };
   const setDensity = (d) => { apiRef.current.setDensity(d); setDensityEl(null); };
   return (
     <Toolbar>
@@ -55,7 +60,11 @@ function GridToolbar({ view, onView, onAdd }) {
         <QuickFilterTrigger render={<ToolbarButton aria-label="Search" />}><Search fontSize="small" /></QuickFilterTrigger>
         <QuickFilterControl placeholder="Search" />
       </QuickFilter>
-      <Tooltip title="More actions"><ToolbarButton aria-label="More actions"><MoreVert fontSize="small" /></ToolbarButton></Tooltip>
+      <Tooltip title="More actions"><ToolbarButton aria-label="More actions" onClick={(e) => setMoreEl(e.currentTarget)}><MoreVert fontSize="small" /></ToolbarButton></Tooltip>
+      <Menu anchorEl={moreEl} open={!!moreEl} onClose={() => setMoreEl(null)}>
+        <MenuItem onClick={saveLayout}>Save layout</MenuItem>
+        <MenuItem onClick={resetLayout}>Reset layout</MenuItem>
+      </Menu>
     </Toolbar>
   );
 }
@@ -109,6 +118,7 @@ function GridToolbar({ view, onView, onAdd }) {
 
 - [ ] `density="compact"`; small data: all rows and the count in the footer; large data: server-side pagination
 - [ ] Toolbar inside the card: quick filters left; add action (text button with +) left of Columns, Filters, Density, Export, Search, ⋮ on the right
+- [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
 - [ ] No search field, primary button or redundant title above the table
 - [ ] No `flex: 1` on more than one column
 - [ ] `noRowsLabel` and `noResultsOverlayLabel` are set and specific
