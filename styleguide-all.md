@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.9 · 2026-12-03 · content 7186956ce0cb
+Version: 1.10 · 2026-12-03 · content 650b70f22654
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1355,7 +1355,7 @@ Principle: what the user must see without searching is always visible. The rest 
 | TOP-03 | Notifications shows the unread count with a `Badge` (`color="error"`). No badge when everything is read. Notifications are never hidden in a menu. | Adopted |
 | TOP-04 | No grid icon (Apps) for "more actions": it means "switch app". No button that slides out more icons. | Adopted |
 | TOP-05 | Help and Send us feedback are not shown in the top menu. Settings is not a separate icon button; it is the last item in ⋮ (TOP-02). | Adopted |
-| TOP-06 | Settings (last item in ⋮) opens a right `Drawer` (DRW-01), not a dialog. Each change applies at once and is remembered for the user, so there is no button row: only the close button in the header (no Save, Done or Close buttons). Personal: Language and Number format as select fields (FRM-01). Workspace: Manage widgets. Other (replaces a collapsible "Advanced settings"): Mark as test (`Switch` at the right end of the row; shows a `Chip` "Test" (`color="warning"`) next to the logo) and Restart guided tour. Rows are `ListItemButton` with primary and secondary text and a `ChevronRight` (or the `Switch`). Section titles `h5`. | Proposed (on trial) |
+| TOP-06 | Settings (last item in ⋮) opens a right `Drawer` (DRW-01), not a dialog. Each change applies at once and is remembered for the user, so there is no button row: only the close button in the header (no Save, Done or Close buttons). Personal: Language and Number format as select fields (FRM-01). Workspace: Manage widgets. Other (replaces "Advanced settings"), collapsed by default: the "Other" row with `ExpandMore` opens it: Mark as test (`Switch` at the right end of the row; shows a `Chip` "Test" (`color="warning"`) next to the logo) and Restart guided tour. Rows are `ListItemButton` with primary and secondary text and a `ChevronRight` (or the `Switch`). Section titles `h5`. | Proposed (on trial) |
 
 ```jsx
 // Right
