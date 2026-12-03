@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.7 · 2026-12-03 · content faed9039222e
+Version: 1.8 · 2026-12-03 · content af308ce49cb7
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1355,7 +1355,8 @@ Principle: what the user must see without searching is always visible. The rest 
 | TOP-03 | Notifications shows the unread count with a `Badge` (`color="error"`). No badge when everything is read. Notifications are never hidden in a menu. | Adopted |
 | TOP-04 | No grid icon (Apps) for "more actions": it means "switch app". No button that slides out more icons. | Adopted |
 | TOP-05 | Help and Send us feedback are not shown in the top menu. Settings is not a separate icon button; it is the last item in ⋮ (TOP-02). | Adopted |
-| TOP-06 | Settings (last item in ⋮) opens a right `Drawer` (DRW-01), not a dialog. Each change applies at once and is remembered for the user, so there is no button row: only the close button in the header (no Save, Done or Close buttons). Personal: Language and Number format as select fields (FRM-01). Workspace: Manage widgets and Restart guided tour as list rows (`ListItemButton` with primary and secondary text and a `ChevronRight`). Section titles `h5`. | Proposed (on trial) |
+| TOP-06 | Settings (last item in ⋮) opens a right `Drawer` (DRW-01), not a dialog. Each change applies at once and is remembered for the user, so there is no button row: only the close button in the header (no Save, Done or Close buttons). Personal: Language and Number format as select fields (FRM-01). Workspace: Manage widgets as a list row (`ListItemButton` with primary and secondary text and a `ChevronRight`). Section titles `h5`. | Proposed (on trial) |
+| TOP-07 | The Documentation icon (`MenuBookOutlined`, tooltip "Help") opens a small `Menu`: Documentation, Restart guided tour. The guided tour is help, not a setting, so it is not in Settings. | Proposed (on trial) |
 
 ```jsx
 // Right
