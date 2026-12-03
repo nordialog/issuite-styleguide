@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.18 · 2026-12-03 · content 088457029b7f
+Version: 1.19 · 2026-12-03 · content c891a87d52f8
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1419,6 +1419,7 @@ Principle: what the user must see without searching is always visible. The rest 
 | TOP-04 | No grid icon (Apps) for "more actions": it means "switch app". No button that slides out more icons. | Adopted |
 | TOP-05 | Help and Send us feedback are not shown in the top menu. Settings is not a separate icon button; it is the last item in ⋮ (TOP-02). | Adopted |
 | TOP-06 | Settings (last item in ⋮) opens a right `Drawer` (DRW-01), not a dialog. Each change applies at once and is remembered for the user, so there is no button row: only the close button in the header (no Save, Done or Close buttons). Personal: Language and Number format as select fields (FRM-01). Workspace: Manage widgets, collapsed by default; opening it shows one `Checkbox` per dashboard card (FRM-13) and the note "At least one widget must remain visible." (the last checked box is disabled). Choosing cards lives only here, not in a menu on the dashboard. Other (replaces "Advanced settings"), collapsed by default: the "Other" row with `ExpandMore` opens it (same as Manage widgets): Mark as test (`Switch` at the right end of the row; shows a `Chip` "Test" (`color="warning"`) next to the logo) and Restart guided tour. Rows are `ListItemButton` with primary and secondary text and a `ChevronRight` (or the `Switch`). Section titles `h5`. | Proposed (on trial) |
+| TOP-07 | Clicking Notifications opens a `Popover` below the bell: title "Notifications" (`h4`), then the newest messages, each with a short title, one line of detail and the time (`body2`, `text.secondary`). Unread titles are `h5` (500). Opening the list marks everything as read and removes the badge. With no messages: "No new notifications" in `text.secondary`. | Proposed |
 
 ```jsx
 // Right
