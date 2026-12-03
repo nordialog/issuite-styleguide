@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.16 · 2026-12-03
+
+- DataGrid: the segmented quick filter is size small, with text the same size as the cells and the height of the toolbar icon buttons (DG-18, example code). As in production.
+
 ## 1.15 · 2026-12-03
 
 - Tabs vs. quick filter: tabs are for different content (new TAB-09); variants of the same list (such as Ongoing / FASIT, My cases / All) are a segmented quick filter at the left of the DataGrid toolbar, with segment styling in the example code (new DG-18). As in production.
