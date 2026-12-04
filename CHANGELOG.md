@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.29 · 2026-12-04
+
+- Card (CRD-17, CLR-07): in dark mode cards get a lighter surface than the page, `background.card` (#1e1e1e, elevation 1 as MainCard) and shadow `z1`. New token `background.card`; `cardSx` and the DataGrid header use it.
+
 ## 1.28 · 2026-12-04
 
 - Search page (PAT-7): saving a search (Save search after Search, name in a drawer) and a My searches card with Rename… / Remove with Undo.

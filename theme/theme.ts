@@ -12,7 +12,7 @@
 //   import '@fontsource/roboto/400.css'; import '@fontsource/roboto/500.css';
 // MUI X DataGrid styling types (remove this line and MuiDataGrid below if you do not use DataGrid).
 import type {} from '@mui/x-data-grid/themeAugmentation';
-import { alpha, createTheme, darken, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
+import { alpha, createTheme, darken, getOverlayAlpha, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
 
 declare module '@mui/material/styles' {
 	interface PaletteColor {
@@ -30,6 +30,15 @@ declare module '@mui/material/styles' {
 	interface PaletteOptions {
 		inputBorder?: string;
 		tableHeader?: string;
+	}
+	interface TypeBackground {
+		card: string;
+	}
+	interface Theme {
+		customShadows: { z1: string };
+	}
+	interface ThemeOptions {
+		customShadows?: { z1: string };
 	}
 }
 
@@ -56,11 +65,15 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 		darker: darken(c.main, 0.7),
 	});
 	const tableHeader = p.action.hover;
+	// Card surface: production MainCard is elevation 1 in dark mode, so MUI lays a 5 % white overlay on
+	// background.paper (#121212 → #1e1e1e) on a #121212 page. Light mode: white as before.
+	const card = dark ? lighten(p.background.paper, getOverlayAlpha(1)) : p.background.paper;
 	const z1 = dark
 		? '0px 1px 1px rgb(0 0 0 / 14%), 0px 2px 1px rgb(0 0 0 / 12%), 0px 1px 3px rgb(0 0 0 / 20%)'
 		: `0px 1px 4px ${alpha(p.common.black, 0.08)}`;
 
 	const t = createTheme(base, {
+		customShadows: { z1 },
 		palette: {
 			primary: extend(p.primary),
 			secondary: extend(p.secondary),
@@ -71,6 +84,7 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 			inputBorder: alpha(dark ? p.common.white : p.common.black, 0.23),
 			tableHeader,
 			DataGrid: { headerBg: tableHeader },
+			background: { card },
 		},
 		breakpoints: { values: { xs: 0, sm: 768, md: 1024, lg: 1266, xl: 1440 } },
 		typography: {
@@ -203,7 +217,7 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 					'--DataGrid-rowBorderColor': t.palette.divider,
 					borderColor: t.palette.divider,
 					fontSize: t.typography.body2.fontSize,
-					'& .MuiDataGrid-topContainer': { backgroundColor: t.palette.background.paper },
+					'& .MuiDataGrid-topContainer': { backgroundColor: t.palette.background.card },
 					'& .MuiDataGrid-withBorderColor': { borderColor: t.palette.divider },
 				},
 			},
@@ -212,8 +226,12 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 	return t;
 }
 
-// Card as MainCard in IS Suite: 1px border in divider colour, radius 4, no shadow.
-export const cardSx = { border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'background.paper', minWidth: 0 } as const;
+// Card as MainCard in IS Suite: 1px border in divider colour, radius 4. Light mode: white, no shadow.
+// Dark mode: a lighter surface than the page (background.card, elevation 1) and shadow z1, as MainCard does.
+export const cardSx = {
+	border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'background.card', minWidth: 0,
+	boxShadow: (t: Theme) => (t.palette.mode === 'dark' ? t.customShadows.z1 : 'none'),
+} as const;
 
 // MUI X DataGrid inside a card: the card is the frame (dataGridInMainCardSx in prod).
 export const gridInCardSx = { border: 0, borderRadius: 0, '--DataGrid-t-color-background-base': 'transparent', backgroundColor: 'transparent' } as const;

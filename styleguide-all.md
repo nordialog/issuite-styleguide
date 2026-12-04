@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.28 · 2026-12-04 · content eb68182dbffc
+Version: 1.29 · 2026-12-04 · content e120d2e138e7
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -163,7 +163,8 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
       },
       "background": {
         "default": "#fff",
-        "paper": "#fff"
+        "paper": "#fff",
+        "card": "#fff"
       },
       "divider": "rgba(0, 0, 0, 0.12)",
       "inputBorder": "rgba(0, 0, 0, 0.23)",
@@ -219,7 +220,8 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
       },
       "background": {
         "default": "#121212",
-        "paper": "#121212"
+        "paper": "#121212",
+        "card": "rgb(30, 30, 30)"
       },
       "divider": "rgba(255, 255, 255, 0.12)",
       "inputBorder": "rgba(255, 255, 255, 0.23)",
@@ -504,7 +506,7 @@ Principle: every visual value comes from the MUI theme. The values are in [`toke
 | CLR-04 | `error`, `warning`, `success`, `info` are only for status (error, warning, confirmation). Never decoration or to tell categories apart. | Adopted |
 | CLR-05 | Colour is never the only carrier of information. Status always has text or an icon as well. | Adopted (WCAG 1.4.1) |
 | CLR-06 | Everything must work in light and dark mode. Use theme paths, not fixed colours, and dark mode follows automatically. | Adopted |
-| CLR-07 | Cards have a border (`border: 1, borderColor: 'divider'`), not a shadow. | Adopted |
+| CLR-07 | Cards have a border (`border: 1, borderColor: 'divider'`), not a shadow. In dark mode the card also gets a lighter surface (`background.card`) and shadow `z1` (CRD-17). | Adopted |
 
 ```jsx
 // Right
@@ -1014,7 +1016,8 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 
 | ID | Rule | Status |
 |---|---|---|
-| CRD-10 | Border `1px solid divider`, radius 4px, no shadow (`border: true, boxShadow: false` on MainCard). | Adopted |
+| CRD-10 | Border `1px solid divider`, radius 4px. Light mode: white, no shadow (`border: true, boxShadow: false` on MainCard). | Adopted |
+| CRD-17 | Dark mode: the card is a lighter surface than the page. `background.card` (#1e1e1e, MUI elevation 1) on the page's `background.default` (#121212), plus shadow `z1`. MainCard does this itself in dark mode; `cardSx` does the same. A DataGrid in the card is transparent (DG-06) so it shows the card surface. Never `background.paper` as card colour: in dark mode it equals the page. | Adopted (production) |
 | CRD-11 | Title at the top left with `variant="h4"` (16px / 500) and the right `component` for the level. | Proposed for production* |
 | CRD-12 | Inner padding `p: 2` (16px) in header and content. | Proposed* |
 | CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. | Proposed |
@@ -1058,7 +1061,8 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 
 ## Check before PR
 
-- [ ] Border, no shadow, no card in card
+- [ ] Border, no shadow in light mode, no card in card
+- [ ] Dark mode: card surface `background.card`, visibly lighter than the page (CRD-17)
 - [ ] Title `h4`, actions on the right of the header, at most one visible
 - [ ] Table in a card without its own border
 
@@ -1811,7 +1815,7 @@ These are requirements, not style. IS Suite is desktop first, but must cope with
 //   import '@fontsource/roboto/400.css'; import '@fontsource/roboto/500.css';
 // MUI X DataGrid styling types (remove this line and MuiDataGrid below if you do not use DataGrid).
 import type {} from '@mui/x-data-grid/themeAugmentation';
-import { alpha, createTheme, darken, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
+import { alpha, createTheme, darken, getOverlayAlpha, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
 
 declare module '@mui/material/styles' {
 	interface PaletteColor {
@@ -1829,6 +1833,15 @@ declare module '@mui/material/styles' {
 	interface PaletteOptions {
 		inputBorder?: string;
 		tableHeader?: string;
+	}
+	interface TypeBackground {
+		card: string;
+	}
+	interface Theme {
+		customShadows: { z1: string };
+	}
+	interface ThemeOptions {
+		customShadows?: { z1: string };
 	}
 }
 
@@ -1855,11 +1868,15 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 		darker: darken(c.main, 0.7),
 	});
 	const tableHeader = p.action.hover;
+	// Card surface: production MainCard is elevation 1 in dark mode, so MUI lays a 5 % white overlay on
+	// background.paper (#121212 → #1e1e1e) on a #121212 page. Light mode: white as before.
+	const card = dark ? lighten(p.background.paper, getOverlayAlpha(1)) : p.background.paper;
 	const z1 = dark
 		? '0px 1px 1px rgb(0 0 0 / 14%), 0px 2px 1px rgb(0 0 0 / 12%), 0px 1px 3px rgb(0 0 0 / 20%)'
 		: `0px 1px 4px ${alpha(p.common.black, 0.08)}`;
 
 	const t = createTheme(base, {
+		customShadows: { z1 },
 		palette: {
 			primary: extend(p.primary),
 			secondary: extend(p.secondary),
@@ -1870,6 +1887,7 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 			inputBorder: alpha(dark ? p.common.white : p.common.black, 0.23),
 			tableHeader,
 			DataGrid: { headerBg: tableHeader },
+			background: { card },
 		},
 		breakpoints: { values: { xs: 0, sm: 768, md: 1024, lg: 1266, xl: 1440 } },
 		typography: {
@@ -2002,7 +2020,7 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 					'--DataGrid-rowBorderColor': t.palette.divider,
 					borderColor: t.palette.divider,
 					fontSize: t.typography.body2.fontSize,
-					'& .MuiDataGrid-topContainer': { backgroundColor: t.palette.background.paper },
+					'& .MuiDataGrid-topContainer': { backgroundColor: t.palette.background.card },
 					'& .MuiDataGrid-withBorderColor': { borderColor: t.palette.divider },
 				},
 			},
@@ -2011,8 +2029,12 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 	return t;
 }
 
-// Card as MainCard in IS Suite: 1px border in divider colour, radius 4, no shadow.
-export const cardSx = { border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'background.paper', minWidth: 0 } as const;
+// Card as MainCard in IS Suite: 1px border in divider colour, radius 4. Light mode: white, no shadow.
+// Dark mode: a lighter surface than the page (background.card, elevation 1) and shadow z1, as MainCard does.
+export const cardSx = {
+	border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'background.card', minWidth: 0,
+	boxShadow: (t: Theme) => (t.palette.mode === 'dark' ? t.customShadows.z1 : 'none'),
+} as const;
 
 // MUI X DataGrid inside a card: the card is the frame (dataGridInMainCardSx in prod).
 export const gridInCardSx = { border: 0, borderRadius: 0, '--DataGrid-t-color-background-base': 'transparent', backgroundColor: 'transparent' } as const;

@@ -12,7 +12,7 @@ Principle: every visual value comes from the MUI theme. The values are in [`toke
 | CLR-04 | `error`, `warning`, `success`, `info` are only for status (error, warning, confirmation). Never decoration or to tell categories apart. | Adopted |
 | CLR-05 | Colour is never the only carrier of information. Status always has text or an icon as well. | Adopted (WCAG 1.4.1) |
 | CLR-06 | Everything must work in light and dark mode. Use theme paths, not fixed colours, and dark mode follows automatically. | Adopted |
-| CLR-07 | Cards have a border (`border: 1, borderColor: 'divider'`), not a shadow. | Adopted |
+| CLR-07 | Cards have a border (`border: 1, borderColor: 'divider'`), not a shadow. In dark mode the card also gets a lighter surface (`background.card`) and shadow `z1` (CRD-17). | Adopted |
 
 ```jsx
 // Right

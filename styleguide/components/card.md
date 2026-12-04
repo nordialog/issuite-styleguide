@@ -16,7 +16,8 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 
 | ID | Rule | Status |
 |---|---|---|
-| CRD-10 | Border `1px solid divider`, radius 4px, no shadow (`border: true, boxShadow: false` on MainCard). | Adopted |
+| CRD-10 | Border `1px solid divider`, radius 4px. Light mode: white, no shadow (`border: true, boxShadow: false` on MainCard). | Adopted |
+| CRD-17 | Dark mode: the card is a lighter surface than the page. `background.card` (#1e1e1e, MUI elevation 1) on the page's `background.default` (#121212), plus shadow `z1`. MainCard does this itself in dark mode; `cardSx` does the same. A DataGrid in the card is transparent (DG-06) so it shows the card surface. Never `background.paper` as card colour: in dark mode it equals the page. | Adopted (production) |
 | CRD-11 | Title at the top left with `variant="h4"` (16px / 500) and the right `component` for the level. | Proposed for production* |
 | CRD-12 | Inner padding `p: 2` (16px) in header and content. | Proposed* |
 | CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. | Proposed |
@@ -60,6 +61,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 
 ## Check before PR
 
-- [ ] Border, no shadow, no card in card
+- [ ] Border, no shadow in light mode, no card in card
+- [ ] Dark mode: card surface `background.card`, visibly lighter than the page (CRD-17)
 - [ ] Title `h4`, actions on the right of the header, at most one visible
 - [ ] Table in a card without its own border
