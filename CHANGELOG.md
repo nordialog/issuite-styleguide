@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.23 · 2026-12-04
+
+- New pattern: settings overview (PAT-6, Proposed). Admin page with one card per domain and links to its settings pages.
+
 ## 1.22 · 2026-12-04
 
 - Top menu: TOP-08 (Language button as a flag) removed. Production switches language another way; the ID stays unused.

@@ -1,13 +1,13 @@
 # IS Suite style guide, all in one file
 
-Version: 1.22 · 2026-12-04 · content cbdadc98dea1
+Version: 1.23 · 2026-12-04 · content 2f03e98ea0b0
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
 AI tools: tell the user which version and date of the style guide you use. If you can fetch the newest version link, do so and use it when it is newer.
 
 Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
-Contains 24 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
+Contains 25 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
 Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
 
 
@@ -56,6 +56,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`patterns/edit-in-drawer.md`](patterns/edit-in-drawer.md) | View and edit in a drawer |
 | | [`patterns/remove-with-undo.md`](patterns/remove-with-undo.md) | Remove with Undo instead of a confirmation |
 | | [`patterns/save-settings.md`](patterns/save-settings.md) | Settings saved together |
+| | [`patterns/settings-overview.md`](patterns/settings-overview.md) | Settings overview (Admin) |
 | 4. Requirements | [`requirements/accessibility.md`](requirements/accessibility.md) | WCAG 2.1 AA, with known contrast failures in today's palette |
 | | [`requirements/responsiveness.md`](requirements/responsiveness.md) | Breakpoints, narrow screens, zoom |
 
@@ -1597,6 +1598,45 @@ Use on configuration pages where several changes are saved together.
 
 1. "Unsaved changes" in `bodySmall`/`text.secondary` appears when something has changed.
 2. Save and Revert are visible buttons when there are changes (Save `contained`, Revert a text button). When navigating away with unsaved changes: a "Discard changes?" dialog.
+
+---
+
+<!-- file: styleguide/patterns/settings-overview.md -->
+
+# Pattern: settings overview (PAT-6, proposed)
+
+Use for the Admin page that leads to all settings pages. Replaces a menu or dropdown that keeps growing.
+
+1. One card per domain (Case management, Metering point, Users and access, Pricing and billing, System …). Card title `h4` (CRD-11).
+2. In the card: a list of links to the domain's settings pages. Each link has one line of description below it in `bodySmall`/`text.secondary`.
+3. The link is the setting's name (`Link`, `underline="hover"`). The whole card is not clickable (CRD-23).
+4. Cards in a grid that fills the width (`repeat(auto-fill, minmax(18rem, 1fr))`), `gap: 3` (CRD-15). Cards in the same row have equal height (CRD-14).
+5. No page title: the breadcrumbs name the page (TYP-05). No tabs, search or filter chips while the page fits on about one screen.
+6. A user sees only the domains and settings they have access to. A card with no links is hidden.
+
+```jsx
+<Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(18rem, 1fr))', gap: 3 }}>
+  {domains.map((d) => (
+    <Box component="section" key={d.id} sx={{ ...cardSx, p: 2 }}>
+      <Typography variant="h4" component="h2" sx={{ mb: 1 }}>{d.name}</Typography>
+      <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+        {d.items.map((s) => (
+          <Box component="li" key={s.id} sx={{ py: 1 }}>
+            <Link href={s.href} underline="hover">{s.label}</Link>
+            <Typography variant="bodySmall" color="text.secondary">{s.description}</Typography>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  ))}
+</Box>
+```
+
+## Check before PR
+
+- [ ] One card per domain, links inside, card itself not clickable
+- [ ] Description in `bodySmall`/`text.secondary`, no icons (ICN-03)
+- [ ] Only domains and settings the user has access to
 
 ---
 
