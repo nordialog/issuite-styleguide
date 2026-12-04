@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.24 · 2026-12-04 · content 2eb54e61e8c3
+Version: 1.25 · 2026-12-04 · content 510ea4fbdaa0
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1611,7 +1611,7 @@ Use for the Admin page that leads to all settings pages. Replaces a menu or drop
 2. In the card: a list of links to the domain's settings pages. Each link has one line of description below it in `bodySmall`/`text.secondary`.
 3. The link is the setting's name (`Link`, `underline="hover"`). The whole card is not clickable (CRD-23).
 4. Cards in a grid that fills the width (`repeat(auto-fill, minmax(18rem, 1fr))`), `gap: 3` (CRD-15). Cards in the same row have equal height (CRD-14).
-5. No page title: the breadcrumbs name the page (TYP-05). No tabs, search or filter chips while the page fits on about one screen.
+5. No page title: the breadcrumbs name the page (TYP-05). One search field above the cards, on the left (`TextField` with label "Search" and a search icon). It matches setting names, descriptions and domain names; a match on the domain shows the whole card. Cards without matches are hidden; with no matches at all, one line in `text.secondary`: "No settings match the search." No tabs or filter chips.
 6. A user sees only the domains and settings they have access to. A card with no links is hidden.
 
 ```jsx
@@ -1639,6 +1639,7 @@ Use for the Admin page that leads to all settings pages. Replaces a menu or drop
 - [ ] One card per domain, divider under the title, links inside, card itself not clickable
 - [ ] Description in `bodySmall`/`text.secondary`, no icons (ICN-03)
 - [ ] Only domains and settings the user has access to
+- [ ] Search hides cards without matches and shows a line when nothing matches
 
 ---
 
