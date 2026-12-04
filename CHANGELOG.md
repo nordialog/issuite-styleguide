@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.35 · 2026-12-04
+
+- Quick view (PAT-8): "Open case" is a neutral text button with the icon first (as toolbar actions, DG-15), not a bare icon.
+
 ## 1.34 · 2026-12-04
 
 - Quick view (PAT-8): where to use it (adopted). The list where the object lives opens the full page; everywhere else opens the quick view.
