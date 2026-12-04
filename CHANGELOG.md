@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.32 · 2026-12-04
+
+- Quick view (PAT-8): the ID in the header is the link to the detail page, with a copy icon right after it (tooltip Copy case ID / Copied). The title is not a link.
+
 ## 1.31 · 2026-12-04
 
 - New pattern: quick view in a large dialog (PAT-8, proposed). Open a case or task from a list or dashboard card, change status/priority/assignee/due in place, Open page icon for the full page. DLG-08 points to it.
