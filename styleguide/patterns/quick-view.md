@@ -1,0 +1,16 @@
+# Pattern: quick view in a large dialog (PAT-8)
+
+Status: Proposed
+
+Use to look at and make small changes to a larger object (a case, a task) from a list or a dashboard card, without losing your place. The full detail page is one click away. Builds on DLG-08.
+
+1. Clicking the object's ID or title opens a large `Dialog maxWidth="lg" fullWidth`. The link keeps its `href` to the detail page, so Ctrl/Cmd-click and middle-click still open the page in a new tab.
+2. Header row: the ID and where the object belongs (`body2`, `text.secondary`) on the left. On the right, two icon buttons with tooltips (BTN-06): "Open <object> page" (`OpenInNew`, a link to the detail page) and Close (`Close`).
+3. Title of the object below the header, as the dialog title (20px / 500).
+4. Two columns. Left, wide: description and activity (comments, newest first, with "Add a comment…" on top; Save and Cancel appear when there is text). Right, about `20rem`, framed with `border: 1, borderColor: 'divider'`: the fields that are often changed (status, priority, assignee, due date) as small outlined fields with the label in the outline, then read-only values (label `text.secondary` above value), then created/updated as `caption` in `text.secondary`. Below `md` the columns stack.
+5. Each field is saved when it changes. No Save button for the fields. A snackbar confirms it in the past tense ("Status changed to In progress", SNB-03). The list behind the dialog shows the change at once.
+6. "Assign to me" as a small text button under the assignee field when the object is not yours.
+7. Esc and clicking outside close the dialog. No dialog on top of it (DIA-05).
+8. Keep it to what is needed for a quick change. Everything else (attachments, tasks, e-mail, history) lives on the detail page.
+
+When not to use: a small item with a few fields (use a drawer, PAT-3); a process in steps (DLG-07).

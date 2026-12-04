@@ -13,7 +13,7 @@ Principle: a drawer for viewing, creating and editing without losing the list. A
 | DLG-05 | Confirmation after an action | `<Snackbar>` ([alert-snackbar](alert-snackbar.md)) | Adopted |
 | DLG-06 | An action that can be undone (Remove, Archive) | No dialog. `<Snackbar>` with Undo | Adopted |
 | DLG-07 | A process in several steps | Own page or full-width view with `<Stepper>`, not a dialog | Proposed |
-| DLG-08 | Open a larger, self-contained object in the middle of another task, where the user should come back to where they were (open a case from inside a customer view) | Large `<Dialog maxWidth="lg" fullWidth>` | Proposed (judgment call: use it when a drawer would be too narrow for the object) |
+| DLG-08 | Open a larger, self-contained object in the middle of another task, where the user should come back to where they were (open a case from inside a customer view) | Large `<Dialog maxWidth="lg" fullWidth>` | Proposed (judgment call: use it when a drawer would be too narrow for the object). See [quick view](../patterns/quick-view.md) (PAT-8) |
 
 ## Drawer
 

@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.31 · 2026-12-04
+
+- New pattern: quick view in a large dialog (PAT-8, proposed). Open a case or task from a list or dashboard card, change status/priority/assignee/due in place, Open page icon for the full page. DLG-08 points to it.
+
 ## 1.30 · 2026-12-04
 
 - Card (CRD-24, TAB-09): a card that switches between variants of its content uses the same segmented control as the DataGrid toolbar (DG-18), on the right of the header. One segmented style everywhere.

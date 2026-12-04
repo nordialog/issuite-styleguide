@@ -1,13 +1,13 @@
 # IS Suite style guide, all in one file
 
-Version: 1.30 · 2026-12-04 · content 2aac3195c08f
+Version: 1.31 · 2026-12-04 · content 962a58f4573d
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
 AI tools: tell the user which version and date of the style guide you use. If you can fetch the newest version link, do so and use it when it is newer.
 
 Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
-Contains 26 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
+Contains 27 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
 Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
 
 
@@ -58,6 +58,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`patterns/save-settings.md`](patterns/save-settings.md) | Settings saved together |
 | | [`patterns/settings-overview.md`](patterns/settings-overview.md) | Settings overview (Admin) |
 | | [`patterns/search-page.md`](patterns/search-page.md) | Search page: criteria first, results below |
+| | [`patterns/quick-view.md`](patterns/quick-view.md) | Quick view of a case or task in a large dialog |
 | 4. Requirements | [`requirements/accessibility.md`](requirements/accessibility.md) | WCAG 2.1 AA, with known contrast failures in today's palette |
 | | [`requirements/responsiveness.md`](requirements/responsiveness.md) | Breakpoints, narrow screens, zoom |
 
@@ -1087,7 +1088,7 @@ Principle: a drawer for viewing, creating and editing without losing the list. A
 | DLG-05 | Confirmation after an action | `<Snackbar>` ([alert-snackbar](alert-snackbar.md)) | Adopted |
 | DLG-06 | An action that can be undone (Remove, Archive) | No dialog. `<Snackbar>` with Undo | Adopted |
 | DLG-07 | A process in several steps | Own page or full-width view with `<Stepper>`, not a dialog | Proposed |
-| DLG-08 | Open a larger, self-contained object in the middle of another task, where the user should come back to where they were (open a case from inside a customer view) | Large `<Dialog maxWidth="lg" fullWidth>` | Proposed (judgment call: use it when a drawer would be too narrow for the object) |
+| DLG-08 | Open a larger, self-contained object in the middle of another task, where the user should come back to where they were (open a case from inside a customer view) | Large `<Dialog maxWidth="lg" fullWidth>` | Proposed (judgment call: use it when a drawer would be too narrow for the object). See [quick view](../patterns/quick-view.md) (PAT-8) |
 
 ## Drawer
 
@@ -1728,6 +1729,27 @@ Use when nothing can be shown before the user has given criteria, because the so
 - [ ] Results card: title `h4` in the toolbar, quick filter labelled "Search in results", specific `noRowsLabel`
 - [ ] Filter drawer on the right with Cancel + Apply filters
 - [ ] With saved searches: Save search after Search; My searches first, with ⋮ Rename… / Remove (Undo)
+
+---
+
+<!-- file: styleguide/patterns/quick-view.md -->
+
+# Pattern: quick view in a large dialog (PAT-8)
+
+Status: Proposed
+
+Use to look at and make small changes to a larger object (a case, a task) from a list or a dashboard card, without losing your place. The full detail page is one click away. Builds on DLG-08.
+
+1. Clicking the object's ID or title opens a large `Dialog maxWidth="lg" fullWidth`. The link keeps its `href` to the detail page, so Ctrl/Cmd-click and middle-click still open the page in a new tab.
+2. Header row: the ID and where the object belongs (`body2`, `text.secondary`) on the left. On the right, two icon buttons with tooltips (BTN-06): "Open <object> page" (`OpenInNew`, a link to the detail page) and Close (`Close`).
+3. Title of the object below the header, as the dialog title (20px / 500).
+4. Two columns. Left, wide: description and activity (comments, newest first, with "Add a comment…" on top; Save and Cancel appear when there is text). Right, about `20rem`, framed with `border: 1, borderColor: 'divider'`: the fields that are often changed (status, priority, assignee, due date) as small outlined fields with the label in the outline, then read-only values (label `text.secondary` above value), then created/updated as `caption` in `text.secondary`. Below `md` the columns stack.
+5. Each field is saved when it changes. No Save button for the fields. A snackbar confirms it in the past tense ("Status changed to In progress", SNB-03). The list behind the dialog shows the change at once.
+6. "Assign to me" as a small text button under the assignee field when the object is not yours.
+7. Esc and clicking outside close the dialog. No dialog on top of it (DIA-05).
+8. Keep it to what is needed for a quick change. Everything else (attachments, tasks, e-mail, history) lives on the detail page.
+
+When not to use: a small item with a few fields (use a drawer, PAT-3); a process in steps (DLG-07).
 
 ---
 
