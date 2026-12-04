@@ -4,6 +4,8 @@ Status: Proposed
 
 Use to look at and make small changes to a larger object (a case, a task) from a list or a dashboard card, without losing your place. The full detail page is one click away. Builds on DLG-08.
 
+**Where to use it (Adopted):** the list where the object lives opens the full page on click, because there the object is the work itself (Case Management for cases, the task list for tasks). Everywhere else, where the object is background information and the user should stay where they are (dashboard cards, customer card, metering point, other lists), clicking opens the quick view.
+
 1. Clicking the object's ID or title opens a large `Dialog maxWidth="lg" fullWidth`. The link keeps its `href` to the detail page, so Ctrl/Cmd-click and middle-click still open the page in a new tab.
 2. Header row: on the left a breadcrumb of where the object belongs, ending with its ID: "Metering / Equipment & access / CM-10207" (`body2`; the path in `text.secondary` with ` / ` between the parts, the ID last as a link to the detail page). A copy icon right after the ID, vertically centred with the text (`ContentCopy` 16px in a small `IconButton`, tooltip "Copy case ID", which changes to "Copied" after a click, as for the metering point ID). The title is not a link: the ID is the one link to the page. On the right, two icon buttons with tooltips (BTN-06): "Open <object> page" (`OpenInNew`) and Close (`Close`).
 3. Title of the object below the header, as the dialog title (20px / 500).

@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.34 · 2026-12-04
+
+- Quick view (PAT-8): where to use it (adopted). The list where the object lives opens the full page; everywhere else opens the quick view.
+
 ## 1.33 · 2026-12-04
 
 - Quick view (PAT-8): header is a breadcrumb, path first and the ID last (Metering / Equipment & access / CM-10207), copy icon after the ID.
