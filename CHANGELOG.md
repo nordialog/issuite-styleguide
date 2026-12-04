@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.22 · 2026-12-04
+
+- Top menu: TOP-08 (Language button as a flag) removed. Production switches language another way; the ID stays unused.
+
 ## 1.21 · 2026-12-04
 
 - Top menu: the Language button shows the flag of the language you switch to (UK flag on a Norwegian page, Norwegian flag on an English page), with tooltip and `aria-label` "English"/"Norsk"; no "NO/EN" text (new TOP-08). Decided by the GUI/UX team.
