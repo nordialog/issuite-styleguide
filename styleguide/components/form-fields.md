@@ -7,7 +7,7 @@ Principle: MUI outlined fields with the label in the outline. An error is stated
 | FRM-01 | `<TextField>` with `variant="outlined"` (default) and `label`. The label sits in the outline (notch), never as separate text above the field. | Adopted |
 | FRM-02 | Size: `size="small"` in toolbars, filters and dense panels; default in dialogs, drawers and form pages. The same size for every field in one form. | Proposed |
 | FRM-03 | Fields stand in one column with `gap: 2`. Two fields side by side only when they belong together (From/To, Postcode/City). | Proposed |
-| FRM-04 | Width follows the expected content: date 170px, postcode 120px, otherwise full width in a drawer/dialog. Do not stretch short fields across the whole page. | Proposed |
+| FRM-04 | Width follows the expected content: date about `11rem` (DTP-04), postcode 120px, otherwise full width in a drawer/dialog. Do not stretch short fields across the whole page. | Proposed |
 | FRM-05 | Required fields: `required` (MUI shows `*`). Optional fields are not marked. | Proposed |
 | FRM-06 | Validate on submit and on `blur` of the field that changed. Not while the user is typing for the first time. | Adopted |
 | FRM-07 | Errors: `error` + `helperText` saying what to do ("Enter an email address."), not what is wrong ("Invalid input"). Focus moves to the first field with an error. | Adopted |

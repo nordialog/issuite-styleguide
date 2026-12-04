@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.37 · 2026-12-04
+
+- New component file `date-picker.md` (DTP-01–06): MUI X DatePicker/DateTimePicker, quiet outlined calendar icon (20px, `action.active`, never filled or black), `DD.MM.YYYY` / `DD.MM.YYYY HH:mm` without seconds, same size as other fields, Monday first. Theme sets icon and format; `tokens.json` has widths and formats. FRM-04 date width now `11rem`.
+
 ## 1.36 · 2026-12-04
 
 - Tables (DG-20): a full-page table measures its height again whenever the layout above or below changes (top menu, breadcrumbs, fonts, tabs), not once on mount, and subtracts what lies below it. Shared `useFillHeight` hook as an example.

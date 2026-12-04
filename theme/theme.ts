@@ -12,6 +12,9 @@
 //   import '@fontsource/roboto/400.css'; import '@fontsource/roboto/500.css';
 // MUI X DataGrid styling types (remove this line and MuiDataGrid below if you do not use DataGrid).
 import type {} from '@mui/x-data-grid/themeAugmentation';
+import type {} from '@mui/x-date-pickers/themeAugmentation';
+import { createElement } from 'react';
+import CalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
 import { alpha, createTheme, darken, getOverlayAlpha, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
 
 declare module '@mui/material/styles' {
@@ -45,6 +48,9 @@ declare module '@mui/material/styles' {
 export type Mode = 'light' | 'dark';
 
 // Dark palette as in prod (palette.ts): primary #1986c3, error #de1c1c, otherwise MUI's dark defaults.
+// Calendar icon in date fields: outlined, 20px, action colour (date-picker.md DTP-02).
+const pickerIcon = (props: object) => createElement(CalendarMonthOutlined, { ...props, fontSize: 'small', sx: { color: 'action.active' } });
+
 export function makeTheme(mode: Mode = 'light'): Theme {
 	const dark = mode === 'dark';
 	const base = createTheme({
@@ -179,6 +185,26 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 				},
 			},
 		},
+		// Date fields (MUI X pickers, DTP-*): same border and height as other fields, quiet outlined icon,
+		// DD.MM.YYYY and DD.MM.YYYY HH:mm without seconds.
+		MuiPickersInputBase: { styleOverrides: { root: { fontSize: t.typography.body2.fontSize } } },
+		MuiPickersOutlinedInput: {
+			styleOverrides: {
+				root: {
+					paddingLeft: 12,
+					'& .MuiPickersOutlinedInput-notchedOutline': { borderColor: t.palette.inputBorder },
+					'&:hover .MuiPickersOutlinedInput-notchedOutline': { borderColor: t.palette.primary.light },
+					'&.Mui-focused .MuiPickersOutlinedInput-notchedOutline': { borderWidth: 1, borderColor: t.palette.primary.light },
+					'&.Mui-error:hover .MuiPickersOutlinedInput-notchedOutline': { borderColor: t.palette.error.light },
+					'&.Mui-error.Mui-focused .MuiPickersOutlinedInput-notchedOutline': { borderWidth: 1, borderColor: t.palette.error.light },
+				},
+				notchedOutline: { fontSize: t.typography.body1.fontSize },
+				sectionsContainer: { padding: '10.5px 0' },
+				inputSizeSmall: { '& .MuiPickersSectionList-root': { padding: '7.5px 0' } },
+			},
+		},
+		MuiDatePicker: { defaultProps: { format: 'DD.MM.YYYY', slots: { openPickerIcon: pickerIcon } } },
+		MuiDateTimePicker: { defaultProps: { format: 'DD.MM.YYYY HH:mm', ampm: false, slots: { openPickerIcon: pickerIcon } } },
 		MuiInputLabel: {
 			styleOverrides: {
 				root: { color: t.palette.text.secondary, '&:not(.MuiInputLabel-shrink)': { fontSize: t.typography.body2.fontSize } },

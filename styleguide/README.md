@@ -24,6 +24,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | 2. Components | [`components/buttons.md`](components/buttons.md) | Buttons and button labels |
 | | [`components/selection-controls.md`](components/selection-controls.md) | Switch, radio, checkbox, select, autocomplete, toggle buttons |
 | | [`components/form-fields.md`](components/form-fields.md) | Text fields, validation, read-only fields |
+| | [`components/date-picker.md`](components/date-picker.md) | Date and date-time fields: icon, format, size |
 | | [`components/data-grid.md`](components/data-grid.md) | Tables with MUI X DataGrid |
 | | [`components/card.md`](components/card.md) | Cards (MainCard): title, padding, header actions |
 | | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
@@ -84,11 +85,12 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | BRC | components/breadcrumbs.md | TOP | components/top-menu.md |
 | TAB | components/tabs.md | SPL | components/splitter.md |
 | STA | components/states.md | PAT | patterns/*.md |
+| DTP | components/date-picker.md | | |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
 ## How the guide grows
 
 - A new rule is a new row with the next ID, status `Proposed` and one right/wrong pair. The UX team sets `Adopted`.
 - File names are the component name in English (`date-picker.md`, `tabs.md`).
-- Start narrow: the components here appear everywhere. Others (tooltip, chips, date picker, charts) are added when needed.
+- Start narrow: the components here appear everywhere. Others (tooltip, chips, charts) are added when needed.
 - Next step for enforcement: ESLint rules for what can be checked by machine (marked 🔧 in the rules), and screenshot tests of the patterns in light and dark mode.

@@ -1,13 +1,13 @@
 # IS Suite style guide, all in one file
 
-Version: 1.36 · 2026-12-04 · content a310762b9eda
+Version: 1.37 · 2026-12-04 · content 3170897c7f0d
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
 AI tools: tell the user which version and date of the style guide you use. If you can fetch the newest version link, do so and use it when it is newer.
 
 Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
-Contains 27 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
+Contains 28 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
 Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
 
 
@@ -41,6 +41,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | 2. Components | [`components/buttons.md`](components/buttons.md) | Buttons and button labels |
 | | [`components/selection-controls.md`](components/selection-controls.md) | Switch, radio, checkbox, select, autocomplete, toggle buttons |
 | | [`components/form-fields.md`](components/form-fields.md) | Text fields, validation, read-only fields |
+| | [`components/date-picker.md`](components/date-picker.md) | Date and date-time fields: icon, format, size |
 | | [`components/data-grid.md`](components/data-grid.md) | Tables with MUI X DataGrid |
 | | [`components/card.md`](components/card.md) | Cards (MainCard): title, padding, header actions |
 | | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
@@ -101,13 +102,14 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | BRC | components/breadcrumbs.md | TOP | components/top-menu.md |
 | TAB | components/tabs.md | SPL | components/splitter.md |
 | STA | components/states.md | PAT | patterns/*.md |
+| DTP | components/date-picker.md | | |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
 ## How the guide grows
 
 - A new rule is a new row with the next ID, status `Proposed` and one right/wrong pair. The UX team sets `Adopted`.
 - File names are the component name in English (`date-picker.md`, `tabs.md`).
-- Start narrow: the components here appear everywhere. Others (tooltip, chips, date picker, charts) are added when needed.
+- Start narrow: the components here appear everywhere. Others (tooltip, chips, charts) are added when needed.
 - Next step for enforcement: ESLint rules for what can be checked by machine (marked 🔧 in the rules), and screenshot tests of the patterns in light and dark mode.
 
 ---
@@ -467,6 +469,16 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
       "value": 320,
       "status": "adopted",
       "use": "Minimum height of a full-height table"
+    },
+    "dateFieldWidth": {
+      "value": "11rem",
+      "status": "adopted",
+      "use": "Date field (DTP-04)"
+    },
+    "dateTimeFieldWidth": {
+      "value": "13rem",
+      "status": "adopted",
+      "use": "Date and time field (DTP-04)"
     }
   },
   "feedback": {
@@ -484,6 +496,16 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
       "value": "2px solid palette[color].dark, outlineOffset 2",
       "status": "adopted",
       "use": "Visible focus on buttons"
+    },
+    "dateFormat": {
+      "value": "DD.MM.YYYY",
+      "status": "adopted",
+      "use": "Date fields (DTP-03)"
+    },
+    "dateTimeFormat": {
+      "value": "DD.MM.YYYY HH:mm",
+      "status": "adopted",
+      "use": "Date and time fields, 24-hour, no seconds (DTP-03)"
     }
   }
 }
@@ -809,7 +831,7 @@ Principle: MUI outlined fields with the label in the outline. An error is stated
 | FRM-01 | `<TextField>` with `variant="outlined"` (default) and `label`. The label sits in the outline (notch), never as separate text above the field. | Adopted |
 | FRM-02 | Size: `size="small"` in toolbars, filters and dense panels; default in dialogs, drawers and form pages. The same size for every field in one form. | Proposed |
 | FRM-03 | Fields stand in one column with `gap: 2`. Two fields side by side only when they belong together (From/To, Postcode/City). | Proposed |
-| FRM-04 | Width follows the expected content: date 170px, postcode 120px, otherwise full width in a drawer/dialog. Do not stretch short fields across the whole page. | Proposed |
+| FRM-04 | Width follows the expected content: date about `11rem` (DTP-04), postcode 120px, otherwise full width in a drawer/dialog. Do not stretch short fields across the whole page. | Proposed |
 | FRM-05 | Required fields: `required` (MUI shows `*`). Optional fields are not marked. | Proposed |
 | FRM-06 | Validate on submit and on `blur` of the field that changed. Not while the user is typing for the first time. | Adopted |
 | FRM-07 | Errors: `error` + `helperText` saying what to do ("Enter an email address."), not what is wrong ("Invalid input"). Focus moves to the first field with an error. | Adopted |
@@ -852,6 +874,52 @@ Label and value are both `bodyMedium`; the label in secondary colour (TYP-09).
 - [ ] Error messages say what the user should do
 - [ ] Enter submits the form
 - [ ] The same field size throughout the form
+
+---
+
+<!-- file: styleguide/components/date-picker.md -->
+
+# Date picker
+
+Principle: a date field looks like every other field. The calendar icon is a quiet hint, not a black block.
+
+## Rules
+
+| ID | Rule | Status |
+|---|---|---|
+| DTP-01 | Use MUI X `DatePicker` for a date and `DateTimePicker` for a date with time (`@mui/x-date-pickers`, the free MIT package is enough). Not `<TextField type="date">` or `type="datetime-local"`: the browser's own field looks different in every browser. | Adopted |
+| DTP-02 | The calendar icon is outlined `CalendarMonthOutlined` at 20px (`fontSize="small"`) in `action.active`. Never a filled icon (`Event`, `CalendarToday`) and never black or `text.primary`. Set it once in the theme (`slots.openPickerIcon` on `MuiDatePicker` and `MuiDateTimePicker`), not per field. | Adopted |
+| DTP-03 | Format `DD.MM.YYYY` for a date and `DD.MM.YYYY HH:mm` (24-hour) for date and time. No seconds unless the domain needs them, e.g. timestamps of meter readings shown for checking; then `DD.MM.YYYY HH:mm:ss`. Set it in the theme. | Adopted |
+| DTP-04 | Same size, border and label as the other fields in the form (FRM-*): `size="small"` in toolbars, search cards and side panels, default size in drawers and dialogs, label in the outline. Width about `11rem` for a date and `13rem` for date and time (FRM-04). | Adopted |
+| DTP-05 | Weeks in the calendar start on Monday. With dayjs use `adapterLocale="en-gb"` (English text, Monday first). | Adopted |
+| DTP-06 | A half-typed date is not a value: do not clear the field or show an error while the user types. Validate on submit and blur (FRM-06). | Adopted |
+
+```tsx
+// Right: theme sets icon and format once (DTP-02, DTP-03)
+import CalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
+const PickerIcon = (props) => <CalendarMonthOutlined {...props} fontSize="small" sx={{ color: 'action.active' }} />;
+
+components: {
+  MuiDatePicker: { defaultProps: { format: 'DD.MM.YYYY', slots: { openPickerIcon: PickerIcon } } },
+  MuiDateTimePicker: { defaultProps: { format: 'DD.MM.YYYY HH:mm', ampm: false, slots: { openPickerIcon: PickerIcon } } },
+}
+
+<LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="en-gb">
+  <DateTimePicker label="Valid from" value={from} onChange={setFrom} slotProps={{ textField: { size: 'small', required: true } }} />
+</LocalizationProvider>
+
+// Wrong: filled black icon, seconds, browser field
+<DateTimePicker label="Valid from" format="DD.MM.YYYY HH:mm:ss" slots={{ openPickerIcon: EventIcon }} />
+<TextField type="datetime-local" label="Valid from" />
+```
+
+## Check before PR
+
+- [ ] `DatePicker` / `DateTimePicker`, no `type="date"` or `type="datetime-local"` (DTP-01)
+- [ ] Calendar icon outlined, 20px, `action.active`, set in the theme (DTP-02)
+- [ ] `DD.MM.YYYY` or `DD.MM.YYYY HH:mm`; seconds only when the domain needs them (DTP-03)
+- [ ] Same height and border as the fields next to it (DTP-04)
+- [ ] Calendar starts on Monday (DTP-05)
 
 ---
 
@@ -1896,6 +1964,9 @@ These are requirements, not style. IS Suite is desktop first, but must cope with
 //   import '@fontsource/roboto/400.css'; import '@fontsource/roboto/500.css';
 // MUI X DataGrid styling types (remove this line and MuiDataGrid below if you do not use DataGrid).
 import type {} from '@mui/x-data-grid/themeAugmentation';
+import type {} from '@mui/x-date-pickers/themeAugmentation';
+import { createElement } from 'react';
+import CalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
 import { alpha, createTheme, darken, getOverlayAlpha, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
 
 declare module '@mui/material/styles' {
@@ -1929,6 +2000,9 @@ declare module '@mui/material/styles' {
 export type Mode = 'light' | 'dark';
 
 // Dark palette as in prod (palette.ts): primary #1986c3, error #de1c1c, otherwise MUI's dark defaults.
+// Calendar icon in date fields: outlined, 20px, action colour (date-picker.md DTP-02).
+const pickerIcon = (props: object) => createElement(CalendarMonthOutlined, { ...props, fontSize: 'small', sx: { color: 'action.active' } });
+
 export function makeTheme(mode: Mode = 'light'): Theme {
 	const dark = mode === 'dark';
 	const base = createTheme({
@@ -2063,6 +2137,26 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 				},
 			},
 		},
+		// Date fields (MUI X pickers, DTP-*): same border and height as other fields, quiet outlined icon,
+		// DD.MM.YYYY and DD.MM.YYYY HH:mm without seconds.
+		MuiPickersInputBase: { styleOverrides: { root: { fontSize: t.typography.body2.fontSize } } },
+		MuiPickersOutlinedInput: {
+			styleOverrides: {
+				root: {
+					paddingLeft: 12,
+					'& .MuiPickersOutlinedInput-notchedOutline': { borderColor: t.palette.inputBorder },
+					'&:hover .MuiPickersOutlinedInput-notchedOutline': { borderColor: t.palette.primary.light },
+					'&.Mui-focused .MuiPickersOutlinedInput-notchedOutline': { borderWidth: 1, borderColor: t.palette.primary.light },
+					'&.Mui-error:hover .MuiPickersOutlinedInput-notchedOutline': { borderColor: t.palette.error.light },
+					'&.Mui-error.Mui-focused .MuiPickersOutlinedInput-notchedOutline': { borderWidth: 1, borderColor: t.palette.error.light },
+				},
+				notchedOutline: { fontSize: t.typography.body1.fontSize },
+				sectionsContainer: { padding: '10.5px 0' },
+				inputSizeSmall: { '& .MuiPickersSectionList-root': { padding: '7.5px 0' } },
+			},
+		},
+		MuiDatePicker: { defaultProps: { format: 'DD.MM.YYYY', slots: { openPickerIcon: pickerIcon } } },
+		MuiDateTimePicker: { defaultProps: { format: 'DD.MM.YYYY HH:mm', ampm: false, slots: { openPickerIcon: pickerIcon } } },
 		MuiInputLabel: {
 			styleOverrides: {
 				root: { color: t.palette.text.secondary, '&:not(.MuiInputLabel-shrink)': { fontSize: t.typography.body2.fontSize } },
