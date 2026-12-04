@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.33 · 2026-12-04
+
+- Quick view (PAT-8): header is a breadcrumb, path first and the ID last (Metering / Equipment & access / CM-10207), copy icon after the ID.
+
 ## 1.32 · 2026-12-04
 
 - Quick view (PAT-8): the ID in the header is the link to the detail page, with a copy icon right after it (tooltip Copy case ID / Copied). The title is not a link.
