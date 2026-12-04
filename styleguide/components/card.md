@@ -35,6 +35,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-21 | At most one visible action in the header (text button or icon button). More actions: one ⋮ menu ([menus](menus.md)). | Proposed |
 | CRD-22 | No `variant="contained"` in the card header. The card's actions are secondary to the page's. | Proposed |
 | CRD-23 | The whole card is not clickable. Navigation happens with a link or button in the card. | Proposed |
+| CRD-24 | **One segmented control everywhere.** When a card switches between variants of its content (My cases / My teams on a dashboard card), use the same segmented quick filter as the DataGrid toolbar (DG-18): `ToggleButtonGroup size="small" exclusive` with `segmentedSx`, neutral grey selected segment, no brand colour. It sits on the right of the header and counts as the header's one action (CRD-21). Never tabs or brand-coloured pill buttons for this. | Adopted |
 
 ```jsx
 // Right (production)
@@ -64,4 +65,5 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 - [ ] Border, no shadow in light mode, no card in card
 - [ ] Dark mode: card surface `background.card`, visibly lighter than the page (CRD-17)
 - [ ] Title `h4`, actions on the right of the header, at most one visible
+- [ ] Variants of the card's content switch with the DG-18 segmented control, not tabs (CRD-24)
 - [ ] Table in a card without its own border

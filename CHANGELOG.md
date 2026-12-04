@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.30 · 2026-12-04
+
+- Card (CRD-24, TAB-09): a card that switches between variants of its content uses the same segmented control as the DataGrid toolbar (DG-18), on the right of the header. One segmented style everywhere.
+
 ## 1.29 · 2026-12-04
 
 - Card (CRD-17, CLR-07): in dark mode cards get a lighter surface than the page, `background.card` (#1e1e1e, elevation 1 as MainCard) and shadow `z1`. New token `background.card`; `cardSx` and the DataGrid header use it.

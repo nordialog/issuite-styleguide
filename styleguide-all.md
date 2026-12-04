@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.29 · 2026-12-04 · content e120d2e138e7
+Version: 1.30 · 2026-12-04 · content 2aac3195c08f
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1035,6 +1035,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-21 | At most one visible action in the header (text button or icon button). More actions: one ⋮ menu ([menus](menus.md)). | Proposed |
 | CRD-22 | No `variant="contained"` in the card header. The card's actions are secondary to the page's. | Proposed |
 | CRD-23 | The whole card is not clickable. Navigation happens with a link or button in the card. | Proposed |
+| CRD-24 | **One segmented control everywhere.** When a card switches between variants of its content (My cases / My teams on a dashboard card), use the same segmented quick filter as the DataGrid toolbar (DG-18): `ToggleButtonGroup size="small" exclusive` with `segmentedSx`, neutral grey selected segment, no brand colour. It sits on the right of the header and counts as the header's one action (CRD-21). Never tabs or brand-coloured pill buttons for this. | Adopted |
 
 ```jsx
 // Right (production)
@@ -1064,6 +1065,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 - [ ] Border, no shadow in light mode, no card in card
 - [ ] Dark mode: card surface `background.card`, visibly lighter than the page (CRD-17)
 - [ ] Title `h4`, actions on the right of the header, at most one visible
+- [ ] Variants of the card's content switch with the DG-18 segmented control, not tabs (CRD-24)
 - [ ] Table in a card without its own border
 
 ---
@@ -1289,7 +1291,7 @@ Principle: tabs switch between views of the same thing at the same level. A full
 | TAB-06 | Tabs sit directly above the content they switch, below the page title and breadcrumbs. Not inside a card header. | Proposed |
 | TAB-07 | Tab labels are one or two words, nouns, no icons. A count may follow in the label: "Inactive (3)". | Proposed |
 | TAB-08 | Use the theme's `Tabs`/`Tab` unchanged: no custom colours, indicator or font size in `sx`. | Adopted |
-| TAB-09 | Tabs switch between **different content**: another kind of object, another table, another view (Cases / Tasks, Outages / Timeline). When the choices are only variants or subsets of the same list (Ongoing / FASIT, My cases / All), use the segmented quick filter in the DataGrid toolbar instead (DG-18). | Adopted |
+| TAB-09 | Tabs switch between **different content**: another kind of object, another table, another view (Cases / Tasks, Outages / Timeline). When the choices are only variants or subsets of the same list (Ongoing / FASIT, My cases / All), use the segmented quick filter in the DataGrid toolbar instead (DG-18), or in the card header (CRD-24). | Adopted |
 
 ```jsx
 // Right: full-width divider, selected tab in the URL
