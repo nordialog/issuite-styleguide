@@ -66,15 +66,18 @@ Labels in form fields (`TextField`, `Select`, `Autocomplete`) follow the compone
 | TYP-09 | Display field: label above value, both `bodyMedium`, label in secondary colour. Empty value is `–` (EMP-01). Use `dl`/`dt`/`dd`. | Adopted |
 | TYP-10 | No bold body text instead of a heading. | Adopted |
 | TYP-11 | Spacing comes from the layout (`Stack`, `gap`), not from margins on the text. | Adopted |
+| TYP-12 | The value in a display field is the same size as table cells (`bodyMedium`, today `body2`), never `body1` or larger. Labels, values and tables on one page read as one size; only titles are bigger. | Adopted |
 
 ```jsx
 // Right (MUI)
 <Typography variant="h4" component="h2">Grid area</Typography>
 <Typography variant="bodySmall" color="text.secondary">Last changed 24.11.2026</Typography>
+<dd><Typography variant="body2">Production</Typography></dd>   // TYP-12
 
 // Wrong
 <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 15 }}>Grid area</Typography>
 <Typography sx={{ color: '#777', fontSize: 12 }}>Last changed 24.11.2026</Typography>
+<dd><Typography variant="body1">Production</Typography></dd>   // TYP-12: bigger than the table below
 ```
 
 ## Changing the scale
@@ -86,4 +89,5 @@ Changes go into `tokens.json`, `theme/theme.ts` and this file in the same commit
 - [ ] No `fontSize`/`fontWeight`/`lineHeight` or grey hex in `sx`/CSS
 - [ ] At most one `h1` (none on list pages); card, drawer and table titles are `h4`
 - [ ] No skipped heading levels
+- [ ] Display field values are the same size as table cells (TYP-12)
 - [ ] Sentence case
