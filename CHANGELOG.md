@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.26 · 2026-12-04
+
+- Top menu (TOP-02): Admin added to the ⋮ menu, below Developer.
+
 ## 1.25 · 2026-12-04
 
 - Settings overview (PAT-6): search field above the cards; cards without matches are hidden.
