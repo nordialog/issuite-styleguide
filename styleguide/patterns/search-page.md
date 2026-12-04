@@ -19,15 +19,15 @@ Use when nothing can be shown before the user has given criteria, because the so
    - No results: `noRowsLabel` says how to get results: "No results. Try other words or fewer filters." (STA-03).
    - Footer: count for small results, server-side pagination for large (DG-04).
    - Columns: the most used ones visible, the rest available under Columns (hidden by default). Identifiers that have their own page are links.
-6. **Saved searches** (optional, second tab): cards grouped by topic, as in the [settings overview](settings-overview.md) (title `h4`, divider, list of links). A "Recent searches" card first, with the time in `bodySmall`/`text.secondary` below each link ("12 min ago"). Clicking a saved search switches to the Search tab, fills in its kind and criteria as chips, and runs it.
-
+6. **Saving a search** (when the page has saved searches): a text button "Save search" right after the Search button (BTN-11). It opens a drawer with one field, Name (DLG-03), and Cancel + Save. A search is saved with its kind, its search text and its criteria. After saving, a snackbar says where it went ("Saved under Saved searches as "Bergen customers""), and the results title becomes the name.
+7. **Saved searches** (optional, second tab): cards grouped by topic, as in the [settings overview](settings-overview.md) (title `h4`, divider, list of links). The user's own searches come first in a "My searches" card: each link has a one-line summary of its kind and criteria below it in `bodySmall`/`text.secondary`, and a ⋮ with "Rename…" and, after a divider, "Remove" (MNU-10, MNU-11). Remove has no confirmation, but Undo in the snackbar (PAT-4). With no own searches the card says how to make one: "No saved searches yet. Use Save search on the Search tab." (STA-03). Shared and recent searches follow in their own cards, with the time in `bodySmall`/`text.secondary` below each recent one ("12 min ago"). Clicking a saved search switches to the Search tab, fills in its kind, text and criteria as chips, and runs it.
 ```
 ┌ Home / Advanced search ─────────────────────────────────────────────┐
 │ Search | Saved searches                                             │
 │ ─────────────────────────────────────────────────────────────────── │
 │ ┌─────────────────────────────────────────────────────────────────┐ │
 │ │ Search in (•) Customers ( ) Infrastructure                      │ │
-│ │ [Search: Name, customer ID, address …      ] [Search]           │ │
+│ │ [Search: Name, customer ID, address …  ] [Search] Save search   │ │
 │ │ (City: Bergen ×) (Status: Active ×) [Add filter]                │ │
 │ └─────────────────────────────────────────────────────────────────┘ │
 │ ┌─────────────────────────────────────────────────────────────────┐ │
@@ -72,3 +72,4 @@ Use when nothing can be shown before the user has given criteria, because the so
 - [ ] No table before the first search (unless the page has a meaningful default search)
 - [ ] Results card: title `h4` in the toolbar, quick filter labelled "Search in results", specific `noRowsLabel`
 - [ ] Filter drawer on the right with Cancel + Apply filters
+- [ ] With saved searches: Save search after Search; My searches first, with ⋮ Rename… / Remove (Undo)
