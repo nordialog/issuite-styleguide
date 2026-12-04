@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.36 · 2026-12-04
+
+- Tables (DG-20): a full-page table measures its height again whenever the layout above or below changes (top menu, breadcrumbs, fonts, tabs), not once on mount, and subtracts what lies below it. Shared `useFillHeight` hook as an example.
+
 ## 1.35 · 2026-12-04
 
 - Quick view (PAT-8): "Open case" is a neutral text button with the icon first (as toolbar actions, DG-15), not a bare icon.

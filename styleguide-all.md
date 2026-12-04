@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.35 · 2026-12-04 · content b12f6a6c9f69
+Version: 1.36 · 2026-12-04 · content a310762b9eda
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -884,6 +884,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-17 | Important tables (work lists, large data sets) let the user save their own layout: which columns are shown, their order and width. The toolbar's ⋮ (last, at the far right) has **Save layout** and **Reset layout**, in that order. Reset goes back to the table's default layout. Small tables and tables in drawers have no saved layout. As in production. | Adopted |
 | DG-18 | **Variants of the same list are a segmented quick filter, not tabs.** When the choices show the same kind of rows from the same source (Ongoing / FASIT, My cases / All), put them as a `ToggleButtonGroup size="small" exclusive` at the left of the toolbar (DG-15), styled as segments: a thin frame around the group, normal case text, the selected segment raised (`segmentedSx` below). Size small: text `body2`, the same size as the cells, and the group about as high as the toolbar icon buttons (32px). Columns and the toolbar action may change with the choice. The choice is kept in the URL. Counts in the segments only when they are small and cheap to get; the footer already shows the count. Tabs are for different content (TAB-09). As in production (Case Management). | Adopted |
 | DG-19 | **Each variant loads once.** With a segmented quick filter (DG-18), each variant fetches its data the first time it is shown, with skeleton rows while it loads (DG-10), and is then kept in memory for the page visit. Switching back is instant, with no new fetch and no skeleton, and the variant keeps its own search, filter, sorting and page. Refresh (the toolbar's first icon, DG-15) loads the current variant again. This matters for slow sources (external systems). | Adopted |
+| DG-20 | **Fill the height again whenever the layout above or below changes.** Measuring once on mount (or only on window resize) is not enough: the top menu, breadcrumbs, tabs, web fonts and lazy components load after the page, so a reload with a deep link measures too early and leaves empty space below the table. Measure again when anything on the page changes size (a `ResizeObserver` on `document.body` and on the table's box), on `resize`, on `load` and when `document.fonts.ready` resolves. Subtract what really lies below the table (card frame, padding, footer links) from the layout, so the page never gets a scrollbar, and keep at least the gap token below. Hide the measuring in one shared hook (`useFillHeight`); pages do not write their own. | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -983,6 +984,59 @@ function GridToolbar({ view, onView, onAdd, onRefresh }) {
 />
 ```
 
+```jsx
+// Fill height (DG-03, DG-20): one shared hook, the page only passes the box around the grid
+function spaceBelow(el) { // margin, padding and borders of the parents + siblings below, up to <body>
+  const px = (v) => parseFloat(v) || 0;
+  let below = px(getComputedStyle(el).marginBottom);
+  for (let child = el, p = el.parentElement; p && p !== document.documentElement; child = p, p = p.parentElement) {
+    const bottom = child.getBoundingClientRect().bottom;
+    for (let s = child.nextElementSibling; s; s = s.nextElementSibling) {
+      const cs = getComputedStyle(s), r = s.getBoundingClientRect();
+      if (cs.display !== 'none' && !['absolute', 'fixed'].includes(cs.position) && r.height && r.top >= bottom - 1)
+        below += r.height + px(cs.marginTop) + px(cs.marginBottom);
+    }
+    const ps = getComputedStyle(p);
+    below += px(ps.paddingBottom) + px(ps.borderBottomWidth) + px(ps.marginBottom);
+    if (p === document.body) break;
+  }
+  return below;
+}
+
+export function useFillHeight(ref, { gap = 24, min = 320, enabled = true } = {}) {
+  const [height, setHeight] = useState(null);
+  useLayoutEffect(() => {
+    if (!enabled) return undefined;
+    let frame = 0;
+    const fit = () => {
+      frame = 0;
+      const el = ref.current;
+      if (!el || el.offsetParent === null) return; // hidden tab: wait
+      const top = Math.ceil(el.getBoundingClientRect().top + window.scrollY);
+      setHeight(Math.max(min, Math.floor(document.documentElement.clientHeight - top - Math.ceil(Math.max(gap, spaceBelow(el))))));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(fit); };
+    const ro = new ResizeObserver(schedule);
+    ro.observe(document.body);
+    if (ref.current) ro.observe(ref.current);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    document.fonts?.ready.then(schedule);
+    fit();
+    return () => { ro.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('resize', schedule); window.removeEventListener('load', schedule); };
+  }, [enabled, gap, min]);
+  return height;
+}
+
+// Right
+const ref = useRef(null);
+const height = useFillHeight(ref);
+<Box ref={ref} sx={{ height: height ?? 480, boxSizing: 'border-box' }}><DataGrid ... /></Box>
+
+// Wrong: measured once, too early on a reload with a deep link
+useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect().top), []);
+```
+
 ## Check before PR
 
 - [ ] `density="compact"`; small data: all rows and the count in the footer; large data: server-side pagination
@@ -994,6 +1048,7 @@ function GridToolbar({ view, onView, onAdd, onRefresh }) {
 - [ ] No `flex: 1` on more than one column
 - [ ] `noRowsLabel` and `noResultsOverlayLabel` are set and specific
 - [ ] Empty cells show `–`
+- [ ] Full-page table uses the shared `useFillHeight`; reload with a deep link and a late top menu leaves no empty space and no page scrollbar (DG-03, DG-20)
 
 ---
 
