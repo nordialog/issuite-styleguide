@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.21 · 2026-12-04
+
+- Top menu: the Language button shows the flag of the language you switch to (UK flag on a Norwegian page, Norwegian flag on an English page), with tooltip and `aria-label` "English"/"Norsk"; no "NO/EN" text (new TOP-08). Decided by the GUI/UX team.
+
 ## 1.20 · 2026-12-04
 
 - Typography: the value in a display field is the same size as table cells (`body2`), never `body1` or larger (new TYP-12). Decided by the GUI/UX team.
