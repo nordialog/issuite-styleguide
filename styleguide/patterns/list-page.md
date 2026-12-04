@@ -2,7 +2,7 @@
 
 Principle: the same kind of screen looks the same everywhere. Pick the pattern first, then the components.
 
-Use when the main content is a list of things the user searches and opens (users, cases, price models).
+Use when the main content is a list of things the user searches and opens (users, cases, price models). When the source is too large to show before the user has given criteria, use the [search page](search-page.md) (PAT-7) instead.
 
 1. Breadcrumbs (BRC-01).
 2. Tabs (`<Tabs>`) if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.

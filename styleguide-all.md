@@ -1,13 +1,13 @@
 # IS Suite style guide, all in one file
 
-Version: 1.26 · 2026-12-04 · content 996aa9fd9d4a
+Version: 1.27 · 2026-12-04 · content 2f65e0a3509a
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
 AI tools: tell the user which version and date of the style guide you use. If you can fetch the newest version link, do so and use it when it is newer.
 
 Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
-Contains 25 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
+Contains 26 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
 Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
 
 
@@ -57,6 +57,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`patterns/remove-with-undo.md`](patterns/remove-with-undo.md) | Remove with Undo instead of a confirmation |
 | | [`patterns/save-settings.md`](patterns/save-settings.md) | Settings saved together |
 | | [`patterns/settings-overview.md`](patterns/settings-overview.md) | Settings overview (Admin) |
+| | [`patterns/search-page.md`](patterns/search-page.md) | Search page: criteria first, results below |
 | 4. Requirements | [`requirements/accessibility.md`](requirements/accessibility.md) | WCAG 2.1 AA, with known contrast failures in today's palette |
 | | [`requirements/responsiveness.md`](requirements/responsiveness.md) | Breakpoints, narrow screens, zoom |
 
@@ -1511,7 +1512,7 @@ localeText={{ noRowsLabel: 'No rows' }}
 
 Principle: the same kind of screen looks the same everywhere. Pick the pattern first, then the components.
 
-Use when the main content is a list of things the user searches and opens (users, cases, price models).
+Use when the main content is a list of things the user searches and opens (users, cases, price models). When the source is too large to show before the user has given criteria, use the [search page](search-page.md) (PAT-7) instead.
 
 1. Breadcrumbs (BRC-01).
 2. Tabs (`<Tabs>`) if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.
@@ -1641,6 +1642,85 @@ Use for the Admin page that leads to all settings pages. Replaces a menu or drop
 - [ ] Description in `bodySmall`/`text.secondary`, no icons (ICN-03)
 - [ ] Only domains and settings the user has access to
 - [ ] Search hides cards without matches and shows a line when nothing matches
+
+---
+
+<!-- file: styleguide/patterns/search-page.md -->
+
+# Pattern: search page (PAT-7, proposed)
+
+Principle: the user states what they look for first, then gets the results in a table below. Every search page has the same order: what to search in, the search field, extra criteria, results.
+
+Use when nothing can be shown before the user has given criteria, because the source is large or slow (customers, metering points, installations). When the whole list can be loaded at once, use a [list page](list-page.md) with the toolbar's quick filter instead.
+
+1. **Breadcrumbs, no page title** (BRC-01, TYP-05). Tabs only for different content, such as Search / Saved searches (TAB-09), with the selected tab in the URL (TAB-05).
+2. **One search card at the top** (`cardSx`, `p: 2`, `gap: 2` inside), left-aligned, in this order:
+   1. *What to search in*, when there are 2–5 kinds: a `RadioGroup row` with a `FormLabel` on the same line ("Search in"), `size="small"`, text `body2` (SEL-02, FRM-13). Changing it changes the placeholder of the search field.
+   2. *One search field*, not one field per identifier: `TextField size="small"` with the label "Search" and a placeholder that lists what can be searched ("Name, customer ID, address, metering point or phone", FRM-09). If the user must say which identifier the text is (ID / Alternative ID / Meter ID), put that choice as radios above the field (step i).
+   3. *The Search button* right after the field: `variant="contained"`, `type="submit"`, so Enter searches (BTN-01, FRM-12). While the search runs: `loading` on the button (BTN-13). Optional: a text button "Reset search" right after it, when there are criteria besides the field (BTN-11, TXT-09).
+   4. *Extra criteria* as chips below the field: `Chip size="small"` with `onDelete`, text "Field: value" ("City: Bergen") or "Field condition value" ("Email is empty"). After the chips, an outlined `size="small"` "Add filter" button (BTN-02). Clicking a chip or "Add filter" opens the filter drawer (step 3). Removing a chip searches again when results are shown.
+3. **Filter drawer** (right, `32rem`, DLG-02, DRW-01–04): one group per filter with Field (select), Condition (is, is not, contains, is empty …) and Value; the value field follows the field type (text, select, date) and is hidden for conditions without a value. A delete icon button per filter (ICN-04), a text button "Add filter" below the last one, and Cancel + "Apply filters" in the button row. Apply runs the search and closes the drawer. A filter without a value gets "Enter a value." below it (FRM-07).
+4. **Before the first search there is no table**, not even an empty one: only the search card (and the saved searches tab). Exception: a page whose search has a meaningful default (the last 24 hours of one metering point) shows the default results at once.
+5. **Results** in one card below the search card (`gap: 3`, SPC-04), a DataGrid that fills the height (DG-03):
+   - Toolbar as on list pages (DG-15), with the title `h4` at the left of the toolbar row: "Search results", or the name of the saved search that was run.
+   - The toolbar's quick filter searches *in the results* and is labelled so ("Search in results"). The DataGrid filter panel filters the rows that came back. Criteria that go to the source belong in the search card. (This is why a search page has criteria above the table, which DG-05 and DG-16 do not allow on list pages.)
+   - Loading: skeleton rows (DG-10) together with `loading` on the Search button.
+   - No results: `noRowsLabel` says how to get results: "No results. Try other words or fewer filters." (STA-03).
+   - Footer: count for small results, server-side pagination for large (DG-04).
+   - Columns: the most used ones visible, the rest available under Columns (hidden by default). Identifiers that have their own page are links.
+6. **Saved searches** (optional, second tab): cards grouped by topic, as in the [settings overview](settings-overview.md) (title `h4`, divider, list of links). A "Recent searches" card first, with the time in `bodySmall`/`text.secondary` below each link ("12 min ago"). Clicking a saved search switches to the Search tab, fills in its kind and criteria as chips, and runs it.
+
+```
+┌ Home / Advanced search ─────────────────────────────────────────────┐
+│ Search | Saved searches                                             │
+│ ─────────────────────────────────────────────────────────────────── │
+│ ┌─────────────────────────────────────────────────────────────────┐ │
+│ │ Search in (•) Customers ( ) Infrastructure                      │ │
+│ │ [Search: Name, customer ID, address …      ] [Search]           │ │
+│ │ (City: Bergen ×) (Status: Active ×) [Add filter]                │ │
+│ └─────────────────────────────────────────────────────────────────┘ │
+│ ┌─────────────────────────────────────────────────────────────────┐ │
+│ │ Search results                         ↻  ▥  ≡  ⇅  ⤓  🔍  ⋮      │ │
+│ │ Customer ID ── Name ──────── Address ───── City ── Status       │ │
+│ │ …                                                     9 results │ │
+│ └─────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+```jsx
+// Right
+<Box component="form" role="search" onSubmit={submit} sx={{ ...cardSx, p: 2, display: 'flex', flexDirection: 'column', gap: 2 }}>
+  <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+    <FormLabel id="scope" sx={{ typography: 'body2', color: 'text.secondary' }}>Search in</FormLabel>
+    <RadioGroup row aria-labelledby="scope" value={scope} onChange={onScope}>
+      <FormControlLabel value="customers" control={<Radio size="small" />} label="Customers" slotProps={{ typography: { variant: 'body2' } }} />
+      <FormControlLabel value="infra" control={<Radio size="small" />} label="Infrastructure" slotProps={{ typography: { variant: 'body2' } }} />
+    </RadioGroup>
+  </Box>
+  <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', maxWidth: '40rem' }}>
+    <TextField size="small" label="Search" placeholder="Name, customer ID, address, metering point or phone" sx={{ flex: 1 }} />
+    <Button variant="contained" type="submit" loading={loading}>Search</Button>
+  </Box>
+  <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
+    {filters.map((f) => <Chip key={f.id} size="small" label={chipLabel(f)} onClick={openFilters} onDelete={() => remove(f.id)} />)}
+    <Button variant="outlined" size="small" onClick={openFilters}>Add filter</Button>
+  </Box>
+</Box>
+
+// Wrong: one field per identifier, criteria in a side panel, an empty table before the user has searched
+<Stack direction="row">
+  <Box sx={{ width: 280 }}><TextField label="ID" /><TextField label="Alternative ID" /><TextField label="Meter ID" /></Box>
+  <DataGrid rows={[]} … />
+</Stack>
+```
+
+## Check before PR
+
+- [ ] Order in the search card: search in, search field + Search, criteria chips + Add filter
+- [ ] One search field; Enter searches; `loading` on the Search button
+- [ ] No table before the first search (unless the page has a meaningful default search)
+- [ ] Results card: title `h4` in the toolbar, quick filter labelled "Search in results", specific `noRowsLabel`
+- [ ] Filter drawer on the right with Cancel + Apply filters
 
 ---
 

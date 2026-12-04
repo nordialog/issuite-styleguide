@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.27 · 2026-12-04
+
+- New pattern: search page (PAT-7, proposed). Search card with search in, one search field, criteria chips and a filter drawer; results below; saved searches tab. List page (PAT-1) points to it.
+
 ## 1.26 · 2026-12-04
 
 - Top menu (TOP-02): Admin added to the ⋮ menu, below Developer.

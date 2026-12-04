@@ -40,6 +40,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`patterns/remove-with-undo.md`](patterns/remove-with-undo.md) | Remove with Undo instead of a confirmation |
 | | [`patterns/save-settings.md`](patterns/save-settings.md) | Settings saved together |
 | | [`patterns/settings-overview.md`](patterns/settings-overview.md) | Settings overview (Admin) |
+| | [`patterns/search-page.md`](patterns/search-page.md) | Search page: criteria first, results below |
 | 4. Requirements | [`requirements/accessibility.md`](requirements/accessibility.md) | WCAG 2.1 AA, with known contrast failures in today's palette |
 | | [`requirements/responsiveness.md`](requirements/responsiveness.md) | Breakpoints, narrow screens, zoom |
 
