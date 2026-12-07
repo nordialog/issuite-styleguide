@@ -12,4 +12,4 @@ See [dialog-drawer](../components/dialog-drawer.md) for the code.
 
 ## Edit an item in one place only (PAT-3-01, Adopted)
 
-An item is edited only in its own list. When it shows up inside another item, for example a user in a group's member list, its name is a link to the item in its own list (opens its drawer there, and the URL changes so Back returns). Do not open an editable drawer for it in the other context, because it is unclear whether the change applies to the item or to the context. Actions that belong to the context, such as "Remove" from the group, stay in the context.
+An item is edited only in its own list. When it shows up inside another item, for example a user in a group's member list, show its name as plain text: no link and no drawer, and the row is not clickable. Only actions that belong to the context stay there, such as "Remove" from the group. Opening or linking to the item from the other context makes it unclear whether a change applies to the item or to the context.
