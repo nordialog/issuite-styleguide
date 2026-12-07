@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.40 · 2026-12-07 · content 3a71dc1970dd
+Version: 1.41 · 2026-12-07 · content 912360f9798a
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -951,7 +951,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 
 | ID | Rule | Status |
 |---|---|---|
-| DG-01 | `density="compact"`. | Adopted |
+| DG-01 | `density="compact"`. There is no density button in the toolbar: all tables use compact. | Adopted |
 | DG-02 | Columns have a fixed `width` that fits the content. Not `flex` on every column. One long text column may have `flex: 1` with a `minWidth`. | Adopted |
 | DG-03 | The table fills the window height down to the bottom (at least 320px) and the page itself does not scroll. Use the shared `useFillHeight` hook. | Adopted |
 | DG-04 | The footer depends on data volume and query cost, decided by the developer per table. **Small or cheap data:** show all rows, no pagination; the footer shows only the count on the right: "78 users", with a filter "2 of 78 users" (`CountFooter`). **Large data** (thousands or millions of hits) **or expensive queries:** MUI pagination with "Rows per page", server-side (`paginationMode="server"`, `rowCount`). Rule of thumb in mockups: under 100 rows, show all; over 100, paginate. | Adopted |
@@ -965,7 +965,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-12 | Actions per row: one visible icon button or one ⋮ menu in the last column. Never more than one icon button. | Proposed |
 | DG-13 | Numbers are right-aligned (`type: 'number'`), dates formatted `dd.MM.yyyy`. Relative time ("3 days ago") only for the last two weeks, with the exact date in a tooltip. | Adopted |
 | DG-14 | Long text does not wrap: one line with an ellipsis and the full text in `title`. | Adopted |
-| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button color="inherit" startIcon={<Add />} sx={{ color: 'text.primary' }}>New case</Button>`), then the standard icon buttons Refresh (when the data can change while the page is open), Columns, Filters, Density, Export, Search, then ⋮ for other actions (BTN-07). Action buttons (text buttons such as the add action or a link like "Import errors" with a fitting icon) always sit to the left of the standard icons, never after them. They are neutral text buttons (`color="inherit"`, text in `text.primary`, grey hover background), never blue (`color="primary"`) or contained. Every icon button has a tooltip. As in production (Case Management). | Adopted |
+| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button color="inherit" startIcon={<Add />} sx={{ color: 'text.primary' }}>New case</Button>`), then the standard icon buttons Refresh (when the data can change while the page is open), Columns, Filters, Export, Search, then ⋮ for other actions (BTN-07). Action buttons (text buttons such as the add action or a link like "Import errors" with a fitting icon) always sit to the left of the standard icons, never after them. They are neutral text buttons (`color="inherit"`, text in `text.primary`, grey hover background), never blue (`color="primary"`) or contained. Every icon button has a tooltip. As in production (Case Management). | Adopted |
 | DG-16 | Search is the toolbar's quick filter: a search icon that expands into a field (`QuickFilter`). No search field and no primary button above or outside the table. The add action in the toolbar is a text button, not `contained` (exception to BTN-01 for list pages). | Adopted |
 | DG-17 | Important tables (work lists, large data sets) let the user save their own layout: which columns are shown, their order and width. The toolbar's ⋮ (last, at the far right) has **Save layout** and **Reset layout**, in that order. Reset goes back to the table's default layout. Small tables and tables in drawers have no saved layout. As in production. | Adopted |
 | DG-18 | **Variants of the same list are a segmented quick filter, not tabs.** When the choices show the same kind of rows from the same source (Ongoing / FASIT, My cases / All), put them as a `ToggleButtonGroup size="small" exclusive` at the left of the toolbar (DG-15), styled as segments: a thin frame around the group, normal case text, the selected segment raised (`segmentedSx` below). Size small: text `body2`, the same size as the cells, and the group about as high as the toolbar icon buttons (32px). Columns and the toolbar action may change with the choice. The choice is kept in the URL. Counts in the segments only when they are small and cheap to get; the footer already shows the count. Tabs are for different content (TAB-09). As in production (Case Management). | Adopted |
@@ -988,12 +988,10 @@ import {
 
 function GridToolbar({ view, onView, onAdd, onRefresh }) {
   const apiRef = useGridApiContext();
-  const [densityEl, setDensityEl] = useState(null);
   const [moreEl, setMoreEl] = useState(null); // ⋮ with Save layout / Reset layout (DG-17)
   // Saved per user; columns, order and widths come from apiRef.current.exportState()
   const saveLayout = () => { saveUserLayout(apiRef.current.exportState().columns); setMoreEl(null); };
   const resetLayout = () => { clearUserLayout(); apiRef.current.restoreState(defaultState); setMoreEl(null); };
-  const setDensity = (d) => { apiRef.current.setDensity(d); setDensityEl(null); };
   return (
     <Toolbar>
       <ToggleButtonGroup size="small" exclusive value={view} onChange={(e, v) => v && onView(v)} sx={segmentedSx}>
@@ -1005,12 +1003,6 @@ function GridToolbar({ view, onView, onAdd, onRefresh }) {
       <Tooltip title="Refresh"><ToolbarButton onClick={onRefresh}><Refresh fontSize="small" /></ToolbarButton></Tooltip>
       <Tooltip title="Columns"><ColumnsPanelTrigger render={<ToolbarButton />}><ViewColumn fontSize="small" /></ColumnsPanelTrigger></Tooltip>
       <Tooltip title="Filters"><FilterPanelTrigger render={<ToolbarButton />}><FilterList fontSize="small" /></FilterPanelTrigger></Tooltip>
-      <Tooltip title="Density"><ToolbarButton onClick={(e) => setDensityEl(e.currentTarget)}><TableRows fontSize="small" /></ToolbarButton></Tooltip>
-      <Menu anchorEl={densityEl} open={!!densityEl} onClose={() => setDensityEl(null)}>
-        <MenuItem onClick={() => setDensity('compact')}>Compact</MenuItem>
-        <MenuItem onClick={() => setDensity('standard')}>Standard</MenuItem>
-        <MenuItem onClick={() => setDensity('comfortable')}>Comfortable</MenuItem>
-      </Menu>
       <Tooltip title="Export"><ExportCsv render={<ToolbarButton />}><FileDownload fontSize="small" /></ExportCsv></Tooltip>
       <QuickFilter>
         <QuickFilterTrigger render={<ToolbarButton aria-label="Search" />}><Search fontSize="small" /></QuickFilterTrigger>
@@ -1126,7 +1118,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 ## Check before PR
 
 - [ ] `density="compact"`; small data: all rows and the count in the footer; large data: server-side pagination
-- [ ] Toolbar inside the card: quick filters left; add action (neutral text button with +, not blue) left of Columns, Filters, Density, Export, Search, ⋮ on the right
+- [ ] Toolbar inside the card: quick filters left; add action (neutral text button with +, not blue) left of Columns, Filters, Export, Search, ⋮ on the right
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
 - [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
 - [ ] Each variant loads once with skeleton rows, is kept when switching, and Refresh reloads it (DG-19)
@@ -1667,7 +1659,7 @@ Use when the main content is a list of things the user searches and opens (users
 
 1. Breadcrumbs (BRC-01).
 2. Tabs (`<Tabs>`) if the page has several lists, with a full-width divider underneath ([tabs](../components/tabs.md)). No more than five tabs.
-3. One card with the DataGrid. Its toolbar is inside the card, above the column headers (DG-15): quick filters on the left; the add action ("New case", neutral text button with +, not blue), Columns, Filters, Density, Export, Search and ⋮ on the right.
+3. One card with the DataGrid. Its toolbar is inside the card, above the column headers (DG-15): quick filters on the left; the add action ("New case", neutral text button with +, not blue), Columns, Filters, Export, Search and ⋮ on the right.
 4. No page title, card title, search field or main button above the table when the breadcrumbs and/or tabs name the list (DG-07, DG-16). Filters via the DataGrid panel (DG-05).
 5. DataGrid that fills the height (DG-03). Footer: count only for small data, pagination for large data (DG-04).
 6. Clicking a row opens details in a drawer ([edit-in-drawer](edit-in-drawer.md)) or a [detail page](detail-page.md).

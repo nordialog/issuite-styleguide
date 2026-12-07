@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.41 · 2026-12-07
+
+- DataGrid: no Density button in the toolbar; all tables are compact (DG-01, DG-15, list page pattern, example code). Decided by the GUI/UX team.
+
 ## 1.40 · 2026-12-07
 
 - Form fields (FRM-14): error state is always outlined with `error` and a `helperText` message below the field (red outline, label and helper text from the theme). Never `error` without a message, no filled or standard variant, no own red text or border.
