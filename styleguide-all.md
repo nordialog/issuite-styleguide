@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.38 · 2026-12-07 · content 79dfdd003abb
+Version: 1.39 · 2026-12-07 · content 28377621f8a9
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1160,6 +1160,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-22 | No `variant="contained"` in the card header. The card's actions are secondary to the page's. | Proposed |
 | CRD-23 | The whole card is not clickable. Navigation happens with a link or button in the card. | Proposed |
 | CRD-24 | **One segmented control everywhere.** When a card switches between variants of its content (My cases / My teams on a dashboard card), use the same segmented quick filter as the DataGrid toolbar (DG-18): `ToggleButtonGroup size="small" exclusive` with `segmentedSx`, neutral grey selected segment, no brand colour. It sits on the right of the header and counts as the header's one action (CRD-21). Never tabs or brand-coloured pill buttons for this. | Adopted |
+| CRD-25 | **Open in new tab** only on cards whose content has its own full page (e.g. a worklist or a list of rejected measurements). A quiet `IconButton size="small"` with `OpenInNewOutlined` on the right of the header, aligned with the title: no border, `action.active` icon colour, background only on hover. `aria-label` names the target, tooltip "Open in new tab". Not on cards without a page of their own. When the card also switches variants, the open button is the header's one action (CRD-21) and the segmented control (CRD-24) sits at the top of the content. | Adopted |
 
 ```jsx
 // Right (production)
@@ -1190,6 +1191,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 - [ ] Dark mode: card surface `background.card`, visibly lighter than the page (CRD-17)
 - [ ] Title `h4`, actions on the right of the header, at most one visible
 - [ ] Variants of the card's content switch with the DG-18 segmented control, not tabs (CRD-24)
+- [ ] Open in new tab only where the content has its own page, as a quiet icon button without border (CRD-25)
 - [ ] Table in a card without its own border
 
 ---

@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.39 · 2026-12-07
+
+- Cards (CRD-25): "Open in new tab" only on cards whose content has its own page, as a quiet icon button without border. With a segmented control in the same card, the control moves to the top of the content.
+
 ## 1.37 · 2026-12-04
 
 - New component file `date-picker.md` (DTP-01–06): MUI X DatePicker/DateTimePicker, quiet outlined calendar icon (20px, `action.active`, never filled or black), `DD.MM.YYYY` / `DD.MM.YYYY HH:mm` without seconds, same size as other fields, Monday first. Theme sets icon and format; `tokens.json` has widths and formats. FRM-04 date width now `11rem`.
