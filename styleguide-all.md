@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.42 · 2026-12-07 · content 66ea65378ab6
+Version: 1.43 · 2026-12-07 · content 22440268816a
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1570,6 +1570,7 @@ Principle: what the user must see without searching is always visible. The rest 
 | TOP-06 | Settings (last item in ⋮) opens a right `Drawer` (DRW-01), not a dialog. Each change applies at once and is remembered for the user, so there is no button row: only the close button in the header (no Save, Done or Close buttons). Personal: Language and Number format as select fields (FRM-01). Workspace: Manage widgets, collapsed by default; opening it shows one `Checkbox` per dashboard card (FRM-13) and the note "At least one widget must remain visible." (the last checked box is disabled). Choosing cards lives only here, not in a menu on the dashboard. Other (replaces "Advanced settings"), collapsed by default: the "Other" row with `ExpandMore` opens it (same as Manage widgets): Mark as test (`Switch` at the right end of the row; shows a `Chip` "Test" (`color="warning"`) next to the logo) and Restart guided tour. Rows are `ListItemButton` with primary and secondary text and a `ChevronRight` (or the `Switch`). Section titles `h5`. | Proposed (on trial) |
 | TOP-07 | Clicking Notifications opens a `Popover` below the bell: title "Notifications" (`h4`), then the newest messages, each with a short title, one line of detail and the time (`body2`, `text.secondary`). Unread titles are `h5` (500). Opening the list marks everything as read and removes the badge. With no messages: "No new notifications" in `text.secondary`. | Proposed |
 | TOP-08 | The profile button opens a `Menu` anchored below it (MNU-16): first the signed-in user as an `Avatar` (initials or photo, 32px) with the name in `h5`, not clickable, then a `Divider` and "Log out". No icon on the menu item (MNU-13). Log out ends the session and goes to the sign-in page. | Adopted |
+| TOP-09 | The product logo at the left end of the top bar links to Home (the dashboard), the same target as the first breadcrumb (BRC-02). | Adopted |
 
 ```jsx
 // Right
