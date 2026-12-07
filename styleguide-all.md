@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.39 · 2026-12-07 · content 28377621f8a9
+Version: 1.40 · 2026-12-07 · content 3a71dc1970dd
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -841,6 +841,7 @@ Principle: MUI outlined fields with the label in the outline. An error is stated
 | FRM-11 | Read-only values are shown as text (label in `text.secondary` + value), not as a disabled field. In an edit form they stand as text at the top, and only the fields that can be changed are form fields. | Adopted |
 | FRM-12 | A `<form>` with `onSubmit`, so Enter submits. The primary button is `type="submit"`. | Adopted |
 | FRM-13 | Radio buttons and checkboxes in drawers, dialogs and forms: `size="small"`, text `body2` (`slotProps={{ typography: { variant: 'body2' } }}`), and the group label (`FormLabel`) in `body2`/`text.secondary` like the labels in display fields. That puts them on the same scale as the fields around them. | Adopted |
+| FRM-14 | Error state is always the MUI outlined field with `error` **and** a `helperText` message below it: red outline, red label and red helper text, all from the theme (`error.main`). Never `error` without a message, never a message without `error`, never a filled or standard variant, and no own red text, icon or border. | Adopted |
 
 ```jsx
 // Right
@@ -854,6 +855,22 @@ Principle: MUI outlined fields with the label in the outline. An error is stated
 <Typography>Email</Typography>
 <TextField placeholder="Email" sx={{ fontSize: 13 }} />
 {error && <Typography color="red">Invalid input!</Typography>}
+```
+
+### Error state (FRM-14)
+
+```jsx
+// Right: red outline, label and helper text from the theme
+<TextField label="Email" value={email} onChange={…}
+  error helperText="Enter an email address." />
+
+// Wrong: red outline with no message
+<TextField label="Email" error />
+// Wrong: filled or standard variant
+<TextField variant="filled" label="Email" error helperText="Enter an email address." />
+// Wrong: own red text or border
+<TextField label="Email" sx={{ '& fieldset': { borderColor: 'red' } }} />
+<Typography color="error">Enter an email address.</Typography>
 ```
 
 ## Display fields (read only)
@@ -872,6 +889,7 @@ Label and value are both `bodyMedium`; the label in secondary colour (TYP-09).
 
 - [ ] Every field has a `label`; no label as separate text above the field
 - [ ] Error messages say what the user should do
+- [ ] Every field with `error` has a `helperText` message, outlined variant only (FRM-14)
 - [ ] Enter submits the form
 - [ ] The same field size throughout the form
 

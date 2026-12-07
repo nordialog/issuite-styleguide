@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.40 · 2026-12-07
+
+- Form fields (FRM-14): error state is always outlined with `error` and a `helperText` message below the field (red outline, label and helper text from the theme). Never `error` without a message, no filled or standard variant, no own red text or border.
+
 ## 1.39 · 2026-12-07
 
 - Cards (CRD-25): "Open in new tab" only on cards whose content has its own page, as a quiet icon button without border. With a segmented control in the same card, the control moves to the top of the content.
