@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.42 · 2026-12-07
+
+- Breadcrumbs (BRC-09): the start page (dashboard) has no breadcrumbs.
+
 ## 1.41 · 2026-12-07
 
 - DataGrid: no Density button in the toolbar; all tables are compact (DG-01, DG-15, list page pattern, example code). Decided by the GUI/UX team.

@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.41 · 2026-12-07 · content 912360f9798a
+Version: 1.42 · 2026-12-07 · content 66ea65378ab6
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1534,6 +1534,7 @@ Principle: the user always sees where they are and can go one level up.
 | BRC-06 | Crumb names are the same as in the menu and the page title. | Adopted |
 | BRC-07 | Detail page: the last crumb is the object's name or ID ("GSRN 707057500012345678"). | Adopted |
 | BRC-08 | Menus have at most two levels. A submenu never opens another submenu. | Proposed (source: WIP draft) |
+| BRC-09 | The start page (Home, the dashboard) has no breadcrumbs. It is the top of the hierarchy, so a trail would only point to itself. The content starts where the breadcrumbs would have been. | Adopted |
 
 ```jsx
 // Right
