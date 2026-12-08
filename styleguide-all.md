@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.45 · 2026-12-07 · content 06006a239731
+Version: 1.46 · 2026-12-08 · content e92ca75c6388
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -800,6 +800,7 @@ Principle: pick the control from how many options there are and whether the chan
 | SEL-05 | One or more of many (over 15), or search | `<Autocomplete>` (`multiple` for several) | Proposed |
 | SEL-06 | Switching view in a toolbar (list/map, day/week) | `<ToggleButtonGroup exclusive size="small">` | Proposed |
 | SEL-07 | No `Switch` in a form that must be saved. Use `Checkbox` there; `Switch` means "takes effect now". | – | Adopted |
+| SEL-08 | Every multi-select (`<TextField select>` with `multiple`, or `<Autocomplete multiple>`) shows a `<Checkbox size="small">` in front of each option, checked for selected options. A light row background alone is too hard to see. The menu stays open while the user picks (`disableCloseOnSelect` on Autocomplete). | – | Adopted |
 
 Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fields.md](form-fields.md).
 
@@ -817,6 +818,40 @@ Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fiel
 <FormControlLabel control={<Switch />} label="Send invoice by email" />
 <TextField select label="Active"><MenuItem>Yes</MenuItem><MenuItem>No</MenuItem></TextField>
 ```
+
+### Multi-select with checkboxes (SEL-08)
+
+```jsx
+// Right: a checkbox shows which options are selected
+<TextField select label="Sensor" value={sensors} onChange={(e) => setSensors(e.target.value)}
+  slotProps={{ select: { multiple: true, renderValue: (v) => v.join(', ') } }}>
+  {SENSORS.map((s) => (
+    <MenuItem key={s} value={s} dense>
+      <Checkbox size="small" checked={sensors.includes(s)} sx={{ p: 0, mr: 1.5 }} />
+      <ListItemText primary={s} />
+    </MenuItem>
+  ))}
+</TextField>
+
+<Autocomplete multiple disableCloseOnSelect options={SENSORS} value={sensors} onChange={(e, v) => setSensors(v)}
+  renderOption={({ key, ...props }, option, { selected }) => (
+    <li key={key} {...props}>
+      <Checkbox size="small" checked={selected} sx={{ p: 0, mr: 1.5 }} />
+      {option}
+    </li>
+  )}
+  renderInput={(params) => <TextField {...params} label="Sensor" />} />
+
+// Wrong: selected options only get a light background
+<TextField select label="Sensor" value={sensors} slotProps={{ select: { multiple: true } }}>
+  {SENSORS.map((s) => <MenuItem key={s} value={s}>{s}</MenuItem>)}
+</TextField>
+```
+
+
+## Check before PR
+
+- [ ] Every multi-select has a checkbox in front of each option (SEL-08)
 
 ---
 

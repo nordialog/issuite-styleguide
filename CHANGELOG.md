@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.43 · 2026-12-08
+
+- Selection controls (SEL-08): every multi-select shows a checkbox in front of each option; a light row background alone is too hard to see. Decided by the GUI/UX team.
+
 ## 1.42 · 2026-12-07
 
 - Breadcrumbs (BRC-09): the start page (dashboard) has no breadcrumbs.
