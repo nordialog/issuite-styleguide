@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.48 · 2026-12-08
+
+- Charts (new file, CHT-01–03): all MUI X Charts take series colours from the IS Suite chart palette in the theme (`MuiChartsDataProvider`), same in light and dark; one chart per series uses palette colour i. CHT-01/02 decided by the GUI/UX team. New token `chart.palette`.
+
 ## 1.47 · 2026-12-08
 
 - Dialog (DLG-09): confirm actions with large consequences outside the page, such as sending values to billing that can change invoices, in a dialog that names the scope. Decided by the GUI/UX team.

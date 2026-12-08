@@ -13,6 +13,7 @@
 // MUI X DataGrid styling types (remove this line and MuiDataGrid below if you do not use DataGrid).
 import type {} from '@mui/x-data-grid/themeAugmentation';
 import type {} from '@mui/x-date-pickers/themeAugmentation';
+import type {} from '@mui/x-charts/themeAugmentation';
 import { createElement } from 'react';
 import CalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
 import { alpha, createTheme, darken, getOverlayAlpha, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
@@ -44,6 +45,9 @@ declare module '@mui/material/styles' {
 		customShadows?: { z1: string };
 	}
 }
+
+// Chart series colours (tokens.json → chart.palette, CHT-01)
+export const chartPalette = ['#29688E', '#699B58', '#D99A40', '#8675AD', '#4B9C9C', '#C47856', '#7D8A9E', '#B17A9C'];
 
 export type Mode = 'light' | 'dark';
 
@@ -110,6 +114,8 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 	});
 
 	t.components = {
+		// Chart series colours: the IS Suite palette, same in light and dark mode (CHT-01)
+		MuiChartsDataProvider: { defaultProps: { colors: chartPalette } },
 		MuiButtonBase: { defaultProps: { disableRipple: true } },
 		MuiButton: {
 			defaultProps: { disableElevation: true },

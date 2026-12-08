@@ -1,13 +1,13 @@
 # IS Suite style guide, all in one file
 
-Version: 1.47 · 2026-12-08 · content e883821f70ab
+Version: 1.48 · 2026-12-08 · content 096c3e5e03df
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
 AI tools: tell the user which version and date of the style guide you use. If you can fetch the newest version link, do so and use it when it is newer.
 
 Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
-Contains 28 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
+Contains 29 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
 Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
 
 
@@ -42,6 +42,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/selection-controls.md`](components/selection-controls.md) | Switch, radio, checkbox, select, autocomplete, toggle buttons |
 | | [`components/form-fields.md`](components/form-fields.md) | Text fields, validation, read-only fields |
 | | [`components/date-picker.md`](components/date-picker.md) | Date and date-time fields: icon, format, size |
+| | [`components/charts.md`](components/charts.md) | Chart series colours (IS Suite palette) |
 | | [`components/data-grid.md`](components/data-grid.md) | Tables with MUI X DataGrid |
 | | [`components/card.md`](components/card.md) | Cards (MainCard): title, padding, header actions |
 | | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
@@ -102,14 +103,14 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | BRC | components/breadcrumbs.md | TOP | components/top-menu.md |
 | TAB | components/tabs.md | SPL | components/splitter.md |
 | STA | components/states.md | PAT | patterns/*.md |
-| DTP | components/date-picker.md | | |
+| DTP | components/date-picker.md | CHT | components/charts.md |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
 ## How the guide grows
 
 - A new rule is a new row with the next ID, status `Proposed` and one right/wrong pair. The UX team sets `Adopted`.
 - File names are the component name in English (`date-picker.md`, `tabs.md`).
-- Start narrow: the components here appear everywhere. Others (tooltip, chips, charts) are added when needed.
+- Start narrow: the components here appear everywhere. Others (tooltip, chips) are added when needed.
 - Next step for enforcement: ESLint rules for what can be checked by machine (marked 🔧 in the rules), and screenshot tests of the patterns in light and dark mode.
 
 ---
@@ -506,6 +507,22 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
       "value": "DD.MM.YYYY HH:mm",
       "status": "adopted",
       "use": "Date and time fields, 24-hour, no seconds (DTP-03)"
+    }
+  },
+  "chart": {
+    "palette": {
+      "values": [
+        "#29688E",
+        "#699B58",
+        "#D99A40",
+        "#8675AD",
+        "#4B9C9C",
+        "#C47856",
+        "#7D8A9E",
+        "#B17A9C"
+      ],
+      "status": "adopted",
+      "use": "Series colours for all MUI X Charts, same in light and dark mode (CHT-01). Set as MuiChartsDataProvider.defaultProps.colors in the theme."
     }
   }
 }
@@ -973,6 +990,38 @@ components: {
 - [ ] `DD.MM.YYYY` or `DD.MM.YYYY HH:mm`; seconds only when the domain needs them (DTP-03)
 - [ ] Same height and border as the fields next to it (DTP-04)
 - [ ] Calendar starts on Monday (DTP-05)
+
+---
+
+<!-- file: styleguide/components/charts.md -->
+
+# Charts (MUI X Charts)
+
+Principle: every chart uses the same series colours from the theme, so a colour means the same kind of thing across pages.
+
+| ID | Rule | Status |
+|---|---|---|
+| CHT-01 | Series colours come from the IS Suite chart palette in the theme (`MuiChartsDataProvider.defaultProps.colors` in `theme/theme.ts`, values in `tokens.json` → `chart.palette`). The same eight colours in light and dark mode, in this order. Do not set `colors` on a chart or `color` on a series with your own hex values. | Adopted |
+| CHT-02 | When each series has its own chart (one chart per sensor or measure), give series number *i* palette colour number *i*, so the charts on one page are told apart. Take the colour from the palette (`theme.components.MuiChartsDataProvider.defaultProps.colors[i]`), never a new hex value. | Adopted |
+| CHT-03 | Status and thresholds (OK, warning, error) use the semantic theme colours (`success.main`, `warning.main`, `error.main`), not the series palette. | Proposed |
+
+```jsx
+// Right: colours from the theme
+<LineChart series={[{ data, label: 'AE Down' }]} xAxis={[{ data: times, scaleType: 'time' }]} height={400} />
+
+// Right: one chart per series, colour i from the palette (CHT-02)
+const palette = useTheme().components.MuiChartsDataProvider.defaultProps.colors;
+<LineChart series={[{ data, label, color: palette[i % palette.length] }]} />
+
+// Wrong: own colours
+<LineChart colors={['#3355ff', '#ff9900']} series={series} />
+```
+
+## Check before PR
+
+- [ ] No `colors` prop and no hex `color` on series; colours come from the theme palette
+- [ ] One chart per series: colour *i* from the palette
+- [ ] Status colours use `success`, `warning`, `error`
 
 ---
 
@@ -2036,6 +2085,7 @@ These are requirements, not style. IS Suite is desktop first, but must cope with
 // MUI X DataGrid styling types (remove this line and MuiDataGrid below if you do not use DataGrid).
 import type {} from '@mui/x-data-grid/themeAugmentation';
 import type {} from '@mui/x-date-pickers/themeAugmentation';
+import type {} from '@mui/x-charts/themeAugmentation';
 import { createElement } from 'react';
 import CalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
 import { alpha, createTheme, darken, getOverlayAlpha, lighten, type PaletteColor, type Theme } from '@mui/material/styles';
@@ -2067,6 +2117,9 @@ declare module '@mui/material/styles' {
 		customShadows?: { z1: string };
 	}
 }
+
+// Chart series colours (tokens.json → chart.palette, CHT-01)
+export const chartPalette = ['#29688E', '#699B58', '#D99A40', '#8675AD', '#4B9C9C', '#C47856', '#7D8A9E', '#B17A9C'];
 
 export type Mode = 'light' | 'dark';
 
@@ -2133,6 +2186,8 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 	});
 
 	t.components = {
+		// Chart series colours: the IS Suite palette, same in light and dark mode (CHT-01)
+		MuiChartsDataProvider: { defaultProps: { colors: chartPalette } },
 		MuiButtonBase: { defaultProps: { disableRipple: true } },
 		MuiButton: {
 			defaultProps: { disableElevation: true },
