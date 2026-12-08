@@ -26,6 +26,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/form-fields.md`](components/form-fields.md) | Text fields, validation, read-only fields |
 | | [`components/date-picker.md`](components/date-picker.md) | Date and date-time fields: icon, format, size |
 | | [`components/charts.md`](components/charts.md) | Chart series colours (IS Suite palette) |
+| | [`components/side-panel.md`](components/side-panel.md) | Side panel with icon bar (activity bar) next to a work area |
 | | [`components/data-grid.md`](components/data-grid.md) | Tables with MUI X DataGrid |
 | | [`components/card.md`](components/card.md) | Cards (MainCard): title, padding, header actions |
 | | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
@@ -87,6 +88,7 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | TAB | components/tabs.md | SPL | components/splitter.md |
 | STA | components/states.md | PAT | patterns/*.md |
 | DTP | components/date-picker.md | CHT | components/charts.md |
+| SPN | components/side-panel.md | | |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
 ## How the guide grows

@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.49 · 2026-12-08
+
+- Side panel with icon bar (new file, SPN-01–07): vertical icon-only Tabs with tooltips at the left; clicking opens a 20rem panel in a horizontal Collapse, clicking the active icon closes it. SPN-01–06 decided by the GUI/UX team.
+
 ## 1.48 · 2026-12-08
 
 - Charts (new file, CHT-01–03): all MUI X Charts take series colours from the IS Suite chart palette in the theme (`MuiChartsDataProvider`), same in light and dark; one chart per series uses palette colour i. CHT-01/02 decided by the GUI/UX team. New token `chart.palette`.
