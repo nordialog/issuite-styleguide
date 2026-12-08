@@ -7,6 +7,7 @@ Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main
 ## 1.50 · 2026-12-08
 
 - Side panel: SPN-05 panel title is `h4` (TYP-06), not `subtitle2`.
+- Theme: `h4` is 16/24px, weight 500 (tokens `typography.h4`), so `variant="h4"` gives the card title size. The rest of the heading scale is not in the theme yet.
 
 ## 1.49 · 2026-12-08
 

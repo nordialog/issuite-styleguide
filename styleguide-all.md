@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.50 · 2026-12-08 · content cbdf3ad15c74
+Version: 1.51 · 2026-12-08 · content 808a4891912e
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -2229,6 +2229,8 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 			fontWeightRegular: 400,
 			fontWeightMedium: 500,
 			fontWeightBold: 700,
+			// Card/panel/drawer title (TYP-06, tokens typography.h4). Rest of the heading scale is not in the theme yet.
+			h4: { fontSize: '1rem', lineHeight: 1.5, fontWeight: 500, letterSpacing: 0 },
 		},
 	});
 
