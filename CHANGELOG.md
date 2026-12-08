@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.50 · 2026-12-08
+
+- Side panel: SPN-05 panel title is `h4` (TYP-06), not `subtitle2`.
+
 ## 1.49 · 2026-12-08
 
 - Side panel with icon bar (new file, SPN-01–07): vertical icon-only Tabs with tooltips at the left; clicking opens a 20rem panel in a horizontal Collapse, clicking the active icon closes it. SPN-01–06 decided by the GUI/UX team.
