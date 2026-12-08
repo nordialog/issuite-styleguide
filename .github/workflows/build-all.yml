@@ -1,4 +1,4 @@
-name: Build styleguide-all.md
+name: Build styleguide-all.md, styleguide-core.md and styleguide-rules.md
 
 on:
   push:
@@ -20,12 +20,12 @@ jobs:
       - run: node scripts/build-all.mjs
       - name: Commit if changed
         run: |
-          if git diff --quiet styleguide-all.md; then
-            echo "styleguide-all.md is up to date"
+          if git diff --quiet styleguide-all.md styleguide-core.md styleguide-rules.md && [ -z "$(git ls-files --others --exclude-standard styleguide-core.md styleguide-rules.md)" ]; then
+            echo "generated files are up to date"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add styleguide-all.md
-            git commit -m "Rebuild styleguide-all.md"
+            git add styleguide-all.md styleguide-core.md styleguide-rules.md
+            git commit -m "Rebuild generated style guide files"
             git push
           fi

@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.51 · 2026-12-08 · content 808a4891912e
+Version: 1.52 · 2026-12-08 · content ac5825a1859d
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -83,7 +83,7 @@ Paste this into `AGENTS.md` / `CLAUDE.md` / `.github/copilot-instructions.md` in
 ```markdown
 ## UI style guide
 Follow the IS Suite style guide for all UI work (React + MUI): https://github.com/nordialog/issuite-styleguide
-- Before writing code, read styleguide/README.md, foundations.md, typography.md and the component file for what you build, plus the pattern for the page type.
+- Before writing code, read styleguide-core.md (core rules and which file covers what), then only the component file for what you build, plus the pattern file for a new page type. Do not read styleguide-all.md if you have file access.
 - Use the MUI theme in theme/theme.ts. Values (colour, spacing, typography, breakpoints) come from the theme; the numbers are in styleguide/tokens.json. Never hex, px spacing or fontSize in sx.
 - Follow rules marked "Proposed" too, but mention it in the PR description.
 - When you deviate from a rule, give its ID (e.g. BTN-03) and why.

@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.52 · 2026-12-08
+
+- New generated files for agents with file access: `styleguide-core.md` (core principles, foundations and typography rules, which file covers what) and `styleguide-rules.md` (every rule without examples). Agents read the core file and one component file instead of README, foundations, typography or the whole guide. `AGENTS.md` and the snippet in `styleguide/README.md` say so. No rules changed.
+
 ## 1.51 · 2026-12-08
 
 - Theme: `h4` is 16/24px, weight 500 (tokens `typography.h4`), so `variant="h4"` gives the card title size. The rest of the heading scale is not in the theme yet.

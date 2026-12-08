@@ -8,12 +8,14 @@ This repository is the UI style guide for IS Suite (React + MUI). It contains no
 
 If you were pointed here to build a screen, mockup or component:
 
-**Use the newest version.** If you have web access, fetch the newest combined file at the start of each task: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md. Use it instead of a local or uploaded copy when its version is newer; if the fetch fails, use the local copy. If you have no web access, tell the user which version and date you use (the `Version:` line at the top of `styleguide-all.md`) and suggest they check [CHANGELOG.md](CHANGELOG.md) for a newer one.
+**Read as little as the task needs.** Each file you read is carried in your context for the rest of the task.
 
-1. Read [`styleguide/README.md`](styleguide/README.md) first: principles, contents and rule ID prefixes.
-2. Then read [`foundations.md`](styleguide/foundations.md) and [`typography.md`](styleguide/typography.md).
-3. Then the component files for what you build (`styleguide/components/*.md`) and the pattern for the page type (`styleguide/patterns/*.md`: list page, detail page, edit in drawer ...).
-4. Check [`styleguide/requirements/`](styleguide/requirements/) (accessibility, responsiveness) before you finish.
+1. Read [`styleguide-core.md`](styleguide-core.md): core principles, the foundations and typography rules, and which file covers what. It replaces `styleguide/README.md`, `foundations.md` and `typography.md`.
+2. Then only the component file for what you build (`styleguide/components/*.md`: rules, right/wrong examples, "Check before PR"), and the pattern file (`styleguide/patterns/*.md`) if you start a new page type.
+3. Look up a rule by ID in [`styleguide-rules.md`](styleguide-rules.md) (every rule, no examples); search it rather than reading it whole.
+4. Open [`styleguide/requirements/`](styleguide/requirements/) only when the task is about accessibility or narrow screens.
+
+If you have file access, do not read or fetch `styleguide-all.md`: it is the whole guide (about 35k tokens) for chat tools without file access. If you have web access but no local copy, fetch `styleguide-core.md` and the component file from `https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/` instead.
 
 Values:
 - Use the MUI theme in [`theme/theme.ts`](theme/theme.ts) (`makeTheme('light' | 'dark')`, plus `cardSx` and `gridInCardSx`). The numbers are in [`styleguide/tokens.json`](styleguide/tokens.json).
@@ -26,7 +28,7 @@ Status and rule IDs:
 
 **Delivery of a mockup** (unless the project you work in says otherwise): one self-contained `index.html` that opens by double-clicking it, with React, MUI and Emotion from esm.sh or unpkg (no build step, no server). Show it in your live preview too if you have one. If a build is unavoidable, give the exact commands and the URL. Check that the page actually renders before you answer.
 
-A chat tool without file access can use [`styleguide-all.md`](styleguide-all.md) instead: the whole guide and the theme in one file.
+A chat tool without file access can use [`styleguide-all.md`](styleguide-all.md) instead: the whole guide and the theme in one file. Tell the user which version you use (the `Version:` line at the top).
 
 ## 2. Editing the guide
 
