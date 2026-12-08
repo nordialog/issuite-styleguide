@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.47 · 2026-12-08
+
+- Dialog (DLG-09): confirm actions with large consequences outside the page, such as sending values to billing that can change invoices, in a dialog that names the scope. Decided by the GUI/UX team.
+
 ## 1.46 · 2026-12-08
 
 - Selection controls (SEL-08): every multi-select shows a checkbox in front of each option; a light row background alone is too hard to see. Decided by the GUI/UX team.

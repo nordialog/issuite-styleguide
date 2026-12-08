@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.46 · 2026-12-08 · content e92ca75c6388
+Version: 1.47 · 2026-12-08 · content e883821f70ab
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1259,6 +1259,7 @@ Principle: a drawer for viewing, creating and editing without losing the list. A
 | DLG-06 | An action that can be undone (Remove, Archive) | No dialog. `<Snackbar>` with Undo | Adopted |
 | DLG-07 | A process in several steps | Own page or full-width view with `<Stepper>`, not a dialog | Proposed |
 | DLG-08 | Open a larger, self-contained object in the middle of another task, where the user should come back to where they were (open a case from inside a customer view) | Large `<Dialog maxWidth="lg" fullWidth>` | Proposed (judgment call: use it when a drawer would be too narrow for the object). See [quick view](../patterns/quick-view.md) (PAT-8) |
+| DLG-09 | Confirm an action with large consequences outside the page that the user cannot pull back, even if it is not a Delete: sending values to billing that recalculates and can change invoices, sending to an external party, a bulk change to many items. Only these; ordinary saves and sends get no dialog. The text names the consequence and the scope (how many, which period), and the primary button repeats the verb (DIA-01 to DIA-03), without `color="error"`. | `<Dialog maxWidth="xs">` | Adopted |
 
 ## Drawer
 
@@ -1314,10 +1315,26 @@ Principle: a drawer for viewing, creating and editing without losing the list. A
 <DialogActions><Button>No</Button><Button>Yes</Button></DialogActions>
 ```
 
+```jsx
+// Right (DLG-09): names the consequence and the scope, the button repeats the verb
+<Dialog open onClose={onClose} maxWidth="xs" fullWidth>
+  <DialogTitle>Send to billing?</DialogTitle>
+  <DialogContent><DialogContentText>New values for 120 metering points go to billing for 01.11.2026 – 30.11.2026. Billing recalculates, and invoices can change.</DialogContentText></DialogContent>
+  <DialogActions sx={{ px: 3, pb: 2 }}>
+    <Button onClick={onClose}>Cancel</Button>
+    <Button variant="contained" onClick={send}>Send</Button>
+  </DialogActions>
+</Dialog>
+
+// Wrong: a send that changes invoices starts at once, with no confirmation
+<Button variant="contained" onClick={send}>Send</Button>
+```
+
 ## Check before PR
 
 - [ ] Create and edit forms open in a drawer, also with one or two fields
 - [ ] No dialog for Remove/Archive (use Undo)
+- [ ] Actions with large consequences outside the page (billing, external parties, bulk) are confirmed in a dialog that names the scope (DLG-09)
 - [ ] The dialog title names the object; the primary button repeats the verb
 - [ ] Drawer: title h4, close button with `aria-label`, fixed button row
 
