@@ -15,7 +15,7 @@ const remove = (row) => {
 
 <Snackbar open={open} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} autoHideDuration={undo ? 6000 : 2600}
   onClose={(_e, reason) => reason !== 'clickaway' && setOpen(false)}>
-  <Alert severity="success" sx={toastSx} iconMapping={toastIconMapping} onClose={() => setOpen(false)}
+  <Alert variant="filled" severity="success" onClose={() => setOpen(false)}
     action={undo && <Button color="inherit" size="small" onClick={() => { undo(); setOpen(false); }}>Undo</Button>}>
     {text}
   </Alert>

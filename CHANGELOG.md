@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.58 · 2026-12-09
+
+- Snackbar: the custom production look (white with coloured left border) is dropped by decision of the GUI/UX team. The toast is the standard MUI `Alert` `variant="filled"` inside a top-right `Snackbar`, with theme colours and default icons (SNB-05, SNB-06; SNB-01 stays top right). `toastSx` removed from the theme; token `feedback.toast` updated. ALR-10 notes that `filled` is only for the toast; ALR-17 has no exception any more. `notify` stays the API in the app (SNB-09, SNB-10).
+
 ## 1.57 · 2026-12-09
 
 - Snackbar: the app's toast is notistack via `packages/core/utils/notify`. SNB-09 now also rules out calling `enqueueSnackbar` directly. New SNB-10 (Adopted, production): `notifyLocale(localeKey, variant, values)`, `notifyMessage` only without a locale key. Right/wrong examples for the app; the `Snackbar` + `Alert` example is for mockups.
