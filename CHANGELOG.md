@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.57 · 2026-12-09
+
+- Snackbar: the app's toast is notistack via `packages/core/utils/notify`. SNB-09 now also rules out calling `enqueueSnackbar` directly. New SNB-10 (Adopted, production): `notifyLocale(localeKey, variant, values)`, `notifyMessage` only without a locale key. Right/wrong examples for the app; the `Snackbar` + `Alert` example is for mockups.
+
 ## 1.56 · 2026-12-09
 
 - Snackbar: new SNB-09 (Adopted, production). In the app a toast is shown with `notify` from `packages/core/utils/notify`, not the deprecated `useMutateSnackbar` and `@extended/Snackbar`. The `Snackbar` + `Alert` + `toastSx` build is for mockups.

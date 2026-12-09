@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.56 · 2026-12-09 · content 634fee4e1ede
+Version: 1.57 · 2026-12-09 · content 2aa69e3bbf59
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1497,7 +1497,7 @@ Principle: a message stands where it applies, for as long as it applies. Confirm
 
 ## Snackbar (toast)
 
-In production the confirmation is a toast: a white card at the top right with a coloured left border, the severity icon, the text and a close ×. In the app, show it with `notify` from `packages/core/utils/notify` (SNB-09). Outside the app (mockups), build it as MUI `Snackbar` + `Alert` with `toastSx` from [`theme/theme.ts`](../../theme/theme.ts).
+In production the confirmation is a toast: a white card at the top right with a coloured left border, the severity icon, the text and a close ×. In the app it is a notistack snackbar, shown with `notifyLocale` from `packages/core/utils/notify` (SNB-09, SNB-10). Outside the app (mockups), build it as MUI `Snackbar` + `Alert` with `toastSx` from [`theme/theme.ts`](../../theme/theme.ts).
 
 | ID | Rule | Status |
 |---|---|---|
@@ -1505,14 +1505,26 @@ In production the confirmation is a toast: a white card at the top right with a 
 | SNB-02 | Confirmation without an action: `autoHideDuration={2600}`. With Undo: `6000`. | Adopted |
 | SNB-03 | The text says what happened, in the past tense: "Anna Berg removed from Data analysts". | Adopted |
 | SNB-04 | Errors the user must act on are not shown in a snackbar, but in an `Alert` where the error is. | Proposed |
-| SNB-05 | Look: `Alert` inside the `Snackbar` with `sx={toastSx}`: `background.paper`, shadow, radius 4, a 4px left border in the severity colour, the filled icon in the same colour (`iconMapping`: `CheckCircle` for success, `Error` for error; the toast's exception to ALR-17), text in `body1`, and a close × (`onClose`). Never the dark default `SnackbarContent` (`message=` without a child). | Adopted (production) |
+| SNB-05 | Look (notify gives it in the app; in a mockup, `Alert` inside the `Snackbar` with `sx={toastSx}`): `background.paper`, shadow, radius 4, a 4px left border in the severity colour, the filled icon in the same colour (`iconMapping`: `CheckCircle` for success, `Error` for error; the toast's exception to ALR-17), text in `body1`, and a close × (`onClose`). Never the dark default `SnackbarContent` (`message=` without a child). | Adopted (production) |
 | SNB-06 | `severity` follows the outcome: `success` (green border, check icon) when the action went through, `error` (red border, error icon) when it failed. Same text rule as SNB-03: "Could not update the case." | Adopted (production) |
 | SNB-07 | An error toast does not hide on its own (no `autoHideDuration`); the user closes it with ×. | Proposed |
 | SNB-08 | Undo (PAT-4) is a text button in `action`, before the ×. | Proposed |
-| SNB-09 | In the app, every toast goes through `notify` (`packages/core/utils/notify`). Not the deprecated `useMutateSnackbar`/`openSnackbar` and `components/@extended/Snackbar` (bottom right, filled). | Adopted (production) |
+| SNB-09 | In the app, every toast goes through `packages/core/utils/notify`, which puts it top right. Not `enqueueSnackbar` directly, and not the deprecated `useMutateSnackbar`/`openSnackbar` and `components/@extended/Snackbar` (bottom right, filled). | Adopted (production) |
+| SNB-10 | Use `notifyLocale(localeKey, variant, values)`, so the text is translated. `notifyMessage(message, variant)` only for a text that has no locale key. `variant` is `'success'` or `'error'` (SNB-06). | Adopted (production) |
 
 ```jsx
-// Right
+// Right, in the app
+import { notifyLocale } from 'packages/core/utils/notify';
+notifyLocale('case.updated', 'success');                    // "Case updated."
+notifyLocale('case.updateFailed', 'error', { id: caseId });
+
+// Wrong, in the app
+enqueueSnackbar('Case updated.', { variant: 'success' });   // skips notify: bottom left, not translated
+openSnackbar({ message: 'Case updated.', variant: 'alert' }); // deprecated hook
+```
+
+```jsx
+// Right, in a mockup
 import CheckCircle from '@mui/icons-material/CheckCircle';
 import ErrorIcon from '@mui/icons-material/Error';
 const toastIconMapping = { success: <CheckCircle fontSize="inherit" />, error: <ErrorIcon fontSize="inherit" /> };
@@ -1523,7 +1535,7 @@ const toastIconMapping = { success: <CheckCircle fontSize="inherit" />, error: <
   <Alert severity={severity} sx={toastSx} iconMapping={toastIconMapping} onClose={() => setOpen(false)}>{text}</Alert>
 </Snackbar>
 
-// Wrong
+// Wrong, in a mockup
 <Snackbar open={open} message="Case updated." />                        // dark default, bottom left
 <Snackbar open={open}><Alert variant="filled" severity="success">Saved!</Alert></Snackbar> // filled, not the toast look
 ```
@@ -1531,8 +1543,8 @@ const toastIconMapping = { success: <CheckCircle fontSize="inherit" />, error: <
 ## Check before PR
 
 - [ ] Confirmations are snackbars, not Alerts
-- [ ] In the app, the toast is shown with `notify`, not `useMutateSnackbar`
-- [ ] Snackbar is top right, `Alert` with `toastSx` inside, green on success, red on error, with ×
+- [ ] In the app, the toast is shown with `notifyLocale` (or `notifyMessage`), not `enqueueSnackbar` or `useMutateSnackbar`
+- [ ] Snackbar is top right (mockup: `Alert` with `toastSx` inside), green on success, red on error, with ×
 - [ ] Alert is the `standard` variant, stands where it applies, with the default icon
 - [ ] Error text says what the user can do
 
