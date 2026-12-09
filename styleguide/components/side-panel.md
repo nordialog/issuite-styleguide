@@ -10,7 +10,7 @@ Also called an activity bar. It is built from standard MUI parts: vertical `Tabs
 | SPN-02 | Icon bar: `<Tabs orientation="vertical">` at the left inside the panel card, one `<Tab icon={...} aria-label="...">` per panel, no text. Every icon has a `Tooltip` with the panel name, `placement="right"`. Width 56px, each tab 48px high. The selected tab uses the standard tab colour and indicator. | Adopted |
 | SPN-03 | Clicking an icon opens its panel. Clicking the active icon closes the panel; then only the icon bar is left and the work area takes the width. One panel at a time. | Adopted |
 | SPN-04 | The panel opens with `<Collapse orientation="horizontal">`, width `20rem`. It has the same height as the work area next to it (DG-03) and scrolls on its own. | Adopted |
-| SPN-05 | A panel that shows information has a header: title `variant="h4"` (TYP-06, with status icons after it when relevant), a `Divider`, then the content with `p: 2`. A search panel has no header; its fields start at the top. | Adopted |
+| SPN-05 | A panel behind the icon bar that shows information has a header: title `variant="h4"` (TYP-06, with status icons after it when relevant), a `Divider`, then the content with `p: 2`. The divider is always there, whatever the content. A search panel has no header; its fields start at the top. Applies only to panels behind the icon bar; a card on the page follows CRD-13. | Adopted |
 | SPN-06 | The first panel (usually the search parameters) is open when the page loads. | Adopted |
 | SPN-07 | At most five icons. Use well-known icons (`Search`, `OutlinedFlag`) or one capital letter for a domain object ("M" for metering point) when no icon fits. | Proposed |
 
@@ -42,5 +42,6 @@ Wrong: a row of `IconButton`s with your own selected background, a panel that is
 - [ ] Vertical `Tabs` with icon-only tabs, each with a right-hand `Tooltip` and `aria-label`
 - [ ] Clicking the active icon closes the panel; the work area then takes the width
 - [ ] Panel in a horizontal `Collapse`, `20rem` wide, as high as the work area, scrolls on its own
+- [ ] An information panel has `h4` title, `Divider`, content `p: 2` (SPN-05)
 - [ ] The first panel is open on load
 - [ ] Panel card and work area are `gap: 2` apart, like other cards (SPC-04)

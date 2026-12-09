@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.59 · 2026-12-09
+
+- Card and side panel: SPN-05 and CRD-13 no longer conflict. SPN-05 (Adopted) applies to panels behind the side panel icon bar, which always have a divider under the header. CRD-13 (Proposed) applies to cards on the page: divider only when a table or list runs edge to edge. New CRD-18 (Proposed): the card header keeps the same height with or without an action or status chip.
+
 ## 1.58 · 2026-12-09
 
 - Snackbar: the custom production look (white with coloured left border) is dropped by decision of the GUI/UX team. The toast is the standard MUI `Alert` `variant="filled"` inside a top-right `Snackbar`, with theme colours and default icons (SNB-05, SNB-06; SNB-01 stays top right). `toastSx` removed from the theme; token `feedback.toast` updated. ALR-10 notes that `filled` is only for the toast; ALR-17 has no exception any more. `notify` stays the API in the app (SNB-09, SNB-10).
