@@ -43,3 +43,4 @@ Wrong: a row of `IconButton`s with your own selected background, a panel that is
 - [ ] Clicking the active icon closes the panel; the work area then takes the width
 - [ ] Panel in a horizontal `Collapse`, `20rem` wide, as high as the work area, scrolls on its own
 - [ ] The first panel is open on load
+- [ ] Panel card and work area are `gap: 2` apart, like other cards (SPC-04)
