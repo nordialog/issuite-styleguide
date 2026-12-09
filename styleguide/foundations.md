@@ -33,7 +33,7 @@ Scale: `theme.spacing(n)` = n × 8px. In `sx` you write the number (`gap: 2`), n
 | SPC-01 🔧 | No px values for margin, padding or gap in `sx`. Use spacing numbers. | – | Adopted |
 | SPC-02 | Between buttons in a row | `gap: 1` (8px) | Adopted |
 | SPC-03 | Between form fields in a column | `gap: 2` (16px) | Adopted |
-| SPC-04 | Between cards and between main sections | `gap: 3` (24px) | Adopted |
+| SPC-04 | Between cards, panels and main sections on a page, side by side and stacked (search card above results, side panel next to a table, cards in a dashboard grid) | `gap: 2` (16px) | Adopted |
 | SPC-05 | Inner padding in cards | `p: 2` (16px) | Proposed |
 | SPC-06 | Drawer and dialog: side padding `px: 3`, top padding below the title `pt: 2` | 24 / 16px | Adopted |
 | SPC-07 | Spacing follows proximity: things that belong together sit closer than separate groups. Use the next step up (1 → 2 → 3), not in-between values such as `1.25`. | – | Adopted |
@@ -42,7 +42,7 @@ This replaces "small / medium / large" in the WIP document: small = 1, medium = 
 
 ```jsx
 // Right
-<Stack spacing={3}>{cards}</Stack>
+<Stack spacing={2}>{cards}</Stack>
 <Stack direction="row" spacing={1}><Button>Cancel</Button><Button variant="contained">Save</Button></Stack>
 
 // Wrong

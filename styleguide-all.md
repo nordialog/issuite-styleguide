@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.53 · 2026-12-09 · content 593449e53cc7
+Version: 1.54 · 2026-12-09 · content 2b743f3cbb41
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -270,10 +270,10 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
         "use": "Inner padding in cards (CardContent)"
       },
       "cardGap": {
-        "value": 3,
-        "px": 24,
+        "value": 2,
+        "px": 16,
         "status": "adopted",
-        "use": "Between cards and between main sections on a page"
+        "use": "Between cards, panels and main sections on a page, side by side and stacked"
       },
       "drawerPaddingX": {
         "value": 3,
@@ -569,7 +569,7 @@ Scale: `theme.spacing(n)` = n × 8px. In `sx` you write the number (`gap: 2`), n
 | SPC-01 🔧 | No px values for margin, padding or gap in `sx`. Use spacing numbers. | – | Adopted |
 | SPC-02 | Between buttons in a row | `gap: 1` (8px) | Adopted |
 | SPC-03 | Between form fields in a column | `gap: 2` (16px) | Adopted |
-| SPC-04 | Between cards and between main sections | `gap: 3` (24px) | Adopted |
+| SPC-04 | Between cards, panels and main sections on a page, side by side and stacked (search card above results, side panel next to a table, cards in a dashboard grid) | `gap: 2` (16px) | Adopted |
 | SPC-05 | Inner padding in cards | `p: 2` (16px) | Proposed |
 | SPC-06 | Drawer and dialog: side padding `px: 3`, top padding below the title `pt: 2` | 24 / 16px | Adopted |
 | SPC-07 | Spacing follows proximity: things that belong together sit closer than separate groups. Use the next step up (1 → 2 → 3), not in-between values such as `1.25`. | – | Adopted |
@@ -578,7 +578,7 @@ This replaces "small / medium / large" in the WIP document: small = 1, medium = 
 
 ```jsx
 // Right
-<Stack spacing={3}>{cards}</Stack>
+<Stack spacing={2}>{cards}</Stack>
 <Stack direction="row" spacing={1}><Button>Cancel</Button><Button variant="contained">Save</Button></Stack>
 
 // Wrong
@@ -1074,6 +1074,7 @@ Wrong: a row of `IconButton`s with your own selected background, a panel that is
 - [ ] Clicking the active icon closes the panel; the work area then takes the width
 - [ ] Panel in a horizontal `Collapse`, `20rem` wide, as high as the work area, scrolls on its own
 - [ ] The first panel is open on load
+- [ ] Panel card and work area are `gap: 2` apart, like other cards (SPC-04)
 
 ---
 
@@ -1292,7 +1293,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-12 | Inner padding `p: 2` (16px) in header and content. | Proposed* |
 | CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. | Proposed |
 | CRD-14 | Cards in the same row have equal height (`height: '100%'` in the grid cell). | Proposed |
-| CRD-15 | Spacing between cards `gap: 3` (24px) (SPC-04). | Adopted |
+| CRD-15 | Spacing between cards `gap: 2` (16px) (SPC-04). | Adopted |
 | CRD-16 | A table in a card has no border of its own (DG-06). The content runs edge to edge: `content={false}` on MainCard. | Adopted |
 
 \* Production `MainCard` currently uses `variant="h6"` (20px on the production scale) and `p: 2.5` (20px). 20px is outside the spacing scale (SPC-07) and h6 is a different size from the card title in the typography scale (TYP-06). Both must be settled with the team before `MainCard` is changed.
@@ -1853,7 +1854,7 @@ Use when one object has so much content that it needs its own page (metering poi
 1. Breadcrumbs where the last crumb is the object's name/ID (BRC-07).
 2. Title `h1` with the object's name. Key facts (status, ID) in `bodyMedium`/`text.secondary` below.
 3. Actions: one primary on the right of the title if there is an obvious main action, the rest in a ⋮ menu next to it ([menus](../components/menus.md)).
-4. Content in cards ([card](../components/card.md)) with `gap: 3`. Card title `h4`. Tabs only if the content is clearly divided.
+4. Content in cards ([card](../components/card.md)) with `gap: 2` (SPC-04). Card title `h4`. Tabs only if the content is clearly divided.
 5. Display fields as label above value (see [form-fields](../components/form-fields.md#display-fields-read-only)), empty values `–`.
 
 ---
@@ -1922,12 +1923,12 @@ Use for the Admin page that leads to all settings pages. Replaces a menu or drop
 1. One card per domain (Case management, Metering point, Users and access, Pricing and billing, System …). Card title `h4` (CRD-11), with a divider between the title and the list (CRD-13: the list of links counts as a list).
 2. In the card: a list of links to the domain's settings pages. Each link has one line of description below it in `bodySmall`/`text.secondary`.
 3. The link is the setting's name (`Link`, `underline="hover"`). The whole card is not clickable (CRD-23).
-4. Cards in a grid that fills the width (`repeat(auto-fill, minmax(18rem, 1fr))`), `gap: 3` (CRD-15). Cards in the same row have equal height (CRD-14).
+4. Cards in a grid that fills the width (`repeat(auto-fill, minmax(18rem, 1fr))`), `gap: 2` (CRD-15). Cards in the same row have equal height (CRD-14).
 5. No page title: the breadcrumbs name the page (TYP-05). One search field above the cards, on the left (`TextField` with label "Search" and a search icon). It matches setting names, descriptions and domain names; a match on the domain shows the whole card. Cards without matches are hidden; with no matches at all, one line in `text.secondary`: "No settings match the search." No tabs or filter chips.
 6. A user sees only the domains and settings they have access to. A card with no links is hidden.
 
 ```jsx
-<Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(18rem, 1fr))', gap: 3 }}>
+<Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(18rem, 1fr))', gap: 2 }}>
   {domains.map((d) => (
     <Box component="section" key={d.id} sx={cardSx}>
       <Box sx={{ p: 2, borderBottom: 1, borderColor: 'divider' }}>
@@ -1971,7 +1972,7 @@ Use when nothing can be shown before the user has given criteria, because the so
    4. *Extra criteria* as chips below the field: `Chip size="small"` with `onDelete`, text "Field: value" ("City: Bergen") or "Field condition value" ("Email is empty"). After the chips, an outlined `size="small"` "Add filter" button (BTN-02). Clicking a chip or "Add filter" opens the filter drawer (step 3). Removing a chip searches again when results are shown.
 3. **Filter drawer** (right, `32rem`, DLG-02, DRW-01–04): one group per filter with Field (select), Condition (is, is not, contains, is empty …) and Value; the value field follows the field type (text, select, date) and is hidden for conditions without a value. A delete icon button per filter (ICN-04), a text button "Add filter" below the last one, and Cancel + "Apply filters" in the button row. Apply runs the search and closes the drawer. A filter without a value gets "Enter a value." below it (FRM-07).
 4. **Before the first search there is no table**, not even an empty one: only the search card (and the saved searches tab). Exception: a page whose search has a meaningful default (the last 24 hours of one metering point) shows the default results at once.
-5. **Results** in one card below the search card (`gap: 3`, SPC-04), a DataGrid that fills the height (DG-03):
+5. **Results** in one card below the search card (`gap: 2`, SPC-04), a DataGrid that fills the height (DG-03):
    - Toolbar as on list pages (DG-15), with the title `h4` at the left of the toolbar row: "Search results", or the name of the saved search that was run.
    - The toolbar's quick filter searches *in the results* and is labelled so ("Search in results"). The DataGrid filter panel filters the rows that came back. Criteria that go to the source belong in the search card. (This is why a search page has criteria above the table, which DG-05 and DG-16 do not allow on list pages.)
    - Loading: skeleton rows (DG-10) together with `loading` on the Search button.
