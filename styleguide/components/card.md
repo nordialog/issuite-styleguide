@@ -22,7 +22,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-12 | Inner padding `p: 2` (16px) in header and content. | Proposed* |
 | CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. | Proposed |
 | CRD-14 | Cards in the same row have equal height (`height: '100%'` in the grid cell). | Proposed |
-| CRD-15 | Spacing between cards `gap: 3` (24px) (SPC-04). | Adopted |
+| CRD-15 | Spacing between cards `gap: 2` (16px) (SPC-04). | Adopted |
 | CRD-16 | A table in a card has no border of its own (DG-06). The content runs edge to edge: `content={false}` on MainCard. | Adopted |
 
 \* Production `MainCard` currently uses `variant="h6"` (20px on the production scale) and `p: 2.5` (20px). 20px is outside the spacing scale (SPC-07) and h6 is a different size from the card title in the typography scale (TYP-06). Both must be settled with the team before `MainCard` is changed.

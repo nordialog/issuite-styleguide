@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.53 · 2026-12-09
+
+- Spacing between cards is `gap: 2` (16px), not `gap: 3` (24px), as on the IS Suite dashboard (SPC-04, CRD-15, token `spacing.cardGap`). SPC-04 now names panels and side-by-side cards too, so it covers a search card above a table and a side panel next to it. Detail page, search page and settings overview patterns, and the side panel checklist, follow.
+
 ## 1.52 · 2026-12-08
 
 - New generated files for agents with file access: `styleguide-core.md` (core principles, foundations and typography rules, which file covers what) and `styleguide-rules.md` (every rule without examples). Agents read the core file and one component file instead of README, foundations, typography or the whole guide. `AGENTS.md` and the snippet in `styleguide/README.md` say so. No rules changed.
