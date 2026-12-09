@@ -267,5 +267,17 @@ export const cardSx = {
 	boxShadow: (t: Theme) => (t.palette.mode === 'dark' ? t.customShadows.z1 : 'none'),
 } as const;
 
+// Toast as in IS Suite (SNB-05): Alert inside a top-right Snackbar. White surface, shadow, radius 4,
+// 4px left border and filled icon in the severity colour (icons: toastIconMapping in alert-snackbar.md), close ×.
+export const toastSx = {
+	bgcolor: 'background.paper', color: 'text.primary', borderRadius: 1, boxShadow: 3,
+	borderLeft: 4, minWidth: '24rem', alignItems: 'center', typography: 'body1',
+	'&.MuiAlert-colorSuccess': { borderLeftColor: 'success.main' },
+	'&.MuiAlert-colorError': { borderLeftColor: 'error.main' },
+	'&.MuiAlert-colorWarning': { borderLeftColor: 'warning.main' },
+	'&.MuiAlert-colorInfo': { borderLeftColor: 'info.main' },
+	'& .MuiAlert-icon': { mr: 3 },
+} as const;
+
 // MUI X DataGrid inside a card: the card is the frame (dataGridInMainCardSx in prod).
 export const gridInCardSx = { border: 0, borderRadius: 0, '--DataGrid-t-color-background-base': 'transparent', backgroundColor: 'transparent' } as const;

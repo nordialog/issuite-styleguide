@@ -19,13 +19,13 @@ Principle: a message stands where it applies, for as long as it applies. Confirm
 | ID | Rule | Status |
 |---|---|---|
 | ALR-10 | The standard variant (`variant="standard"`, light background). Not `filled` or `outlined`. | Proposed |
-| ALR-11 | `severity` follows the meaning: `error` = something failed, `warning` = something may go wrong or is incomplete, `info` = neutral state, `success` = not used in Alert (use a snackbar). | Proposed |
+| ALR-11 | `severity` follows the meaning: `error` = something failed, `warning` = something may go wrong or is incomplete, `info` = neutral state, `success` = not used in an Alert on the page (use a snackbar; SNB-05). | Proposed |
 | ALR-12 | Stands where the error or state applies: at the top of the card, drawer or form. Not floating, not at the bottom of the page. | Proposed |
 | ALR-13 | At most one Alert per area. Several errors are collected in one Alert with a list. | Proposed |
 | ALR-14 | Text: what happened and what the user can do, in one or two sentences. `AlertTitle` only when the text is more than one sentence. | Proposed |
 | ALR-15 | Action in an Alert (`action`): at most one text button ("Try again", "Show details"). | Proposed |
 | ALR-16 | An error Alert cannot be closed by the user (no ×); it goes away when the error is fixed. An info Alert may have × if it is not important for the task. | Proposed |
-| ALR-17 | The icon is the theme default per `severity`. Do not swap or remove it (CLR-05: colour alone does not carry the meaning). | Adopted |
+| ALR-17 | The icon is the theme default per `severity`. Do not swap or remove it (CLR-05: colour alone does not carry the meaning). Exception: the toast uses filled icons (SNB-05). | Adopted |
 
 ```jsx
 // Right
@@ -41,17 +41,41 @@ Principle: a message stands where it applies, for as long as it applies. Confirm
 <Alert severity="error">Email is required</Alert>                                // a field error belongs below the field
 ```
 
-## Snackbar
+## Snackbar (toast)
+
+In production the confirmation is a toast: a white card at the top right with a coloured left border, the severity icon, the text and a close ×. Build it as MUI `Snackbar` + `Alert` with `toastSx` from [`theme/theme.ts`](../../theme/theme.ts).
 
 | ID | Rule | Status |
 |---|---|---|
-| SNB-01 | Bottom left (MUI default). One at a time; a new one replaces the old. | Adopted |
+| SNB-01 | Top right: `anchorOrigin={{ vertical: 'top', horizontal: 'right' }}`. One at a time; a new one replaces the old. | Adopted (production) |
 | SNB-02 | Confirmation without an action: `autoHideDuration={2600}`. With Undo: `6000`. | Adopted |
 | SNB-03 | The text says what happened, in the past tense: "Anna Berg removed from Data analysts". | Adopted |
 | SNB-04 | Errors the user must act on are not shown in a snackbar, but in an `Alert` where the error is. | Proposed |
+| SNB-05 | Look: `Alert` inside the `Snackbar` with `sx={toastSx}`: `background.paper`, shadow, radius 4, a 4px left border in the severity colour, the filled icon in the same colour (`iconMapping`: `CheckCircle` for success, `Error` for error; the toast's exception to ALR-17), text in `body1`, and a close × (`onClose`). Never the dark default `SnackbarContent` (`message=` without a child). | Adopted (production) |
+| SNB-06 | `severity` follows the outcome: `success` (green border, check icon) when the action went through, `error` (red border, error icon) when it failed. Same text rule as SNB-03: "Could not update the case." | Adopted (production) |
+| SNB-07 | An error toast does not hide on its own (no `autoHideDuration`); the user closes it with ×. | Proposed |
+| SNB-08 | Undo (PAT-4) is a text button in `action`, before the ×. | Proposed |
+
+```jsx
+// Right
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import ErrorIcon from '@mui/icons-material/Error';
+const toastIconMapping = { success: <CheckCircle fontSize="inherit" />, error: <ErrorIcon fontSize="inherit" /> };
+
+<Snackbar open={open} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+  autoHideDuration={severity === 'error' ? null : 2600}
+  onClose={(_e, reason) => reason !== 'clickaway' && setOpen(false)}>
+  <Alert severity={severity} sx={toastSx} iconMapping={toastIconMapping} onClose={() => setOpen(false)}>{text}</Alert>
+</Snackbar>
+
+// Wrong
+<Snackbar open={open} message="Case updated." />                        // dark default, bottom left
+<Snackbar open={open}><Alert variant="filled" severity="success">Saved!</Alert></Snackbar> // filled, not the toast look
+```
 
 ## Check before PR
 
 - [ ] Confirmations are snackbars, not Alerts
+- [ ] Snackbar is top right, `Alert` with `toastSx` inside, green on success, red on error, with ×
 - [ ] Alert is the `standard` variant, stands where it applies, with the default icon
 - [ ] Error text says what the user can do

@@ -4,6 +4,11 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.55 · 2026-12-09
+
+- Snackbar is the toast used in production: top right (SNB-01 changed from bottom left), an `Alert` inside the `Snackbar` with the new `toastSx` (white, shadow, 4px left border and filled icon in the severity colour, close ×; SNB-05, token `feedback.toast`). Green on success, red when the action failed (SNB-06). All three Adopted (production).
+- New Proposed rules: an error toast stays until closed (SNB-07); Undo sits in `action` before the × (SNB-08). ALR-11 and ALR-17 point to the toast exception; the remove-with-undo pattern uses the toast.
+
 ## 1.54 · 2026-12-09
 
 - States: STA-01 sharpened. An empty table never shows the default "No rows"; the text says why it is empty and names the chosen period or filter ("No late-payment interest for Q3 2026."). Still Proposed.
