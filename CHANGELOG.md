@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.60 · 2026-12-09
+
+- Top menu: new TOP-10 (Adopted, GUI/UX team decision). A mockup page shows "Mockup · updated DD.MM.YYYY · style guide 1.N" right-aligned just under the top bar, generated from the page's last change, never typed by hand.
+
 ## 1.59 · 2026-12-09
 
 - Card and side panel: SPN-05 and CRD-13 no longer conflict. SPN-05 (Adopted) applies to panels behind the side panel icon bar, which always have a divider under the header. CRD-13 (Proposed) applies to cards on the page: divider only when a table or list runs edge to edge. New CRD-18 (Proposed): the card header keeps the same height with or without an action or status chip.
