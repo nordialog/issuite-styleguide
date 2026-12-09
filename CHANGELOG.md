@@ -4,6 +4,11 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.53 · 2026-12-09
+
+- States: STA-01 sharpened. An empty table never shows the default "No rows"; the text says why it is empty and names the chosen period or filter ("No late-payment interest for Q3 2026."). Still Proposed.
+- States: new STA-06 (Proposed). A summary or control panel that waits for a user action shows one line naming the step instead of fields with `–`, and hides its status, alerts and actions until they have a value.
+
 ## 1.52 · 2026-12-08
 
 - New generated files for agents with file access: `styleguide-core.md` (core principles, foundations and typography rules, which file covers what) and `styleguide-rules.md` (every rule without examples). Agents read the core file and one component file instead of README, foundations, typography or the whole guide. `AGENTS.md` and the snippet in `styleguide/README.md` say so. No rules changed.
