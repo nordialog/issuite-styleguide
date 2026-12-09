@@ -20,7 +20,8 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-17 | Dark mode: the card is a lighter surface than the page. `background.card` (#1e1e1e, MUI elevation 1) on the page's `background.default` (#121212), plus shadow `z1`. MainCard does this itself in dark mode; `cardSx` does the same. A DataGrid in the card is transparent (DG-06) so it shows the card surface. Never `background.paper` as card colour: in dark mode it equals the page. | Adopted (production) |
 | CRD-11 | Title at the top left with `variant="h4"` (16px / 500) and the right `component` for the level. | Proposed for production* |
 | CRD-12 | Inner padding `p: 2` (16px) in header and content. | Proposed* |
-| CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. | Proposed |
+| CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. Applies to cards on the page, not to panels behind a side panel icon bar: those always have the divider (SPN-05). | Proposed |
+| CRD-18 | The header keeps the same height whether or not it has an action or status chip on the right, so the content does not move when one appears. | Proposed |
 | CRD-14 | Cards in the same row have equal height (`height: '100%'` in the grid cell). | Proposed |
 | CRD-15 | Spacing between cards `gap: 2` (16px) (SPC-04). | Adopted |
 | CRD-16 | A table in a card has no border of its own (DG-06). The content runs edge to edge: `content={false}` on MainCard. | Adopted |
@@ -66,6 +67,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 - [ ] Border, no shadow in light mode, no card in card
 - [ ] Dark mode: card surface `background.card`, visibly lighter than the page (CRD-17)
 - [ ] Title `h4`, actions on the right of the header, at most one visible
+- [ ] Divider under the header only when a table or list runs edge to edge (CRD-13); header height does not change with or without an action or chip (CRD-18)
 - [ ] Variants of the card's content switch with the DG-18 segmented control, not tabs (CRD-24)
 - [ ] Open in new tab only where the content has its own page, as a quiet icon button without border (CRD-25)
 - [ ] Table in a card without its own border
