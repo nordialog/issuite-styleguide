@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.56 · 2026-12-09
+
+- Snackbar: new SNB-09 (Adopted, production). In the app a toast is shown with `notify` from `packages/core/utils/notify`, not the deprecated `useMutateSnackbar` and `@extended/Snackbar`. The `Snackbar` + `Alert` + `toastSx` build is for mockups.
+
 ## 1.55 · 2026-12-09
 
 - Snackbar is the toast used in production: top right (SNB-01 changed from bottom left), an `Alert` inside the `Snackbar` with the new `toastSx` (white, shadow, 4px left border and filled icon in the severity colour, close ×; SNB-05, token `feedback.toast`). Green on success, red when the action failed (SNB-06). All three Adopted (production).

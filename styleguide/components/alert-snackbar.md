@@ -43,7 +43,7 @@ Principle: a message stands where it applies, for as long as it applies. Confirm
 
 ## Snackbar (toast)
 
-In production the confirmation is a toast: a white card at the top right with a coloured left border, the severity icon, the text and a close ×. Build it as MUI `Snackbar` + `Alert` with `toastSx` from [`theme/theme.ts`](../../theme/theme.ts).
+In production the confirmation is a toast: a white card at the top right with a coloured left border, the severity icon, the text and a close ×. In the app, show it with `notify` from `packages/core/utils/notify` (SNB-09). Outside the app (mockups), build it as MUI `Snackbar` + `Alert` with `toastSx` from [`theme/theme.ts`](../../theme/theme.ts).
 
 | ID | Rule | Status |
 |---|---|---|
@@ -55,6 +55,7 @@ In production the confirmation is a toast: a white card at the top right with a 
 | SNB-06 | `severity` follows the outcome: `success` (green border, check icon) when the action went through, `error` (red border, error icon) when it failed. Same text rule as SNB-03: "Could not update the case." | Adopted (production) |
 | SNB-07 | An error toast does not hide on its own (no `autoHideDuration`); the user closes it with ×. | Proposed |
 | SNB-08 | Undo (PAT-4) is a text button in `action`, before the ×. | Proposed |
+| SNB-09 | In the app, every toast goes through `notify` (`packages/core/utils/notify`). Not the deprecated `useMutateSnackbar`/`openSnackbar` and `components/@extended/Snackbar` (bottom right, filled). | Adopted (production) |
 
 ```jsx
 // Right
@@ -76,6 +77,7 @@ const toastIconMapping = { success: <CheckCircle fontSize="inherit" />, error: <
 ## Check before PR
 
 - [ ] Confirmations are snackbars, not Alerts
+- [ ] In the app, the toast is shown with `notify`, not `useMutateSnackbar`
 - [ ] Snackbar is top right, `Alert` with `toastSx` inside, green on success, red on error, with ×
 - [ ] Alert is the `standard` variant, stands where it applies, with the default icon
 - [ ] Error text says what the user can do
