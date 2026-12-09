@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.59 · 2026-12-09 · content a0436580fee5
+Version: 1.60 · 2026-12-09 · content 10a8e35d11c9
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1768,6 +1768,7 @@ Principle: what the user must see without searching is always visible. The rest 
 | TOP-07 | Clicking Notifications opens a `Popover` below the bell: title "Notifications" (`h4`), then the newest messages, each with a short title, one line of detail and the time (`body2`, `text.secondary`). Unread titles are `h5` (500). Opening the list marks everything as read and removes the badge. With no messages: "No new notifications" in `text.secondary`. | Proposed |
 | TOP-08 | The profile button opens a `Menu` anchored below it (MNU-16): first the signed-in user as an `Avatar` (initials or photo, 32px) with the name in `h5`, not clickable, then a `Divider` and "Log out". No icon on the menu item (MNU-13). Log out ends the session and goes to the sign-in page. | Adopted |
 | TOP-09 | The product logo at the left end of the top bar links to Home (the dashboard), the same target as the first breadcrumb (BRC-02). | Adopted |
+| TOP-10 | A mockup page shows one line right-aligned just under the top bar, where the production app shows its build reference: "Mockup · updated DD.MM.YYYY · style guide 1.N" (`body2`, `text.secondary`). The date is the last change to the page's own files and the version is the style guide version at that time. Both are generated when the page is committed or built, never typed by hand. Leave out the version if the page is older than the guide. | Adopted |
 
 ```jsx
 // Right
@@ -1786,7 +1787,7 @@ Principle: what the user must see without searching is always visible. The rest 
 </Menu>
 ```
 
-Decided by the GUI/UX team 2026-12-02. ⋮ is at the far right so it matches the ⋮ menus elsewhere in the solution (always last in the row). Settings added to the bottom of ⋮ 2026-12-03, since it is used in prod. Its dialog with both Close and Done (which did the same thing) was replaced by an instant-apply drawer (TOP-06). The Documentation icon stays a direct link. Admin added below Developer 2026-12-04. Profile menu with Log out added 2026-12-07, as in prod but without the icon on the menu item.
+Decided by the GUI/UX team 2026-12-02. ⋮ is at the far right so it matches the ⋮ menus elsewhere in the solution (always last in the row). Settings added to the bottom of ⋮ 2026-12-03, since it is used in prod. Its dialog with both Close and Done (which did the same thing) was replaced by an instant-apply drawer (TOP-06). The Documentation icon stays a direct link. Admin added below Developer 2026-12-04. Profile menu with Log out added 2026-12-07, as in prod but without the icon on the menu item. The mockup stamp under the top bar (TOP-10) added 2026-12-09, so a mockup is never mistaken for a test environment and shows how current it is.
 
 ---
 
