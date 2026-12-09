@@ -4,6 +4,11 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.54 · 2026-12-09
+
+- States: STA-01 sharpened. An empty table never shows the default "No rows"; the text says why it is empty and names the chosen period or filter ("No late-payment interest for Q3 2026."). Still Proposed.
+- States: new STA-06 (Proposed). A summary or control panel that waits for a user action shows one line naming the step instead of fields with `–`, and hides its status, alerts and actions until they have a value.
+
 ## 1.53 · 2026-12-09
 
 - Spacing between cards is `gap: 2` (16px), not `gap: 3` (24px), as on the IS Suite dashboard (SPC-04, CRD-15, token `spacing.cardGap`). SPC-04 now names panels and side-by-side cards too, so it covers a search card above a table and a side panel next to it. Detail page, search page and settings overview patterns, and the side panel checklist, follow.
