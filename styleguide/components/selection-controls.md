@@ -1,18 +1,20 @@
 # Selection controls
 
-Principle: pick the control from how many options there are and whether the change takes effect at once.
+Principle: pick the control from whether the user picks one or several, how many options there are, and whether the change takes effect at once. The selected options should stay visible.
 
 | ID | Need | MUI | Status |
 |---|---|---|---|
 | SEL-01 | One setting on/off that takes effect immediately | `<Switch>` with `FormControlLabel` | Adopted |
-| SEL-02 | Exactly one of 2–5 options, all visible | `<RadioGroup>` with a `FormLabel` heading | Adopted |
-| SEL-03 | Several independent choices, or confirming one choice | `<Checkbox>` with `FormControlLabel` | Adopted |
-| SEL-04 | One of 6–15 options | `<TextField select>` | Proposed |
-| SEL-05 | One or more of many (over 15), or search | `<Autocomplete>` (`multiple` for several) | Proposed |
+| SEL-02 | Exactly one of 2–5 options | Your choice, by room and layout: `<RadioGroup>` with a `FormLabel` heading when there is room and seeing all options helps, or `<TextField select>` where radio buttons would be awkward (filter rows, toolbars, narrow panels, editing inside a table cell such as Measured/Estimated) | Adopted |
+| SEL-03 | Several of up to about 8 options, independent choices, or confirming one choice | `<Checkbox>` with `FormControlLabel`, all visible | Adopted |
+| SEL-04 | One of 6–15 options | `<TextField select>` | Adopted |
+| SEL-05 | One of over 15 options, or several of over 30 | `<Autocomplete>` with search; for several `multiple`, selected options shown as chips | Adopted |
 | SEL-06 | Switching view in a toolbar (list/map, day/week) | `<ToggleButtonGroup exclusive size="small">` | Proposed |
 | SEL-07 | No `Switch` in a form that must be saved. Use `Checkbox` there; `Switch` means "takes effect now". | – | Adopted |
-| SEL-08 | Every multi-select (`<TextField select>` with `multiple`, or `<Autocomplete multiple>`) shows a `<Checkbox size="small">` in front of each option, checked for selected options. A light row background alone is too hard to see. The menu stays open while the user picks (`disableCloseOnSelect` on Autocomplete). | – | Adopted |
+| SEL-08 | Every `<Autocomplete multiple>` shows a `<Checkbox size="small">` in front of each option, checked for selected options. A light row background alone is too hard to see. The menu stays open while the user picks (`disableCloseOnSelect`). | – | Adopted |
 | SEL-09 | A framed group of checkboxes or radio buttons is a `fieldset` with the group name as `legend` in the frame (notch), like the label of an outlined field. Not a separate heading above the frame. Screen readers then read the group by its name. Use it when the group stands among outlined fields (From/To, selects). Without a frame, use a plain `FormLabel` heading (SEL-02). Not for a single checkbox, and not for a card with mixed content, which gets a card title (TYP-06). | – | Adopted |
+| SEL-10 | Several of 9–30 options: checkboxes with the most used options first and the rest behind a "Show more" text button. Options the user has selected stay visible when the list is collapsed. | `<Checkbox>` list + `<Button>` Show more / Show fewer | Adopted |
+| SEL-11 | No multi-select in a drop-down (`<TextField select>` with `multiple`). The user cannot see what is selected without opening it. Use SEL-03, SEL-10 or SEL-05 by the number of options. | – | Adopted |
 
 Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fields.md](form-fields.md).
 
@@ -31,35 +33,55 @@ Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fiel
 <TextField select label="Active"><MenuItem>Yes</MenuItem><MenuItem>No</MenuItem></TextField>
 ```
 
-### Multi-select with checkboxes (SEL-08)
+### Few options in a filter row (SEL-02)
 
 ```jsx
-// Right: a checkbox shows which options are selected
-<TextField select label="Sensor" value={sensors} onChange={(e) => setSensors(e.target.value)}
-  slotProps={{ select: { multiple: true, renderValue: (v) => v.join(', ') } }}>
-  {SENSORS.map((s) => (
-    <MenuItem key={s} value={s} dense>
-      <Checkbox size="small" checked={sensors.includes(s)} sx={{ p: 0, mr: 1.5 }} />
-      <ListItemText primary={s} />
-    </MenuItem>
-  ))}
-</TextField>
+// Right: compact filter row above a list, a select for three options
+<Stack direction="row" sx={{ gap: 1 }}>
+  <DatePicker label="Date" slotProps={{ textField: { size: 'small' } }} />
+  <TextField select size="small" label="Period" value={period} onChange={(e) => setPeriod(e.target.value)}>
+    <MenuItem value="day">Day</MenuItem>
+    <MenuItem value="week">Week</MenuItem>
+    <MenuItem value="month">Month</MenuItem>
+  </TextField>
+</Stack>
 
-<Autocomplete multiple disableCloseOnSelect options={SENSORS} value={sensors} onChange={(e, v) => setSensors(v)}
+// Wrong: radio buttons in a filter row push the list down
+<RadioGroup row value={period} onChange={…}>
+  <FormControlLabel value="day" control={<Radio size="small" />} label="Day" />
+  <FormControlLabel value="week" control={<Radio size="small" />} label="Week" />
+  <FormControlLabel value="month" control={<Radio size="small" />} label="Month" />
+</RadioGroup>
+```
+
+### Several options (SEL-10, SEL-11, SEL-08)
+
+```jsx
+// Right, 9–30 options: the most used first, the rest behind "Show more"; selected options stay visible
+const shown = more ? ALL : ALL.filter((s) => COMMON.includes(s) || sensors.includes(s));
+<FormGroup>
+  {shown.map((s) => (
+    <FormControlLabel key={s} label={s}
+      control={<Checkbox size="small" checked={sensors.includes(s)} onChange={() => toggle(s)} />} />
+  ))}
+</FormGroup>
+<Button size="small" onClick={() => setMore(!more)}>{more ? 'Show fewer' : `Show more (${ALL.length - shown.length})`}</Button>
+
+// Right, over 30 options: search, chips for the selected, a checkbox in front of each option
+<Autocomplete multiple disableCloseOnSelect options={METERS} value={meters} onChange={(e, v) => setMeters(v)}
   renderOption={({ key, ...props }, option, { selected }) => (
     <li key={key} {...props}>
       <Checkbox size="small" checked={selected} sx={{ p: 0, mr: 1.5 }} />
       {option}
     </li>
   )}
-  renderInput={(params) => <TextField {...params} label="Sensor" />} />
+  renderInput={(params) => <TextField {...params} label="Meters" />} />
 
-// Wrong: selected options only get a light background
+// Wrong: multi-select in a drop-down, the selection is hidden
 <TextField select label="Sensor" value={sensors} slotProps={{ select: { multiple: true } }}>
   {SENSORS.map((s) => <MenuItem key={s} value={s}>{s}</MenuItem>)}
 </TextField>
 ```
-
 
 ### Framed group with legend (SEL-09)
 
@@ -84,5 +106,7 @@ Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fiel
 
 ## Check before PR
 
-- [ ] Every multi-select has a checkbox in front of each option (SEL-08)
+- [ ] The control fits the number of options: one of 2–5 radio or select, 6–15 select, over 15 autocomplete; several up to about 8 checkboxes, 9–30 checkboxes with "Show more", over 30 autocomplete (SEL-02 to SEL-05, SEL-10),
+- [ ] No `<TextField select multiple>` (SEL-11)
+- [ ] Every `<Autocomplete multiple>` has a checkbox in front of each option (SEL-08)
 - [ ] A framed group of checkboxes or radio buttons has its name as `legend` in the frame, not as a heading above it (SEL-09)

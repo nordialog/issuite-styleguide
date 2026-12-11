@@ -4,6 +4,11 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.62 · 2026-12-11
+
+- Selection controls: the control follows one or several and the number of options (GUI/UX team decision). One: 2–5 radio or select, depending on room and layout (SEL-02), 6–15 select (SEL-04, now Adopted), over 15 autocomplete (SEL-05, now Adopted). Several: up to about 8 checkboxes (SEL-03), 9–30 checkboxes with the most used first and "Show more" (new SEL-10), over 30 autocomplete with chips (SEL-05).
+- New SEL-11 (Adopted): no multi-select in a drop-down (`TextField select multiple`). SEL-08 now applies to `Autocomplete multiple` only; examples updated.
+
 ## 1.61 · 2026-12-11
 
 - Selection controls: new SEL-09 (Adopted, GUI/UX team decision). A framed group of checkboxes or radio buttons is a `fieldset` with the group name as `legend` in the frame, like an outlined field, not a heading above the frame. Includes when to use it and when not, with a right/wrong example.
