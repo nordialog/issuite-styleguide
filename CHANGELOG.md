@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.61 · 2026-12-11
+
+- Selection controls: new SEL-09 (Adopted, GUI/UX team decision). A framed group of checkboxes or radio buttons is a `fieldset` with the group name as `legend` in the frame, like an outlined field, not a heading above the frame. Includes when to use it and when not, with a right/wrong example.
+
 ## 1.60 · 2026-12-09
 
 - Top menu: new TOP-10 (Adopted, GUI/UX team decision). A mockup page shows "Mockup · updated DD.MM.YYYY · style guide 1.N" right-aligned just under the top bar, generated from the page's last change, never typed by hand.

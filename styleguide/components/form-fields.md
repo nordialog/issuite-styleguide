@@ -13,7 +13,7 @@ Principle: MUI outlined fields with the label in the outline. An error is stated
 | FRM-07 | Errors: `error` + `helperText` saying what to do ("Enter an email address."), not what is wrong ("Invalid input"). Focus moves to the first field with an error. | Adopted |
 | FRM-08 | Reserve room for helper text (`helperText={error \|\| ' '}`) where errors can appear, so the form does not jump. | Adopted |
 | FRM-09 | A placeholder never replaces a label. Use placeholders only for format ("dd.mm.yyyy") or in search fields. | Adopted |
-| FRM-10 | Choosing options: see [selection-controls.md](selection-controls.md) (SEL-01 to SEL-07). | – |
+| FRM-10 | Choosing options: see [selection-controls.md](selection-controls.md) (SEL-01 to SEL-09). | – |
 | FRM-11 | Read-only values are shown as text (label in `text.secondary` + value), not as a disabled field. In an edit form they stand as text at the top, and only the fields that can be changed are form fields. | Adopted |
 | FRM-12 | A `<form>` with `onSubmit`, so Enter submits. The primary button is `type="submit"`. | Adopted |
 | FRM-13 | Radio buttons and checkboxes in drawers, dialogs and forms: `size="small"`, text `body2` (`slotProps={{ typography: { variant: 'body2' } }}`), and the group label (`FormLabel`) in `body2`/`text.secondary` like the labels in display fields. That puts them on the same scale as the fields around them. | Adopted |

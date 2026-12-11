@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.60 · 2026-12-09 · content 10a8e35d11c9
+Version: 1.61 · 2026-12-11 · content 6c9418f07eee
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -826,6 +826,7 @@ Principle: pick the control from how many options there are and whether the chan
 | SEL-06 | Switching view in a toolbar (list/map, day/week) | `<ToggleButtonGroup exclusive size="small">` | Proposed |
 | SEL-07 | No `Switch` in a form that must be saved. Use `Checkbox` there; `Switch` means "takes effect now". | – | Adopted |
 | SEL-08 | Every multi-select (`<TextField select>` with `multiple`, or `<Autocomplete multiple>`) shows a `<Checkbox size="small">` in front of each option, checked for selected options. A light row background alone is too hard to see. The menu stays open while the user picks (`disableCloseOnSelect` on Autocomplete). | – | Adopted |
+| SEL-09 | A framed group of checkboxes or radio buttons is a `fieldset` with the group name as `legend` in the frame (notch), like the label of an outlined field. Not a separate heading above the frame. Screen readers then read the group by its name. Use it when the group stands among outlined fields (From/To, selects). Without a frame, use a plain `FormLabel` heading (SEL-02). Not for a single checkbox, and not for a card with mixed content, which gets a card title (TYP-06). | – | Adopted |
 
 Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fields.md](form-fields.md).
 
@@ -874,9 +875,31 @@ Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fiel
 ```
 
 
+### Framed group with legend (SEL-09)
+
+```jsx
+// Right: the group name sits in the frame, like the label of an outlined field
+<FormControl component="fieldset"
+  sx={{ m: 0, minWidth: 0, border: 1, borderColor: 'inputBorder', borderRadius: 1, px: 1.5, pt: 0.5, pb: 1 }}>
+  <FormLabel component="legend" sx={{ typography: 'caption', color: 'text.secondary', px: 0.5, ml: -0.5 }}>Sensor</FormLabel>
+  <FormGroup>
+    <FormControlLabel control={<Checkbox size="small" />} label="Active import" />
+    <FormControlLabel control={<Checkbox size="small" />} label="Active export" />
+  </FormGroup>
+</FormControl>
+
+// Wrong: heading above a box, the group has no name for screen readers
+<Typography variant="body2" color="text.secondary">Sensor</Typography>
+<Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 1 }}>
+  <FormControlLabel control={<Checkbox size="small" />} label="Active import" />
+  <FormControlLabel control={<Checkbox size="small" />} label="Active export" />
+</Box>
+```
+
 ## Check before PR
 
 - [ ] Every multi-select has a checkbox in front of each option (SEL-08)
+- [ ] A framed group of checkboxes or radio buttons has its name as `legend` in the frame, not as a heading above it (SEL-09)
 
 ---
 
@@ -897,7 +920,7 @@ Principle: MUI outlined fields with the label in the outline. An error is stated
 | FRM-07 | Errors: `error` + `helperText` saying what to do ("Enter an email address."), not what is wrong ("Invalid input"). Focus moves to the first field with an error. | Adopted |
 | FRM-08 | Reserve room for helper text (`helperText={error \|\| ' '}`) where errors can appear, so the form does not jump. | Adopted |
 | FRM-09 | A placeholder never replaces a label. Use placeholders only for format ("dd.mm.yyyy") or in search fields. | Adopted |
-| FRM-10 | Choosing options: see [selection-controls.md](selection-controls.md) (SEL-01 to SEL-07). | – |
+| FRM-10 | Choosing options: see [selection-controls.md](selection-controls.md) (SEL-01 to SEL-09). | – |
 | FRM-11 | Read-only values are shown as text (label in `text.secondary` + value), not as a disabled field. In an edit form they stand as text at the top, and only the fields that can be changed are form fields. | Adopted |
 | FRM-12 | A `<form>` with `onSubmit`, so Enter submits. The primary button is `type="submit"`. | Adopted |
 | FRM-13 | Radio buttons and checkboxes in drawers, dialogs and forms: `size="small"`, text `body2` (`slotProps={{ typography: { variant: 'body2' } }}`), and the group label (`FormLabel`) in `body2`/`text.secondary` like the labels in display fields. That puts them on the same scale as the fields around them. | Adopted |
