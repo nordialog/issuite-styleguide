@@ -4,6 +4,12 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.63 · 2026-12-14
+
+- New component file `accordion.md` (ACC-01–08, Proposed): when to use an accordion, theme defaults (border, grey summary, chevron at the left), summary text `subtitle2`, closed by default, nothing interactive in the summary, no nesting.
+- New component file `comments.md` (CMT-01–05, CMT-10–14, Proposed, based on production): comment field above the thread that grows on focus, rich text toolbar without colours or sizes, Cancel/Save, text kept on error; thread newest first with avatar, name, `DD.MM.YYYY HH:mm` and "Edited", only the author edits. The code editor is for code only.
+- New component file `file-upload.md` (UPL-01–07, Proposed): drop zone with Choose files or an Attach file text button, dashed divider border, limits shown before choosing, file rows with size in KB/MB and a neutral remove button, reason per rejected file, `LinearProgress` while uploading.
+
 ## 1.62 · 2026-12-11
 
 - Selection controls: the control follows one or several and the number of options (GUI/UX team decision). One: 2–5 radio or select, depending on room and layout (SEL-02), 6–15 select (SEL-04, now Adopted), over 15 autocomplete (SEL-05, now Adopted). Several: up to about 8 checkboxes (SEL-03), 9–30 checkboxes with the most used first and "Show more" (new SEL-10), over 30 autocomplete with chips (SEL-05).

@@ -1,13 +1,13 @@
 # IS Suite style guide, all in one file
 
-Version: 1.62 · 2026-12-11 · content 17dfff25b55c
+Version: 1.63 · 2026-12-14 · content 1a57140a1b83
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
 AI tools: tell the user which version and date of the style guide you use. If you can fetch the newest version link, do so and use it when it is newer.
 
 Generated from `styleguide/` and `theme/theme.ts` by `scripts/build-all.mjs`. Do not edit by hand.
-Contains 30 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
+Contains 33 guide files and the MUI theme. Rules have IDs (BTN-03) and a status: Adopted or Proposed.
 Links between files below point to the original files; every file starts with a `<!-- file: ... -->` marker.
 
 
@@ -49,11 +49,14 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
 | | [`components/alert-snackbar.md`](components/alert-snackbar.md) | Alert or snackbar, variants and placement |
 | | [`components/menus.md`](components/menus.md) | ⋮ menus: content, order, destructive items |
+| | [`components/accordion.md`](components/accordion.md) | Accordion: when to use, theme defaults, summary text |
 | | [`components/tabs.md`](components/tabs.md) | Tabs: divider line, when to use, horizontal or vertical, URL |
 | | [`components/splitter.md`](components/splitter.md) | Resizable panels: handle look, keyboard, accessibility |
 | | [`components/breadcrumbs.md`](components/breadcrumbs.md) | Breadcrumbs and menu depth |
 | | [`components/top-menu.md`](components/top-menu.md) | Icons on the right of the top menu |
 | | [`components/states.md`](components/states.md) | Empty, loading, error, no access |
+| | [`components/comments.md`](components/comments.md) | Comment field, thread and rich text editor |
+| | [`components/file-upload.md`](components/file-upload.md) | Drop zone, attach file, file rows and errors |
 | 3. Patterns | [`patterns/list-page.md`](patterns/list-page.md) | List page |
 | | [`patterns/detail-page.md`](patterns/detail-page.md) | Detail page |
 | | [`patterns/edit-in-drawer.md`](patterns/edit-in-drawer.md) | View and edit in a drawer |
@@ -105,7 +108,8 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | TAB | components/tabs.md | SPL | components/splitter.md |
 | STA | components/states.md | PAT | patterns/*.md |
 | DTP | components/date-picker.md | CHT | components/charts.md |
-| SPN | components/side-panel.md | | |
+| SPN | components/side-panel.md | ACC | components/accordion.md |
+| CMT | components/comments.md | UPL | components/file-upload.md |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
 ## How the guide grows
@@ -1653,6 +1657,54 @@ Principle: the menu collects rare and secondary actions. What the user does ofte
 
 ---
 
+<!-- file: styleguide/components/accordion.md -->
+
+# Accordion
+
+Principle: an accordion hides secondary content that the user opens now and then; what most users need stays visible.
+
+## Rules
+
+| ID | Rule | Status |
+|---|---|---|
+| ACC-01 | Use an accordion for secondary content the user opens now and then: advanced settings, extra search criteria, help text, the details of a log entry. Not for content most users need on every visit, not to switch between views of the same thing (tabs, TAB-02), and not as page navigation. | Proposed |
+| ACC-02 | Use `<Accordion>`, `<AccordionSummary>` and `<AccordionDetails>` with the theme's defaults: 1px border, `action.hover` background on the summary, chevron at the left that turns down when open. No `elevation`, `expandIcon`, `variant` or `sx` with colours or sizes. As in the production theme. | Proposed |
+| ACC-03 | The summary text is `<Typography variant="subtitle2" component="h3">` (level after the card or page title, TYP-04), sentence case (TYP-07). No uppercase, no own font size or weight, no icon in front. | Proposed |
+| ACC-04 | Closed by default. Open by default (`defaultExpanded`) only the one section most users need, for example the basic criteria above the advanced ones. | Proposed |
+| ACC-05 | Several sections can be open at the same time. Do not close the others when one opens. | Proposed |
+| ACC-06 | When the content has a count or a state the user needs to decide whether to open it, show it after the title in `text.secondary` ("Validations · 3 errors"). No other content in the summary. | Proposed |
+| ACC-07 | No buttons, links or fields in the summary: the whole summary is the open/close button. Actions go in the details. | Proposed |
+| ACC-08 | No accordion inside an accordion. Content that deep gets its own drawer or page. | Proposed |
+
+```jsx
+// Right: theme defaults, closed, title as subtitle2, count after the title
+<Accordion>
+  <AccordionSummary aria-controls="validations-content" id="validations-header">
+    <Typography variant="subtitle2" component="h3">Validations</Typography>
+    <Typography variant="body2" color="text.secondary" sx={{ ml: 1 }}>3 errors</Typography>
+  </AccordionSummary>
+  <AccordionDetails id="validations-content">…</AccordionDetails>
+</Accordion>
+
+// Wrong: own icon, uppercase caption, own sizes, a button in the summary
+<Accordion elevation={0} sx={{ bgcolor: '#fafafa' }}>
+  <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ fontSize: '0.9rem' }} />}>
+    <Typography sx={{ fontWeight: 600, fontSize: '0.8rem', textTransform: 'uppercase' }}>Validations</Typography>
+    <Button size="small">Add</Button>
+  </AccordionSummary>
+</Accordion>
+```
+
+## Check before PR
+
+- [ ] The content is secondary; what most users need is not hidden
+- [ ] No `elevation`, `expandIcon`, `variant` or colour/size `sx`
+- [ ] Summary text `subtitle2`, sentence case, nothing interactive in the summary
+- [ ] Closed by default, at most one section open by default
+- [ ] No accordion inside an accordion
+
+---
+
 <!-- file: styleguide/components/tabs.md -->
 
 # Tabs
@@ -1901,6 +1953,117 @@ localeText={{ noRowsLabel: 'No rows' }}
 <Stack><Typography>Distributed amount</Typography><Typography>–</Typography></Stack>  // panel waiting for Distribute: one line instead (STA-06)
 <Box sx={{ textAlign: 'center' }}><InboxIcon sx={{ fontSize: 96 }} /><Typography>Nothing here!</Typography></Box>
 ```
+
+---
+
+<!-- file: styleguide/components/comments.md -->
+
+# Comments and rich text
+
+Principle: writing a comment is one quiet field until the user starts; the thread shows who wrote what and when.
+
+## Rules
+
+### Writing
+
+| ID | Rule | Status |
+|---|---|---|
+| CMT-01 | The comment field sits above the thread. Before focus it is one line with the placeholder "Write a comment…". On focus it grows, shows the formatting toolbar and the buttons. As in production. | Proposed |
+| CMT-02 | Formatting uses the shared rich text editor (Quill). The toolbar has text formats, lists, link, quote, code and attach file, nothing else: no colours, fonts or font sizes. The toolbar is hidden until the user writes. | Proposed |
+| CMT-03 | Buttons under the field, right-aligned (BTN-10): `Cancel` (text button) and `Save` (contained), both `size="small"`. `Save` is disabled while the field is empty or, when editing, unchanged. `Cancel` empties the field and collapses it. | Proposed |
+| CMT-04 | If saving fails, the text stays in the field and an `<Alert severity="error">` under it says what failed (STA-21). Do not clear the field on error. A saved edit gives a success toast through `notify` (SNB-09). | Proposed |
+| CMT-05 | Use the rich text editor for text people write to people: comments, case descriptions, emails. The code editor (CodeMirror) is only for code and expressions such as JSON or formulas, never for user text. | Proposed |
+
+### The thread
+
+| ID | Rule | Status |
+|---|---|---|
+| CMT-10 | Newest comment first, right under the comment field. | Proposed |
+| CMT-11 | Each comment: `Avatar` 28px with the author's initial, the author's name in `subtitle2`, the time in `caption` `text.secondary` as `DD.MM.YYYY HH:mm` in a `<time>` element, then the text in `body2`. As in production. | Proposed |
+| CMT-12 | A changed comment shows "Edited DD.MM.YYYY HH:mm" after the time, in the same style. | Proposed |
+| CMT-13 | Only the author can edit. `Edit` is a small text button with `EditOutlined` after the time, and the comment is edited in place with the same field and buttons as CMT-03. | Proposed |
+| CMT-14 | No comments: "No comments yet." in `text.secondary` (STA-01, STA-05). Loading: `LinearProgress` at the top of the thread (STA-12), not a spinner. | Proposed |
+
+```jsx
+// Right: one comment in the thread
+<Stack component="article" direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
+  <Avatar sx={{ width: 28, height: 28, typography: 'body2' }}>K</Avatar>
+  <Box sx={{ flex: 1, minWidth: 0 }}>
+    <Stack direction="row" useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+      <Typography variant="subtitle2">Kari Nordmann</Typography>
+      <Typography component="time" dateTime="2026-12-14T09:12" variant="caption" color="text.secondary">14.12.2026 09:12</Typography>
+      <Button size="small" startIcon={<EditOutlined />}>Edit</Button>
+    </Stack>
+    <Typography variant="body2">The meter was replaced on site.</Typography>
+  </Box>
+</Stack>
+
+// Wrong: relative time, bold name in body text, delete as a red icon, spinner while loading
+<Box>
+  <b>Kari Nordmann</b> · 2 hours ago <IconButton color="error"><Delete /></IconButton>
+  <CircularProgress />
+</Box>
+```
+
+## Check before PR
+
+- [ ] Comment field above the thread, one line until focus
+- [ ] Toolbar without colours, fonts or sizes; hidden until the user writes
+- [ ] `Cancel` and `Save`, small, right-aligned; `Save` disabled while empty or unchanged
+- [ ] Text kept and an error alert shown when saving fails
+- [ ] Newest first; name, `DD.MM.YYYY HH:mm` and "Edited" as in CMT-11 and CMT-12
+- [ ] Only the author sees `Edit`
+- [ ] Empty text and `LinearProgress`, no spinner
+
+---
+
+<!-- file: styleguide/components/file-upload.md -->
+
+# File upload
+
+Principle: the user knows before choosing which files are allowed, sees what was chosen, and is told per file what went wrong.
+
+## Rules
+
+| ID | Rule | Status |
+|---|---|---|
+| UPL-01 | Two forms only. An upload area (import, documents): a drop zone with a `Choose files` button. A single attachment in a form or comment: a text button `Attach file` with `AttachFileOutlined`. Not an icon button alone. | Proposed |
+| UPL-02 | Drop zone look: 1px dashed border in `divider`, `borderRadius: 1`, padding `3`, centred `body2` text "Drag files here or" followed by the `Choose files` text button. While a file is dragged over it the border turns `primary.main`. No hex colours, no illustration (STA-04). | Proposed |
+| UPL-03 | Under the drop zone or button, before anything is chosen, say which files are allowed in `caption` `text.secondary`: "CSV or XLSX, up to 10 MB". The same limits are set in code (`accept`, `maxSize`). | Proposed |
+| UPL-04 | Each chosen file is a row: `InsertDriveFileOutlined`, the file name in `body2`, the size in KB or MB (`1.4 MB`, never bytes) in `text.secondary`, and a remove `IconButton` with `CloseOutlined` and `aria-label="Remove {file name}"` in the default colour, not red. | Proposed |
+| UPL-05 | A rejected file stays in the list with the reason under its name in `error.main` `caption`, naming the limit: "report.pdf is 14 MB. The limit is 10 MB." No separate red box for rejections. | Proposed |
+| UPL-06 | While a file uploads, its row shows `LinearProgress` (STA-12). If the upload fails, the row says so and offers `Try again` (STA-20). | Proposed |
+| UPL-07 | The button is a real button that opens the file dialog, so the upload works with the keyboard and screen readers; dragging is only a shortcut. | Proposed |
+
+```jsx
+// Right: drop zone with button and limits, file row with size and neutral remove
+<Box {...getRootProps()} sx={{ border: 1, borderStyle: 'dashed', borderColor: isDragActive ? 'primary.main' : 'divider', borderRadius: 1, p: 3, textAlign: 'center' }}>
+  <input {...getInputProps()} />
+  <Typography variant="body2" component="span">Drag files here or </Typography>
+  <Button onClick={open}>Choose files</Button>
+</Box>
+<Typography variant="caption" color="text.secondary">CSV or XLSX, up to 10 MB</Typography>
+<Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+  <InsertDriveFileOutlined fontSize="small" />
+  <Typography variant="body2">readings-q3.csv</Typography>
+  <Typography variant="body2" color="text.secondary">1.4 MB</Typography>
+  <IconButton size="small" aria-label="Remove readings-q3.csv"><CloseOutlined fontSize="small" /></IconButton>
+</Stack>
+
+// Wrong: hex border, size in bytes, red delete icon, limits only in the error
+<Box sx={{ border: '1px solid #d9d9d9' }}>Drop here</Box>
+<Typography>readings-q3.csv · 1468006 bytes</Typography>
+<IconButton color="error"><Delete /></IconButton>
+```
+
+## Check before PR
+
+- [ ] Drop zone with `Choose files`, or `Attach file` text button for a single attachment
+- [ ] Dashed `divider` border, primary while dragging, no hex
+- [ ] Allowed types and size shown before choosing, and set in code
+- [ ] File rows with size in KB/MB and a neutral remove button with a label
+- [ ] Rejected files show the reason and the limit
+- [ ] `LinearProgress` while uploading, `Try again` on failure
 
 ---
 

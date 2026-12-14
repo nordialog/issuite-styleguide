@@ -32,11 +32,14 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/dialog-drawer.md`](components/dialog-drawer.md) | Dialog and drawer |
 | | [`components/alert-snackbar.md`](components/alert-snackbar.md) | Alert or snackbar, variants and placement |
 | | [`components/menus.md`](components/menus.md) | ⋮ menus: content, order, destructive items |
+| | [`components/accordion.md`](components/accordion.md) | Accordion: when to use, theme defaults, summary text |
 | | [`components/tabs.md`](components/tabs.md) | Tabs: divider line, when to use, horizontal or vertical, URL |
 | | [`components/splitter.md`](components/splitter.md) | Resizable panels: handle look, keyboard, accessibility |
 | | [`components/breadcrumbs.md`](components/breadcrumbs.md) | Breadcrumbs and menu depth |
 | | [`components/top-menu.md`](components/top-menu.md) | Icons on the right of the top menu |
 | | [`components/states.md`](components/states.md) | Empty, loading, error, no access |
+| | [`components/comments.md`](components/comments.md) | Comment field, thread and rich text editor |
+| | [`components/file-upload.md`](components/file-upload.md) | Drop zone, attach file, file rows and errors |
 | 3. Patterns | [`patterns/list-page.md`](patterns/list-page.md) | List page |
 | | [`patterns/detail-page.md`](patterns/detail-page.md) | Detail page |
 | | [`patterns/edit-in-drawer.md`](patterns/edit-in-drawer.md) | View and edit in a drawer |
@@ -88,7 +91,8 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | TAB | components/tabs.md | SPL | components/splitter.md |
 | STA | components/states.md | PAT | patterns/*.md |
 | DTP | components/date-picker.md | CHT | components/charts.md |
-| SPN | components/side-panel.md | | |
+| SPN | components/side-panel.md | ACC | components/accordion.md |
+| CMT | components/comments.md | UPL | components/file-upload.md |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
 ## How the guide grows
