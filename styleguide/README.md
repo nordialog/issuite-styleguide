@@ -19,7 +19,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | Layer | File | What |
 |---|---|---|
 | 1. Tokens | [`tokens.json`](tokens.json) | Colours (light/dark), spacing roles, radius, typography, breakpoints, widths |
-| | [`foundations.md`](foundations.md) | How tokens are used: colour, spacing, icons, empty values |
+| | [`foundations.md`](foundations.md) | Where styling lives (theme, not `sx`), and how tokens are used: colour, spacing, icons, empty values |
 | | [`typography.md`](typography.md) | Scale, roles and rules for MUI typography variants |
 | 2. Components | [`components/buttons.md`](components/buttons.md) | Buttons and button labels |
 | | [`components/selection-controls.md`](components/selection-controls.md) | Switch, radio, checkbox, select, autocomplete, toggle buttons |
@@ -82,7 +82,7 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 
 | Prefix | File | Prefix | File |
 |---|---|---|---|
-| CLR, SPC, ICN, EMP | foundations.md | TYP | typography.md |
+| STY, CLR, SPC, ICN, EMP | foundations.md | TYP | typography.md |
 | BTN, TXT | components/buttons.md | SEL | components/selection-controls.md |
 | FRM | components/form-fields.md | DG | components/data-grid.md |
 | CRD | components/card.md | DLG, DRW, DIA | components/dialog-drawer.md |

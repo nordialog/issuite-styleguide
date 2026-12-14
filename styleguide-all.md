@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.63 · 2026-12-14 · content 1a57140a1b83
+Version: 1.64 · 2026-12-14 · content 7304151741db
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -36,7 +36,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | Layer | File | What |
 |---|---|---|
 | 1. Tokens | [`tokens.json`](tokens.json) | Colours (light/dark), spacing roles, radius, typography, breakpoints, widths |
-| | [`foundations.md`](foundations.md) | How tokens are used: colour, spacing, icons, empty values |
+| | [`foundations.md`](foundations.md) | Where styling lives (theme, not `sx`), and how tokens are used: colour, spacing, icons, empty values |
 | | [`typography.md`](typography.md) | Scale, roles and rules for MUI typography variants |
 | 2. Components | [`components/buttons.md`](components/buttons.md) | Buttons and button labels |
 | | [`components/selection-controls.md`](components/selection-controls.md) | Switch, radio, checkbox, select, autocomplete, toggle buttons |
@@ -99,7 +99,7 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 
 | Prefix | File | Prefix | File |
 |---|---|---|---|
-| CLR, SPC, ICN, EMP | foundations.md | TYP | typography.md |
+| STY, CLR, SPC, ICN, EMP | foundations.md | TYP | typography.md |
 | BTN, TXT | components/buttons.md | SEL | components/selection-controls.md |
 | FRM | components/form-fields.md | DG | components/data-grid.md |
 | CRD | components/card.md | DLG, DRW, DIA | components/dialog-drawer.md |
@@ -547,6 +547,30 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 # Foundations: using the tokens
 
 Principle: every visual value comes from the MUI theme. The values are in [`tokens.json`](tokens.json). 🔧 = can be enforced with lint.
+
+## Where styling lives
+
+The look of a component is decided once, in the theme, never on the page that uses it. Decided by the GUI/UX team.
+
+| ID | Rule | Status |
+|---|---|---|
+| STY-01 | How a component looks (colours, typography, borders, radius, shadows, height, inner padding, icons) is set in the theme: palette, typography and component overrides (`theme/theme.ts`, in the app `themes/overrides`). A page never decides how a component looks. | Adopted |
+| STY-02 🔧 | `sx` is for layout and placement only: margin, padding, `gap`, `display`, flex and grid, width and height limits, position, overflow, alignment. Values are spacing numbers and theme paths (`mt: 2`, `color: 'text.secondary'`, `borderColor: 'divider'`). | Adopted |
+| STY-03 🔧 | Never in `sx`, `style`, `styled()` or CSS: hex, rgb or named colours (CLR-01), `fontSize`, `fontWeight` or `lineHeight` (TYP-01), px spacing (SPC-01), `boxShadow`, a numeric `borderRadius`, or an own background or border colour on an MUI component. | Adopted |
+| STY-04 🔧 | No restyling of MUI internals from a page or feature: no `'& .Mui…'` selectors, no `!important`, no `styled()` wrapper that changes an MUI component's look. | Adopted |
+| STY-05 | Need a different look? It becomes a variant or override in the theme, agreed by the GUI/UX team and added to this guide (`tokens.json` and `theme.ts` together), so every page changes at once. A deviation that cannot wait names the rule ID and the reason in a code comment and in the PR. | Adopted |
+| STY-06 | A shared style used in several places (`cardSx`, `gridInCardSx`) is exported once from the theme and imported, never copied into the page. | Proposed |
+
+```jsx
+// Right: layout in sx, the look comes from the theme
+<Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 2 }}>
+  <Chip label="Draft" color="warning" size="small" />
+  <Typography variant="body2" color="text.secondary">Changed 14.12.2026</Typography>
+</Stack>
+
+// Wrong: the page restyles the component
+<Chip label="Draft" sx={{ bgcolor: '#fff4e5', fontSize: 11, fontWeight: 600, borderRadius: '4px', '& .MuiChip-label': { px: '6px !important' } }} />
+```
 
 ## Colour
 

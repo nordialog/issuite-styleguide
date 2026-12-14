@@ -2,6 +2,30 @@
 
 Principle: every visual value comes from the MUI theme. The values are in [`tokens.json`](tokens.json). 🔧 = can be enforced with lint.
 
+## Where styling lives
+
+The look of a component is decided once, in the theme, never on the page that uses it. Decided by the GUI/UX team.
+
+| ID | Rule | Status |
+|---|---|---|
+| STY-01 | How a component looks (colours, typography, borders, radius, shadows, height, inner padding, icons) is set in the theme: palette, typography and component overrides (`theme/theme.ts`, in the app `themes/overrides`). A page never decides how a component looks. | Adopted |
+| STY-02 🔧 | `sx` is for layout and placement only: margin, padding, `gap`, `display`, flex and grid, width and height limits, position, overflow, alignment. Values are spacing numbers and theme paths (`mt: 2`, `color: 'text.secondary'`, `borderColor: 'divider'`). | Adopted |
+| STY-03 🔧 | Never in `sx`, `style`, `styled()` or CSS: hex, rgb or named colours (CLR-01), `fontSize`, `fontWeight` or `lineHeight` (TYP-01), px spacing (SPC-01), `boxShadow`, a numeric `borderRadius`, or an own background or border colour on an MUI component. | Adopted |
+| STY-04 🔧 | No restyling of MUI internals from a page or feature: no `'& .Mui…'` selectors, no `!important`, no `styled()` wrapper that changes an MUI component's look. | Adopted |
+| STY-05 | Need a different look? It becomes a variant or override in the theme, agreed by the GUI/UX team and added to this guide (`tokens.json` and `theme.ts` together), so every page changes at once. A deviation that cannot wait names the rule ID and the reason in a code comment and in the PR. | Adopted |
+| STY-06 | A shared style used in several places (`cardSx`, `gridInCardSx`) is exported once from the theme and imported, never copied into the page. | Proposed |
+
+```jsx
+// Right: layout in sx, the look comes from the theme
+<Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 2 }}>
+  <Chip label="Draft" color="warning" size="small" />
+  <Typography variant="body2" color="text.secondary">Changed 14.12.2026</Typography>
+</Stack>
+
+// Wrong: the page restyles the component
+<Chip label="Draft" sx={{ bgcolor: '#fff4e5', fontSize: 11, fontWeight: 600, borderRadius: '4px', '& .MuiChip-label': { px: '6px !important' } }} />
+```
+
 ## Colour
 
 | ID | Rule | Status |
