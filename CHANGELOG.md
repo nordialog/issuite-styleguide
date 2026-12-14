@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.64 · 2026-12-14
+
+- Foundations: new section "Where styling lives" (GUI/UX team decision). STY-01: the look of a component is set in the theme and its overrides, never on the page. STY-02: `sx` only for layout and placement with theme values. STY-03: no hex, font sizes, px spacing, shadows, numeric radius or own colours on MUI components in `sx`, `style`, `styled()` or CSS. STY-04: no `'& .Mui…'` selectors, `!important` or restyling `styled()` wrappers. STY-05: a new look becomes a theme variant or override. All Adopted. STY-06 (Proposed): shared styles such as `cardSx` are imported, not copied.
+
 ## 1.63 · 2026-12-14
 
 - New component file `accordion.md` (ACC-01–08, Proposed): when to use an accordion, theme defaults (border, grey summary, chevron at the left), summary text `subtitle2`, closed by default, nothing interactive in the summary, no nesting.
