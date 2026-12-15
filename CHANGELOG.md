@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.68 · 2026-12-15
+
+- Card and DataGrid: exception to CRD-26 / DG-21 (GUI/UX team decision). In a table edited in place where users refresh as part of editing, Refresh may be the first edit action in the toolbar (DG-22), icon only with the time in its tooltip; the footer then has no refresh or time.
+
 ## 1.67 · 2026-12-15
 
 - DataGrid: new DG-22 (Adopted, GUI/UX team decision). In a table edited in place, actions that change data (Edit, Save, Undo, bulk fixes) sit at the left of the toolbar, above the first columns; view tools (Refresh, Columns, Filters, Export, Search, ⋮) stay at the right. Actions shown only in edit mode keep their place when hidden. DG-15 points to it. Right/wrong example and checklist item in data-grid.md.
