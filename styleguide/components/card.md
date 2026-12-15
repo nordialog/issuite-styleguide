@@ -38,6 +38,21 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-23 | The whole card is not clickable. Navigation happens with a link or button in the card. | Proposed |
 | CRD-24 | **One segmented control everywhere.** When a card switches between variants of its content (My cases / My teams on a dashboard card), use the same segmented quick filter as the DataGrid toolbar (DG-18): `ToggleButtonGroup size="small" exclusive` with `segmentedSx`, neutral grey selected segment, no brand colour. It sits on the right of the header and counts as the header's one action (CRD-21). Never tabs or brand-coloured pill buttons for this. | Adopted |
 | CRD-25 | **Open in new tab** only on cards whose content has its own full page (e.g. a worklist or a list of rejected measurements). A quiet `IconButton size="small"` with `OpenInNewOutlined` on the right of the header, aligned with the title: no border, `action.active` icon colour, background only on hover. `aria-label` names the target, tooltip "Open in new tab". Not on cards without a page of their own. When the card also switches variants, the open button is the header's one action (CRD-21) and the segmented control (CRD-24) sits at the top of the content. | Adopted |
+| CRD-26 | **Last updated and refresh** in the footer of a card or table, when the data can change while the page is open: at the left, a quiet `IconButton size="small"` with `Refresh` (tooltip and `aria-label` "Refresh", BTN-06), then "Updated DD.MM.YYYY HH:mm" in `body2`, `text.secondary`, without seconds. Never a blue text button "Refresh" or a separate "Last updated" line. A count or pagination stays on the right. Same in a DataGrid footer (DG-21). | Adopted |
+
+```jsx
+// Right: last updated and refresh in the footer (CRD-26)
+<Stack direction="row" alignItems="center" spacing={0.5}>
+  <Tooltip title="Refresh">
+    <IconButton size="small" aria-label="Refresh" onClick={refresh}><Refresh fontSize="small" /></IconButton>
+  </Tooltip>
+  <Typography variant="body2" color="text.secondary">Updated 15.12.2026 08:54</Typography>
+</Stack>
+
+// Wrong: blue text button on the right, seconds in the time
+<Typography variant="body2">Last updated 15.12.2026 08:52:05</Typography>
+<Button startIcon={<Refresh />}>Refresh</Button>
+```
 
 ```jsx
 // Right (production)
@@ -70,4 +85,5 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 - [ ] Divider under the header only when a table or list runs edge to edge (CRD-13); header height does not change with or without an action or chip (CRD-18)
 - [ ] Variants of the card's content switch with the DG-18 segmented control, not tabs (CRD-24)
 - [ ] Open in new tab only where the content has its own page, as a quiet icon button without border (CRD-25)
+- [ ] Last updated and refresh as icon button plus "Updated DD.MM.YYYY HH:mm" at the left of the footer (CRD-26)
 - [ ] Table in a card without its own border

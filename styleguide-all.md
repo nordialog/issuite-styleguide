@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.65 · 2026-12-15 · content 24dee8ffa42e
+Version: 1.66 · 2026-12-15 · content 4f5e6a1aae90
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1198,6 +1198,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-18 | **Variants of the same list are a segmented quick filter, not tabs.** When the choices show the same kind of rows from the same source (Ongoing / FASIT, My cases / All), put them as a `ToggleButtonGroup size="small" exclusive` at the left of the toolbar (DG-15), styled as segments: a thin frame around the group, normal case text, the selected segment raised (`segmentedSx` below). Size small: text `body2`, the same size as the cells, and the group about as high as the toolbar icon buttons (32px). Columns and the toolbar action may change with the choice. The choice is kept in the URL. Counts in the segments only when they are small and cheap to get; the footer already shows the count. Tabs are for different content (TAB-09). As in production (Case Management). | Adopted |
 | DG-19 | **Each variant loads once.** With a segmented quick filter (DG-18), each variant fetches its data the first time it is shown, with skeleton rows while it loads (DG-10), and is then kept in memory for the page visit. Switching back is instant, with no new fetch and no skeleton, and the variant keeps its own search, filter, sorting and page. Refresh (the toolbar's first icon, DG-15) loads the current variant again. This matters for slow sources (external systems). | Adopted |
 | DG-20 | **Fill the height again whenever the layout above or below changes.** Measuring once on mount (or only on window resize) is not enough: the top menu, breadcrumbs, tabs, web fonts and lazy components load after the page, so a reload with a deep link measures too early and leaves empty space below the table. Measure again when anything on the page changes size (a `ResizeObserver` on `document.body` and on the table's box), on `resize`, on `load` and when `document.fonts.ready` resolves. Subtract what really lies below the table (card frame, padding, footer links) from the layout, so the page never gets a scrollbar, and keep at least the gap token below. Hide the measuring in one shared hook (`useFillHeight`); pages do not write their own. | Adopted |
+| DG-21 | When the footer shows when the data was loaded, it follows CRD-26: Refresh icon button with tooltip at the left, then "Updated DD.MM.YYYY HH:mm" (`body2`, `text.secondary`); the count or pagination stays on the right (DG-04). | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -1399,6 +1400,21 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-23 | The whole card is not clickable. Navigation happens with a link or button in the card. | Proposed |
 | CRD-24 | **One segmented control everywhere.** When a card switches between variants of its content (My cases / My teams on a dashboard card), use the same segmented quick filter as the DataGrid toolbar (DG-18): `ToggleButtonGroup size="small" exclusive` with `segmentedSx`, neutral grey selected segment, no brand colour. It sits on the right of the header and counts as the header's one action (CRD-21). Never tabs or brand-coloured pill buttons for this. | Adopted |
 | CRD-25 | **Open in new tab** only on cards whose content has its own full page (e.g. a worklist or a list of rejected measurements). A quiet `IconButton size="small"` with `OpenInNewOutlined` on the right of the header, aligned with the title: no border, `action.active` icon colour, background only on hover. `aria-label` names the target, tooltip "Open in new tab". Not on cards without a page of their own. When the card also switches variants, the open button is the header's one action (CRD-21) and the segmented control (CRD-24) sits at the top of the content. | Adopted |
+| CRD-26 | **Last updated and refresh** in the footer of a card or table, when the data can change while the page is open: at the left, a quiet `IconButton size="small"` with `Refresh` (tooltip and `aria-label` "Refresh", BTN-06), then "Updated DD.MM.YYYY HH:mm" in `body2`, `text.secondary`, without seconds. Never a blue text button "Refresh" or a separate "Last updated" line. A count or pagination stays on the right. Same in a DataGrid footer (DG-21). | Adopted |
+
+```jsx
+// Right: last updated and refresh in the footer (CRD-26)
+<Stack direction="row" alignItems="center" spacing={0.5}>
+  <Tooltip title="Refresh">
+    <IconButton size="small" aria-label="Refresh" onClick={refresh}><Refresh fontSize="small" /></IconButton>
+  </Tooltip>
+  <Typography variant="body2" color="text.secondary">Updated 15.12.2026 08:54</Typography>
+</Stack>
+
+// Wrong: blue text button on the right, seconds in the time
+<Typography variant="body2">Last updated 15.12.2026 08:52:05</Typography>
+<Button startIcon={<Refresh />}>Refresh</Button>
+```
 
 ```jsx
 // Right (production)
@@ -1431,6 +1447,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 - [ ] Divider under the header only when a table or list runs edge to edge (CRD-13); header height does not change with or without an action or chip (CRD-18)
 - [ ] Variants of the card's content switch with the DG-18 segmented control, not tabs (CRD-24)
 - [ ] Open in new tab only where the content has its own page, as a quiet icon button without border (CRD-25)
+- [ ] Last updated and refresh as icon button plus "Updated DD.MM.YYYY HH:mm" at the left of the footer (CRD-26)
 - [ ] Table in a card without its own border
 
 ---
