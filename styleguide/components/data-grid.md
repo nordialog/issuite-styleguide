@@ -20,13 +20,14 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-12 | Actions per row: one visible icon button or one ⋮ menu in the last column. Never more than one icon button. | Proposed |
 | DG-13 | Numbers are right-aligned (`type: 'number'`), dates formatted `dd.MM.yyyy`. Relative time ("3 days ago") only for the last two weeks, with the exact date in a tooltip. | Adopted |
 | DG-14 | Long text does not wrap: one line with an ellipsis and the full text in `title`. | Adopted |
-| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button color="inherit" startIcon={<Add />} sx={{ color: 'text.primary' }}>New case</Button>`), then the standard icon buttons Refresh (when the data can change while the page is open), Columns, Filters, Export, Search, then ⋮ for other actions (BTN-07). Action buttons (text buttons such as the add action or a link like "Import errors" with a fitting icon) always sit to the left of the standard icons, never after them. They are neutral text buttons (`color="inherit"`, text in `text.primary`, grey hover background), never blue (`color="primary"`) or contained. Every icon button has a tooltip. As in production (Case Management). | Adopted |
+| DG-15 | **Toolbar inside the table card**, above the column headers (`showToolbar` + `slots={{ toolbar }}`). Left: optional quick filters as a `ToggleButtonGroup size="small"` with counts ("My cases 15"). Right, in this order: the list's main action as a text button with a plus (`<Button color="inherit" startIcon={<Add />} sx={{ color: 'text.primary' }}>New case</Button>`), then the standard icon buttons Refresh (when the data can change while the page is open), Columns, Filters, Export, Search, then ⋮ for other actions (BTN-07). Action buttons (text buttons such as the add action or a link like "Import errors" with a fitting icon) always sit to the left of the standard icons, never after them. They are neutral text buttons (`color="inherit"`, text in `text.primary`, grey hover background), never blue (`color="primary"`) or contained. Every icon button has a tooltip. In a table that is edited in place, the edit actions go at the left instead (DG-22). As in production (Case Management). | Adopted |
 | DG-16 | Search is the toolbar's quick filter: a search icon that expands into a field (`QuickFilter`). No search field and no primary button above or outside the table. The add action in the toolbar is a text button, not `contained` (exception to BTN-01 for list pages). | Adopted |
 | DG-17 | Important tables (work lists, large data sets) let the user save their own layout: which columns are shown, their order and width. The toolbar's ⋮ (last, at the far right) has **Save layout** and **Reset layout**, in that order. Reset goes back to the table's default layout. Small tables and tables in drawers have no saved layout. As in production. | Adopted |
 | DG-18 | **Variants of the same list are a segmented quick filter, not tabs.** When the choices show the same kind of rows from the same source (Ongoing / FASIT, My cases / All), put them as a `ToggleButtonGroup size="small" exclusive` at the left of the toolbar (DG-15), styled as segments: a thin frame around the group, normal case text, the selected segment raised (`segmentedSx` below). Size small: text `body2`, the same size as the cells, and the group about as high as the toolbar icon buttons (32px). Columns and the toolbar action may change with the choice. The choice is kept in the URL. Counts in the segments only when they are small and cheap to get; the footer already shows the count. Tabs are for different content (TAB-09). As in production (Case Management). | Adopted |
 | DG-19 | **Each variant loads once.** With a segmented quick filter (DG-18), each variant fetches its data the first time it is shown, with skeleton rows while it loads (DG-10), and is then kept in memory for the page visit. Switching back is instant, with no new fetch and no skeleton, and the variant keeps its own search, filter, sorting and page. Refresh (the toolbar's first icon, DG-15) loads the current variant again. This matters for slow sources (external systems). | Adopted |
 | DG-20 | **Fill the height again whenever the layout above or below changes.** Measuring once on mount (or only on window resize) is not enough: the top menu, breadcrumbs, tabs, web fonts and lazy components load after the page, so a reload with a deep link measures too early and leaves empty space below the table. Measure again when anything on the page changes size (a `ResizeObserver` on `document.body` and on the table's box), on `resize`, on `load` and when `document.fonts.ready` resolves. Subtract what really lies below the table (card frame, padding, footer links) from the layout, so the page never gets a scrollbar, and keep at least the gap token below. Hide the measuring in one shared hook (`useFillHeight`); pages do not write their own. | Adopted |
 | DG-21 | When the footer shows when the data was loaded, it follows CRD-26: Refresh icon button with tooltip at the left, then "Updated DD.MM.YYYY HH:mm" (`body2`, `text.secondary`); the count or pagination stays on the right (DG-04). | Adopted |
+| DG-22 | **Edit actions at the left, view tools at the right.** In a table whose values are edited in place (edit mode, cell editing), the actions that change data (Edit, Save, Undo, and bulk fixes such as removing a flag) sit at the left of the toolbar, right above the first columns, in a fixed order with Edit first. The view tools (Refresh, Columns, Filters, Export, Search, ⋮) stay at the right (DG-15). On wide screens the user then does not travel to the far right edge for every change. An action that only shows in edit mode keeps its place when hidden (`visibility: hidden`), so Edit and Save never move. Help text for edit mode goes after the actions and is cut with an ellipsis. The toolbar itself stays above the table. | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -92,6 +93,26 @@ function GridToolbar({ view, onView, onAdd, onRefresh }) {
     />
   </Box>
 </Box>
+
+// Right: table edited in place: edit actions left, view tools right (DG-22)
+<Toolbar>
+  <Tooltip title="Edit"><ToolbarButton aria-pressed={editing} onClick={onEdit}><Edit fontSize="small" /></ToolbarButton></Tooltip>
+  <Tooltip title="Save changes"><span><ToolbarButton disabled={!changed} onClick={onSave}><Save fontSize="small" /></ToolbarButton></span></Tooltip>
+  <Box component="span" sx={{ display: 'contents', '& > span': { visibility: editing ? 'visible' : 'hidden' } }}>
+    <Tooltip title="Undo"><span><ToolbarButton disabled={!canUndo} onClick={onUndo}><Undo fontSize="small" /></ToolbarButton></span></Tooltip>
+  </Box>
+  <Box sx={{ flex: 1 }} />
+  {/* Columns, Filters, Export, Search, ⋮ as in the list toolbar above */}
+</Toolbar>
+
+// Wrong: Edit, Save and Undo at the far right, next to the view tools (far from the data on wide screens)
+<Toolbar>
+  <Box sx={{ flex: 1 }} />
+  <ToolbarButton onClick={onUndo}><Undo fontSize="small" /></ToolbarButton>
+  <ToolbarButton onClick={onEdit}><Edit fontSize="small" /></ToolbarButton>
+  <ToolbarButton onClick={onSave}><Save fontSize="small" /></ToolbarButton>
+  {/* Columns, Filters, Export, Search, ⋮ */}
+</Toolbar>
 
 // Right: large data set, server-side pagination (DG-04)
 <DataGrid
@@ -175,6 +196,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 
 - [ ] `density="compact"`; small data: all rows and the count in the footer; large data: server-side pagination
 - [ ] Toolbar inside the card: quick filters left; add action (neutral text button with +, not blue) left of Columns, Filters, Export, Search, ⋮ on the right
+- [ ] Table edited in place: Edit, Save, Undo at the left; view tools at the right; nothing moves when edit mode turns on (DG-22)
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
 - [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
 - [ ] Each variant loads once with skeleton rows, is kept when switching, and Refresh reloads it (DG-19)
