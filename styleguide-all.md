@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.64 · 2026-12-14 · content 7304151741db
+Version: 1.65 · 2026-12-15 · content 24dee8ffa42e
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -630,7 +630,7 @@ Own file: [`typography.md`](typography.md) (TYP-01 to TYP-12). Short version: ba
 |---|---|---|
 | ICN-01 | Only `@mui/icons-material`, the `Outlined` variant when one exists. | Proposed |
 | ICN-02 | Icons are only used in: the toolbar above a table (columns, filter, import, search, history, add, refresh), the top menu (see [top-menu.md](components/top-menu.md)), alerts (`Alert`: success, info, warning, error) and icon buttons (close, ⋮, edit). Other icons are agreed with the UX team. | Proposed (source: WIP draft) |
-| ICN-03 | No decorative icons next to headings, menu items or button text. | Adopted |
+| ICN-03 | No decorative icons next to headings or menu items. Button text gets an icon only to make an action stand out, and sparingly (BTN-16). | Adopted |
 | ICN-04 | An icon without visible text has an `aria-label` and a `Tooltip` with the same text. | Adopted |
 
 ## Empty values
@@ -777,7 +777,7 @@ Principle: one clear main action per area, everything else quieter. The button l
 | BTN-13 | Waiting for a response: use `loading` on the button that was pressed. Not a separate spinner next to it. | Adopted |
 | BTN-14 | Do not disable the primary button to show that the form is incomplete. Keep it enabled, validate on press and move focus to the first error. | Proposed |
 | BTN-15 | Size: default (`medium`) in dialogs, drawers and forms. `size="small"` in toolbars, table cells and dense panels. Never `large`. | Proposed |
-| BTN-16 | No icon in the button text (`startIcon`) except action buttons in a DataGrid toolbar (DG-15): the add action (`Add`, +) and other actions with a fitting icon, such as a link to a related page. | Proposed |
+| BTN-16 | An icon in the button text (`startIcon`) only to make an action stand out: an action that is easy to miss and matters on the page (for example Customize on a dashboard), and the action buttons in a DataGrid toolbar (DG-15: `Add`, +, or a link to a related page). Use it sparingly: most buttons have text only, and the same action always has the same icon. | Adopted |
 | BTN-17 | Sentence case: "Add user", not "ADD USER" or "Add User". | Adopted |
 
 ```jsx
@@ -799,6 +799,13 @@ Principle: one clear main action per area, everything else quieter. The button l
   <Button variant="contained">Save and close</Button>
   <Button variant="outlined">Cancel</Button>
 </DialogActions>
+
+// Right: an icon that makes an easy-to-miss page action stand out (BTN-16)
+<Button size="small" startIcon={<TuneOutlined />} onClick={openCustomize}>Customize</Button>
+
+// Wrong: icons on every button in a row, so none of them stands out
+<Button startIcon={<CloseOutlined />}>Cancel</Button>
+<Button variant="contained" startIcon={<SaveOutlined />}>Save</Button>
 
 // Right: menu button
 <Tooltip title="More actions">
@@ -834,6 +841,7 @@ Rule TXT-11: The primary button uses a verb that describes the action ("Create g
 - [ ] Cancel is a text button, in the right order for the alignment
 - [ ] Every `IconButton` has an `aria-label` and a `Tooltip`
 - [ ] No `MoreHoriz`
+- [ ] Icons in button text only where they make an action stand out (BTN-16), not on every button
 - [ ] Button labels in sentence case with a verb
 
 ---

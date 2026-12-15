@@ -84,7 +84,7 @@ Own file: [`typography.md`](typography.md) (TYP-01 to TYP-12). Short version: ba
 |---|---|---|
 | ICN-01 | Only `@mui/icons-material`, the `Outlined` variant when one exists. | Proposed |
 | ICN-02 | Icons are only used in: the toolbar above a table (columns, filter, import, search, history, add, refresh), the top menu (see [top-menu.md](components/top-menu.md)), alerts (`Alert`: success, info, warning, error) and icon buttons (close, ⋮, edit). Other icons are agreed with the UX team. | Proposed (source: WIP draft) |
-| ICN-03 | No decorative icons next to headings, menu items or button text. | Adopted |
+| ICN-03 | No decorative icons next to headings or menu items. Button text gets an icon only to make an action stand out, and sparingly (BTN-16). | Adopted |
 | ICN-04 | An icon without visible text has an `aria-label` and a `Tooltip` with the same text. | Adopted |
 
 ## Empty values
