@@ -38,7 +38,7 @@ Use when nothing can be shown before the user has given criteria, because the so
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-Toolbar icons: ↻ Refresh, ▥ Columns, ▽ Filters, ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
+Toolbar icons: ↻ Refresh, ▥ Columns, ▽ Filters (blue dot when a filter is set, DG-23), ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
 
 ```jsx
 // Right

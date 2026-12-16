@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.69 · 2026-12-16 · content 2b830291e922
+Version: 1.70 · 2026-12-16 · content 8aa9daa45ef4
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1200,6 +1200,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-20 | **Fill the height again whenever the layout above or below changes.** Measuring once on mount (or only on window resize) is not enough: the top menu, breadcrumbs, tabs, web fonts and lazy components load after the page, so a reload with a deep link measures too early and leaves empty space below the table. Measure again when anything on the page changes size (a `ResizeObserver` on `document.body` and on the table's box), on `resize`, on `load` and when `document.fonts.ready` resolves. Subtract what really lies below the table (card frame, padding, footer links) from the layout, so the page never gets a scrollbar, and keep at least the gap token below. Hide the measuring in one shared hook (`useFillHeight`); pages do not write their own. | Adopted |
 | DG-21 | When the footer shows when the data was loaded, it follows CRD-26: Refresh icon button with tooltip at the left, then "Updated DD.MM.YYYY HH:mm" (`body2`, `text.secondary`); the count or pagination stays on the right (DG-04). | Adopted |
 | DG-22 | **Edit actions at the left, view tools at the right.** In a table whose values are edited in place (edit mode, cell editing), the actions that change data (Edit, Save, Undo, and bulk fixes such as removing a flag) sit at the left of the toolbar, right above the first columns, in a fixed order with Edit first. When users must refresh as part of editing (not everything updates by itself), Refresh may come first in this group, as an exception to DG-21/CRD-26. The view tools (Refresh, Columns, Filters, Export, Search, ⋮) stay at the right (DG-15). On wide screens the user then does not travel to the far right edge for every change. An action that only shows in edit mode keeps its place when hidden (`visibility: hidden`), so Edit and Save never move. Short help text for edit mode goes after the actions and is cut with an ellipsis. The toolbar itself stays above the table. | Adopted |
+| DG-23 | **Active filters show a dot on the Filters button.** When one or more filters are set in the filter panel, the Filters icon in the toolbar carries a small blue dot: `<Badge color="primary" variant="dot">` around the icon, driven by `filterCount` from `FilterPanelTrigger` (`render={(props, state) => …}`), as in the MUI X toolbar. With no filter set the icon is neutral, with no dot. The dot shows that rows are hidden even when the filter panel is closed. Quick filter search (DG-16) and segmented quick filters (DG-18) do not count. Tooltip "Filters". GUI/UX team decision. | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -1231,7 +1232,14 @@ function GridToolbar({ view, onView, onAdd, onRefresh }) {
       <Button color="inherit" startIcon={<Add />} onClick={onAdd} sx={{ color: 'text.primary' }}>New case</Button>
       <Tooltip title="Refresh"><ToolbarButton onClick={onRefresh}><Refresh fontSize="small" /></ToolbarButton></Tooltip>
       <Tooltip title="Columns"><ColumnsPanelTrigger render={<ToolbarButton />}><ViewColumn fontSize="small" /></ColumnsPanelTrigger></Tooltip>
-      <Tooltip title="Filters"><FilterPanelTrigger render={<ToolbarButton />}><FilterList fontSize="small" /></FilterPanelTrigger></Tooltip>
+      <Tooltip title="Filters">
+        <FilterPanelTrigger render={(props, state) => (
+          <ToolbarButton {...props}>
+            {/* Blue dot while a filter is active (DG-23) */}
+            <Badge color="primary" variant="dot" invisible={state.filterCount === 0}><FilterList fontSize="small" /></Badge>
+          </ToolbarButton>
+        )} />
+      </Tooltip>
       <Tooltip title="Export"><ExportCsv render={<ToolbarButton />}><FileDownload fontSize="small" /></ExportCsv></Tooltip>
       <QuickFilter>
         <QuickFilterTrigger render={<ToolbarButton aria-label="Search" />}><Search fontSize="small" /></QuickFilterTrigger>
@@ -1370,6 +1378,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 - [ ] Toolbar inside the card: quick filters left; add action (neutral text button with +, not blue) left of Columns, Filters, Export, Search, ⋮ on the right
 - [ ] Table edited in place: Edit, Save, Undo at the left; view tools at the right; nothing moves when edit mode turns on (DG-22)
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
+- [ ] With a filter set, the Filters icon shows a blue dot; with none, no dot (DG-23)
 - [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
 - [ ] Each variant loads once with skeleton rows, is kept when switching, and Refresh reloads it (DG-19)
 - [ ] No search field, primary button or redundant title above the table
@@ -2166,7 +2175,7 @@ Use when the main content is a list of things the user searches and opens (users
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
-Toolbar icons: ▥ Columns, ▽ Filters, ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
+Toolbar icons: ▥ Columns, ▽ Filters (blue dot when a filter is set, DG-23), ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
 
 Check: everything for the table is in its toolbar; nothing above the table but breadcrumbs and tabs; no custom filter fields.
 
@@ -2329,7 +2338,7 @@ Use when nothing can be shown before the user has given criteria, because the so
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-Toolbar icons: ↻ Refresh, ▥ Columns, ▽ Filters, ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
+Toolbar icons: ↻ Refresh, ▥ Columns, ▽ Filters (blue dot when a filter is set, DG-23), ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
 
 ```jsx
 // Right
