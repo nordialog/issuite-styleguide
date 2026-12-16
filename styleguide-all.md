@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.70 · 2026-12-16 · content 8aa9daa45ef4
+Version: 1.71 · 2026-12-16 · content 4e34561ef4e2
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1174,7 +1174,7 @@ Wrong: a row of `IconButton`s with your own selected background, a panel that is
 
 Principle: the table is the workspace on list pages. It fills the height, the columns fit their content, and the tools are the ones MUI provides.
 
-Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10 rows, no sorting) can use `<Table size="small">`.
+Applies to `DataGridPremium` from `@mui/x-data-grid-premium`: IS Suite has an MUI X Premium licence, as in production. In a mockup without a licence key the Premium grid shows a watermark; that is fine. Small, fixed listings (under 10 rows, no sorting) can use `<Table size="small">`.
 
 | ID | Rule | Status |
 |---|---|---|
@@ -1201,6 +1201,7 @@ Applies to `@mui/x-data-grid` (the MIT version). Small, fixed listings (under 10
 | DG-21 | When the footer shows when the data was loaded, it follows CRD-26: Refresh icon button with tooltip at the left, then "Updated DD.MM.YYYY HH:mm" (`body2`, `text.secondary`); the count or pagination stays on the right (DG-04). | Adopted |
 | DG-22 | **Edit actions at the left, view tools at the right.** In a table whose values are edited in place (edit mode, cell editing), the actions that change data (Edit, Save, Undo, and bulk fixes such as removing a flag) sit at the left of the toolbar, right above the first columns, in a fixed order with Edit first. When users must refresh as part of editing (not everything updates by itself), Refresh may come first in this group, as an exception to DG-21/CRD-26. The view tools (Refresh, Columns, Filters, Export, Search, ⋮) stay at the right (DG-15). On wide screens the user then does not travel to the far right edge for every change. An action that only shows in edit mode keeps its place when hidden (`visibility: hidden`), so Edit and Save never move. Short help text for edit mode goes after the actions and is cut with an ellipsis. The toolbar itself stays above the table. | Adopted |
 | DG-23 | **Active filters show a dot on the Filters button.** When one or more filters are set in the filter panel, the Filters icon in the toolbar carries a small blue dot: `<Badge color="primary" variant="dot">` around the icon, driven by `filterCount` from `FilterPanelTrigger` (`render={(props, state) => …}`), as in the MUI X toolbar. With no filter set the icon is neutral, with no dot. The dot shows that rows are hidden even when the filter panel is closed. Quick filter search (DG-16) and segmented quick filters (DG-18) do not count. Tooltip "Filters". GUI/UX team decision. | Adopted |
+| DG-24 | **Several filters at once is the standard.** Every DataGrid uses the built-in filter panel with multiple filters (MUI X Premium): "Add filter" and "Remove all" are always there, and the user chooses And/Or between the rows. Do not turn it off per table (`disableMultipleColumnsFiltering`) and do not build a one-filter panel of your own, so the panel is the same in every table. With server-side filtering the API must accept the whole filter model (several items and the And/Or operator). The Filters dot (DG-23) shows while at least one filter is set. GUI/UX team decision. | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -1212,9 +1213,9 @@ const segmentedSx = {
 
 // Right: toolbar inside the card (DG-15, DG-16, DG-17)
 import {
-  DataGrid, Toolbar, ToolbarButton, ColumnsPanelTrigger, FilterPanelTrigger, ExportCsv,
+  DataGridPremium as DataGrid, Toolbar, ToolbarButton, ColumnsPanelTrigger, FilterPanelTrigger, ExportCsv,
   QuickFilter, QuickFilterTrigger, QuickFilterControl, useGridApiContext,
-} from '@mui/x-data-grid';
+} from '@mui/x-data-grid-premium';
 
 function GridToolbar({ view, onView, onAdd, onRefresh }) {
   const apiRef = useGridApiContext();
@@ -1379,6 +1380,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 - [ ] Table edited in place: Edit, Save, Undo at the left; view tools at the right; nothing moves when edit mode turns on (DG-22)
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
 - [ ] With a filter set, the Filters icon shows a blue dot; with none, no dot (DG-23)
+- [ ] Filter panel allows several filters (Add filter, Remove all, And/Or), not turned off per table (DG-24)
 - [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
 - [ ] Each variant loads once with skeleton rows, is kept when switching, and Refresh reloads it (DG-19)
 - [ ] No search field, primary button or redundant title above the table
