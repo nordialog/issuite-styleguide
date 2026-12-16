@@ -16,12 +16,14 @@ Use when the main content is a list of things the user searches and opens (users
 │ Cases | Tasks                                                         │
 │ ───────────────────────────────────────────────────────────────────── │
 │ ┌───────────────────────────────────────────────────────────────────┐ │
-│ │ [My cases 15|Metering 11|All]   + New case  ▥  ≡  ⇅  ⤓  🔍  ⋮     │ │
+│ │ [My cases 15|Metering 11|All]   + New case  ▥  ▽  ⤓  🔍  ⋮        │ │
 │ │ Case ──── Title ─────────── Status ──── Priority ──── Team        │ │
 │ │ …                                                                 │ │
 │ │                                                             footer│ │
 │ └───────────────────────────────────────────────────────────────────┘ │
 └───────────────────────────────────────────────────────────────────────┘
 ```
+
+Toolbar icons: ▥ Columns, ▽ Filters, ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
 
 Check: everything for the table is in its toolbar; nothing above the table but breadcrumbs and tabs; no custom filter fields.

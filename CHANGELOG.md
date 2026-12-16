@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.69 · 2026-12-16
+
+- List page (PAT-1) and search page (PAT-7) sketches: removed the extra toolbar icons that read as Density and sort, and added a legend for the icons. Matches DG-01 (no density button, all tables compact) and DG-15.
+
 ## 1.68 · 2026-12-15
 
 - Card and DataGrid: exception to CRD-26 / DG-21 (GUI/UX team decision). In a table edited in place where users refresh as part of editing, Refresh may be the first edit action in the toolbar (DG-22), icon only with the time in its tooltip; the footer then has no refresh or time.

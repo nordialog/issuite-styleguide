@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.68 · 2026-12-15 · content 7a1e80c66443
+Version: 1.69 · 2026-12-16 · content 2b830291e922
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -2158,13 +2158,15 @@ Use when the main content is a list of things the user searches and opens (users
 │ Cases | Tasks                                                         │
 │ ───────────────────────────────────────────────────────────────────── │
 │ ┌───────────────────────────────────────────────────────────────────┐ │
-│ │ [My cases 15|Metering 11|All]   + New case  ▥  ≡  ⇅  ⤓  🔍  ⋮     │ │
+│ │ [My cases 15|Metering 11|All]   + New case  ▥  ▽  ⤓  🔍  ⋮        │ │
 │ │ Case ──── Title ─────────── Status ──── Priority ──── Team        │ │
 │ │ …                                                                 │ │
 │ │                                                             footer│ │
 │ └───────────────────────────────────────────────────────────────────┘ │
 └───────────────────────────────────────────────────────────────────────┘
 ```
+
+Toolbar icons: ▥ Columns, ▽ Filters, ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
 
 Check: everything for the table is in its toolbar; nothing above the table but breadcrumbs and tabs; no custom filter fields.
 
@@ -2320,12 +2322,14 @@ Use when nothing can be shown before the user has given criteria, because the so
 │ │ (City: Bergen ×) (Status: Active ×) [Add filter]                │ │
 │ └─────────────────────────────────────────────────────────────────┘ │
 │ ┌─────────────────────────────────────────────────────────────────┐ │
-│ │ Search results                         ↻  ▥  ≡  ⇅  ⤓  🔍  ⋮      │ │
+│ │ Search results                         ↻  ▥  ▽  ⤓  🔍  ⋮         │ │
 │ │ Customer ID ── Name ──────── Address ───── City ── Status       │ │
 │ │ …                                                     9 results │ │
 │ └─────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────┘
 ```
+
+Toolbar icons: ↻ Refresh, ▥ Columns, ▽ Filters, ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
 
 ```jsx
 // Right
