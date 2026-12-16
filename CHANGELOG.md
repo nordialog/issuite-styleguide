@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.71 · 2026-12-16
+
+- DataGrid: new DG-24 (Adopted, GUI/UX team decision). Several filters at once is the standard in every table: the built-in filter panel with "Add filter", "Remove all" and And/Or, never turned off per table. The data-grid file now names `DataGridPremium` (`@mui/x-data-grid-premium`), the licence used in production, instead of the MIT grid.
+
 ## 1.70 · 2026-12-16
 
 - DataGrid: new DG-23 (Adopted, GUI/UX team decision). With one or more filters set, the Filters toolbar icon shows a blue dot (`Badge color="primary" variant="dot"` from `FilterPanelTrigger` state); no dot without filters. Toolbar example and list/search page legends updated.
