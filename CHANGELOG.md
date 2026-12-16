@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.70 · 2026-12-16
+
+- DataGrid: new DG-23 (Adopted, GUI/UX team decision). With one or more filters set, the Filters toolbar icon shows a blue dot (`Badge color="primary" variant="dot"` from `FilterPanelTrigger` state); no dot without filters. Toolbar example and list/search page legends updated.
+
 ## 1.69 · 2026-12-16
 
 - List page (PAT-1) and search page (PAT-7) sketches: removed the extra toolbar icons that read as Density and sort, and added a legend for the icons. Matches DG-01 (no density button, all tables compact) and DG-15.

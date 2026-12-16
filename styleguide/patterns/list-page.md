@@ -24,6 +24,6 @@ Use when the main content is a list of things the user searches and opens (users
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
-Toolbar icons: ▥ Columns, ▽ Filters, ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
+Toolbar icons: ▥ Columns, ▽ Filters (blue dot when a filter is set, DG-23), ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
 
 Check: everything for the table is in its toolbar; nothing above the table but breadcrumbs and tabs; no custom filter fields.
