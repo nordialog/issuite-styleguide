@@ -31,12 +31,14 @@ Use when nothing can be shown before the user has given criteria, because the so
 │ │ (City: Bergen ×) (Status: Active ×) [Add filter]                │ │
 │ └─────────────────────────────────────────────────────────────────┘ │
 │ ┌─────────────────────────────────────────────────────────────────┐ │
-│ │ Search results                         ↻  ▥  ≡  ⇅  ⤓  🔍  ⋮      │ │
+│ │ Search results                         ↻  ▥  ▽  ⤓  🔍  ⋮         │ │
 │ │ Customer ID ── Name ──────── Address ───── City ── Status       │ │
 │ │ …                                                     9 results │ │
 │ └─────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────┘
 ```
+
+Toolbar icons: ↻ Refresh, ▥ Columns, ▽ Filters, ⤓ Export, 🔍 Search, ⋮ more actions. No Density or sort button (DG-01).
 
 ```jsx
 // Right
