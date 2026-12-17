@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.72 · 2026-12-17
+
+- New component file keyboard-shortcuts.md (Adopted, GUI/UX team decision): Shift+F toggles fullscreen and Shift+M toggles the map wherever they exist (KEY-01, KEY-02), never while typing in a field or with Ctrl/Cmd/Alt (KEY-03), the shortcut in the control's tooltip (KEY-04), a one-time map tip (KEY-05), an exit hint "Press Shift+F to exit fullscreen" (KEY-06; Esc still works but is not mentioned), and only on the page that shows the function (KEY-07).
+
 ## 1.71 · 2026-12-16
 
 - DataGrid: new DG-24 (Adopted, GUI/UX team decision). Several filters at once is the standard in every table: the built-in filter panel with "Add filter", "Remove all" and And/Or, never turned off per table. The data-grid file now names `DataGridPremium` (`@mui/x-data-grid-premium`), the licence used in production, instead of the MIT grid.

@@ -35,6 +35,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/accordion.md`](components/accordion.md) | Accordion: when to use, theme defaults, summary text |
 | | [`components/tabs.md`](components/tabs.md) | Tabs: divider line, when to use, horizontal or vertical, URL |
 | | [`components/splitter.md`](components/splitter.md) | Resizable panels: handle look, keyboard, accessibility |
+| | [`components/keyboard-shortcuts.md`](components/keyboard-shortcuts.md) | Global shortcuts: Shift+F fullscreen, Shift+M map |
 | | [`components/breadcrumbs.md`](components/breadcrumbs.md) | Breadcrumbs and menu depth |
 | | [`components/top-menu.md`](components/top-menu.md) | Icons on the right of the top menu |
 | | [`components/states.md`](components/states.md) | Empty, loading, error, no access |
