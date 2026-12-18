@@ -52,4 +52,4 @@ Principle: the menu collects rare and secondary actions. What the user does ofte
 - [ ] No main action in the menu
 - [ ] Destructive items last, after a `Divider`
 - [ ] No icons, no submenus
-- [ ] No own `elevation`, shadow or border on the menu: the theme gives it elevation 8 and a border (CLR-08)
+- [ ] No own `elevation`, shadow or border on the menu: the theme gives it elevation 8 (CLR-08)

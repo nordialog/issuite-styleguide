@@ -6,7 +6,7 @@ Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main
 
 ## 1.73 · 2026-12-18
 
-- Colour: new CLR-08 (Adopted, GUI/UX team decision). Floating surfaces (Menu, Select and Autocomplete lists, date picker, Popover) get MUI elevation 8 and a 1px divider border, set in the theme (`MuiPopover`, `MuiAutocomplete`, `MuiPickersPopper`). The weak production shadow (`0 1px 4px` 8 %) made white menus disappear on a white page. Token `shape.popoverShadow` replaced by `shape.floating`. Menus checklist names it.
+- Colour: new CLR-08 (Adopted, GUI/UX team decision). Floating surfaces (Menu, Select and Autocomplete lists, date picker, Popover) get MUI elevation 8 (the MUI default, no border), set in the theme (`MuiPopover`, `MuiAutocomplete`, `MuiPickersPopper`). The weak production shadow (`0 1px 4px` 8 %) made white menus disappear on a white page. Token `shape.popoverShadow` replaced by `shape.floating`. Menus checklist names it.
 
 ## 1.72 · 2026-12-17
 

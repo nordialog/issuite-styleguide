@@ -115,9 +115,9 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 		'&:focus-visible': { outline: `2px solid ${t.palette[c].dark}`, outlineOffset: 2 },
 	});
 
-	// Floating surfaces (menu, Select, Autocomplete, date picker, popover): MUI elevation 8 and a thin border,
+	// Floating surfaces (menu, Select, Autocomplete, date picker, popover): MUI elevation 8 (the MUI default),
 	// so they stand apart from the page (CLR-08).
-	const floating = { boxShadow: t.shadows[8], border: `1px solid ${t.palette.divider}` };
+	const floating = { boxShadow: t.shadows[8] };
 	t.components = {
 		// Chart series colours: the IS Suite palette, same in light and dark mode (CHT-01)
 		MuiChartsDataProvider: { defaultProps: { colors: chartPalette } },
