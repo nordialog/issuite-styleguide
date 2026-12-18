@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.75 · 2026-12-18
+
+- Buttons: new BTN-18 (Adopted, GUI/UX team decision). ⋮ and other icon buttons follow the size of the buttons next to them: next to small buttons (page header actions, DataGrid toolbar) `size="small"` with `fontSize="small"` icon, so the row has one height.
+
 ## 1.74 · 2026-12-18
 
 - Card: CRD-13 changed and now Adopted (GUI/UX team decision). Every card with a title has a divider between header and content, also when the content is fields or text, so all cards on a page look the same. SPN-05 and the settings overview (PAT-6) now point to the same rule.
