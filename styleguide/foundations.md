@@ -37,6 +37,7 @@ The look of a component is decided once, in the theme, never on the page that us
 | CLR-05 | Colour is never the only carrier of information. Status always has text or an icon as well. | Adopted (WCAG 1.4.1) |
 | CLR-06 | Everything must work in light and dark mode. Use theme paths, not fixed colours, and dark mode follows automatically. | Adopted |
 | CLR-07 | Cards have a border (`border: 1, borderColor: 'divider'`), not a shadow. In dark mode the card also gets a lighter surface (`background.card`) and shadow `z1` (CRD-17). | Adopted |
+| CLR-08 | Floating surfaces (`Menu`, `Select` list, `Autocomplete` list, date picker, `Popover`) have MUI elevation 8, the MUI default shadow, with no border, so they stand apart from the page. The theme does this (`MuiPopover`, `MuiAutocomplete`, `MuiPickersPopper`); never `elevation`, `PaperProps` or `slotProps.paper` with your own shadow on a page. Replaces the weak production shadow (`0 1px 4px` 8 %). | Adopted |
 
 ```jsx
 // Right
@@ -46,6 +47,7 @@ The look of a component is decided once, in the theme, never on the page that us
 // Wrong
 <Typography sx={{ color: '#777', fontSize: 12 }}>Last changed 24.11.2026</Typography>
 <Paper elevation={3}>…</Paper>
+<Menu slotProps={{ paper: { elevation: 1 } }}>…</Menu>   // weakens the floating surface (CLR-08)
 ```
 
 ## Spacing
