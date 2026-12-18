@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.72 · 2026-12-17 · content ed6e5188925e
+Version: 1.73 · 2026-12-18 · content 8e87d707e0fc
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1131,7 +1131,7 @@ Also called an activity bar. It is built from standard MUI parts: vertical `Tabs
 | SPN-02 | Icon bar: `<Tabs orientation="vertical">` at the left inside the panel card, one `<Tab icon={...} aria-label="...">` per panel, no text. Every icon has a `Tooltip` with the panel name, `placement="right"`. Width 56px, each tab 48px high. The selected tab uses the standard tab colour and indicator. | Adopted |
 | SPN-03 | Clicking an icon opens its panel. Clicking the active icon closes the panel; then only the icon bar is left and the work area takes the width. One panel at a time. | Adopted |
 | SPN-04 | The panel opens with `<Collapse orientation="horizontal">`, width `20rem`. It has the same height as the work area next to it (DG-03) and scrolls on its own. | Adopted |
-| SPN-05 | A panel behind the icon bar that shows information has a header: title `variant="h4"` (TYP-06, with status icons after it when relevant), a `Divider`, then the content with `p: 2`. The divider is always there, whatever the content. A search panel has no header; its fields start at the top. Applies only to panels behind the icon bar; a card on the page follows CRD-13. | Adopted |
+| SPN-05 | A panel behind the icon bar that shows information has a header: title `variant="h4"` (TYP-06, with status icons after it when relevant), a `Divider`, then the content with `p: 2`. The divider is always there, whatever the content. A search panel has no header; its fields start at the top. Cards on the page have the same divider (CRD-13). | Adopted |
 | SPN-06 | The first panel (usually the search parameters) is open when the page loads. | Adopted |
 | SPN-07 | At most five icons. Use well-known icons (`Search`, `OutlinedFlag`) or one capital letter for a domain object ("M" for metering point) when no icon fits. | Proposed |
 
@@ -1416,7 +1416,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 | CRD-17 | Dark mode: the card is a lighter surface than the page. `background.card` (#1e1e1e, MUI elevation 1) on the page's `background.default` (#121212), plus shadow `z1`. MainCard does this itself in dark mode; `cardSx` does the same. A DataGrid in the card is transparent (DG-06) so it shows the card surface. Never `background.paper` as card colour: in dark mode it equals the page. | Adopted (production) |
 | CRD-11 | Title at the top left with `variant="h4"` (16px / 500) and the right `component` for the level. | Proposed for production* |
 | CRD-12 | Inner padding `p: 2` (16px) in header and content. | Proposed* |
-| CRD-13 | Divider between header and content only when the content is a table or list that runs edge to edge. Otherwise none. Applies to cards on the page, not to panels behind a side panel icon bar: those always have the divider (SPN-05). | Proposed |
+| CRD-13 | A card with a title always has a `Divider` between header and content, whatever the content (fields, text, table or list), so all cards on a page look the same. The content then starts with `p: 2` below the line, or runs edge to edge when it is a table or list (CRD-16). Same as panels behind a side panel icon bar (SPN-05). | Adopted |
 | CRD-18 | The header keeps the same height whether or not it has an action or status chip on the right, so the content does not move when one appears. | Proposed |
 | CRD-14 | Cards in the same row have equal height (`height: '100%'` in the grid cell). | Proposed |
 | CRD-15 | Spacing between cards `gap: 2` (16px) (SPC-04). | Adopted |
@@ -1478,7 +1478,7 @@ In production the component is `MainCard` (`components/MainCard.tsx`, built on M
 - [ ] Border, no shadow in light mode, no card in card
 - [ ] Dark mode: card surface `background.card`, visibly lighter than the page (CRD-17)
 - [ ] Title `h4`, actions on the right of the header, at most one visible
-- [ ] Divider under the header only when a table or list runs edge to edge (CRD-13); header height does not change with or without an action or chip (CRD-18)
+- [ ] Divider under the header in every card with a title (CRD-13); header height does not change with or without an action or chip (CRD-18)
 - [ ] Variants of the card's content switch with the DG-18 segmented control, not tabs (CRD-24)
 - [ ] Open in new tab only where the content has its own page, as a quiet icon button without border (CRD-25)
 - [ ] Last updated and refresh as icon button plus "Updated DD.MM.YYYY HH:mm" at the left of the footer (CRD-26)
@@ -2324,7 +2324,7 @@ Use on configuration pages where several changes are saved together.
 
 Use for the Admin page that leads to all settings pages. Replaces a menu or dropdown that keeps growing.
 
-1. One card per domain (Case management, Metering point, Users and access, Pricing and billing, System …). Card title `h4` (CRD-11), with a divider between the title and the list (CRD-13: the list of links counts as a list).
+1. One card per domain (Case management, Metering point, Users and access, Pricing and billing, System …). Card title `h4` (CRD-11), with a divider between the title and the list (CRD-13).
 2. In the card: a list of links to the domain's settings pages. Each link has one line of description below it in `bodySmall`/`text.secondary`.
 3. The link is the setting's name (`Link`, `underline="hover"`). The whole card is not clickable (CRD-23).
 4. Cards in a grid that fills the width (`repeat(auto-fill, minmax(18rem, 1fr))`), `gap: 2` (CRD-15). Cards in the same row have equal height (CRD-14).

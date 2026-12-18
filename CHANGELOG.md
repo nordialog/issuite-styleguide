@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.73 · 2026-12-18
+
+- Card: CRD-13 changed and now Adopted (GUI/UX team decision). Every card with a title has a divider between header and content, also when the content is fields or text, so all cards on a page look the same. SPN-05 and the settings overview (PAT-6) now point to the same rule.
+
 ## 1.72 · 2026-12-17
 
 - New component file keyboard-shortcuts.md (Adopted, GUI/UX team decision): Shift+F toggles fullscreen and Shift+M toggles the map wherever they exist (KEY-01, KEY-02), never while typing in a field or with Ctrl/Cmd/Alt (KEY-03), the shortcut in the control's tooltip (KEY-04), a one-time map tip (KEY-05), an exit hint "Press Shift+F to exit fullscreen" (KEY-06; Esc still works but is not mentioned), and only on the page that shows the function (KEY-07).

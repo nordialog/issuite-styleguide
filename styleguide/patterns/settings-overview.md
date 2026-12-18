@@ -2,7 +2,7 @@
 
 Use for the Admin page that leads to all settings pages. Replaces a menu or dropdown that keeps growing.
 
-1. One card per domain (Case management, Metering point, Users and access, Pricing and billing, System …). Card title `h4` (CRD-11), with a divider between the title and the list (CRD-13: the list of links counts as a list).
+1. One card per domain (Case management, Metering point, Users and access, Pricing and billing, System …). Card title `h4` (CRD-11), with a divider between the title and the list (CRD-13).
 2. In the card: a list of links to the domain's settings pages. Each link has one line of description below it in `bodySmall`/`text.secondary`.
 3. The link is the setting's name (`Link`, `underline="hover"`). The whole card is not clickable (CRD-23).
 4. Cards in a grid that fills the width (`repeat(auto-fill, minmax(18rem, 1fr))`), `gap: 2` (CRD-15). Cards in the same row have equal height (CRD-14).
