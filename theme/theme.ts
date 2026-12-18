@@ -115,6 +115,9 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 		'&:focus-visible': { outline: `2px solid ${t.palette[c].dark}`, outlineOffset: 2 },
 	});
 
+	// Floating surfaces (menu, Select, Autocomplete, date picker, popover): MUI elevation 8 and a thin border,
+	// so they stand apart from the page (CLR-08).
+	const floating = { boxShadow: t.shadows[8], border: `1px solid ${t.palette.divider}` };
 	t.components = {
 		// Chart series colours: the IS Suite palette, same in light and dark mode (CHT-01)
 		MuiChartsDataProvider: { defaultProps: { colors: chartPalette } },
@@ -176,7 +179,7 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 		MuiTooltip: { styleOverrides: { tooltip: { color: t.palette.background.paper } } },
 		MuiListItemButton: { styleOverrides: { root: { '&.Mui-selected': { color: t.palette.primary.main, '& .MuiListItemIcon-root': { color: t.palette.primary.main } } } } },
 		MuiMenuItem: { styleOverrides: { root: { fontSize: t.typography.body2.fontSize, '& .MuiListItemText-primary': { fontSize: 'inherit' } } } },
-		MuiPopover: { styleOverrides: { paper: { boxShadow: z1 } } },
+		MuiPopover: { styleOverrides: { paper: floating } },
 		MuiLink: { defaultProps: { underline: 'hover' } },
 		MuiInputBase: { styleOverrides: { root: { fontSize: t.typography.body2.fontSize } } },
 		MuiOutlinedInput: {
@@ -195,6 +198,7 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 		},
 		// Date fields (MUI X pickers, DTP-*): same border and height as other fields, quiet outlined icon,
 		// DD.MM.YYYY and DD.MM.YYYY HH:mm without seconds.
+		MuiPickersPopper: { styleOverrides: { paper: floating } },
 		MuiPickersInputBase: { styleOverrides: { root: { fontSize: t.typography.body2.fontSize } } },
 		MuiPickersOutlinedInput: {
 			styleOverrides: {
@@ -227,6 +231,7 @@ export function makeTheme(mode: Mode = 'light'): Theme {
 			styleOverrides: {
 				root: { '& .MuiOutlinedInput-root': { padding: '3px 9px' }, '& .MuiButtonBase-root': { color: t.palette.text.primary } },
 				option: { fontSize: t.typography.body2.fontSize },
+				paper: floating,
 				popupIndicator: { width: 'auto', height: 'auto' },
 				clearIndicator: { width: 'auto', height: 'auto' },
 			},

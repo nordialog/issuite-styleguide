@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.73 · 2026-12-18
+
+- Colour: new CLR-08 (Adopted, GUI/UX team decision). Floating surfaces (Menu, Select and Autocomplete lists, date picker, Popover) get MUI elevation 8 and a 1px divider border, set in the theme (`MuiPopover`, `MuiAutocomplete`, `MuiPickersPopper`). The weak production shadow (`0 1px 4px` 8 %) made white menus disappear on a white page. Token `shape.popoverShadow` replaced by `shape.floating`. Menus checklist names it.
+
 ## 1.72 · 2026-12-17
 
 - New component file keyboard-shortcuts.md (Adopted, GUI/UX team decision): Shift+F toggles fullscreen and Shift+M toggles the map wherever they exist (KEY-01, KEY-02), never while typing in a field or with Ctrl/Cmd/Alt (KEY-03), the shortcut in the control's tooltip (KEY-04), a one-time map tip (KEY-05), an exit hint "Press Shift+F to exit fullscreen" (KEY-06; Esc still works but is not mentioned), and only on the page that shows the function (KEY-07).
