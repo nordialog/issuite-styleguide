@@ -30,6 +30,7 @@ Applies to `DataGridPremium` from `@mui/x-data-grid-premium`: IS Suite has an MU
 | DG-22 | **Edit actions at the left, view tools at the right.** In a table whose values are edited in place (edit mode, cell editing), the actions that change data (Edit, Save, Undo, and bulk fixes such as removing a flag) sit at the left of the toolbar, right above the first columns, in a fixed order with Edit first. When users must refresh as part of editing (not everything updates by itself), Refresh may come first in this group, as an exception to DG-21/CRD-26. The view tools (Refresh, Columns, Filters, Export, Search, ⋮) stay at the right (DG-15). On wide screens the user then does not travel to the far right edge for every change. An action that only shows in edit mode keeps its place when hidden (`visibility: hidden`), so Edit and Save never move. Short help text for edit mode goes after the actions and is cut with an ellipsis. The toolbar itself stays above the table. | Adopted |
 | DG-23 | **Active filters show a dot on the Filters button.** When one or more filters are set in the filter panel, the Filters icon in the toolbar carries a small blue dot: `<Badge color="primary" variant="dot">` around the icon, driven by `filterCount` from `FilterPanelTrigger` (`render={(props, state) => …}`), as in the MUI X toolbar. With no filter set the icon is neutral, with no dot. The dot shows that rows are hidden even when the filter panel is closed. Quick filter search (DG-16) and segmented quick filters (DG-18) do not count. Tooltip "Filters". GUI/UX team decision. | Adopted |
 | DG-24 | **Several filters at once is the standard.** Every DataGrid uses the built-in filter panel with multiple filters (MUI X Premium): "Add filter" and "Remove all" are always there, and the user chooses And/Or between the rows. Do not turn it off per table (`disableMultipleColumnsFiltering`) and do not build a one-filter panel of your own, so the panel is the same in every table. With server-side filtering the API must accept the whole filter model (several items and the And/Or operator). The Filters dot (DG-23) shows while at least one filter is set. GUI/UX team decision. | Adopted |
+| DG-25 | **Export is an icon button with a small menu.** The Export icon (`FileDownload`, tooltip "Export") sits in its place in the toolbar between Filters and Search (DG-15) and opens a menu with **Download as CSV** and **Download as Excel** (`ExportCsv`, `ExportExcel` from MUI X Premium, each as a `MenuItem`). It exports the rows as filtered and sorted. Export is never in ⋮ and never a text button. Other output that is not the table itself (account statement, report, letter) stays in ⋮. As in production (Case Management). GUI/UX team decision. | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -41,13 +42,14 @@ const segmentedSx = {
 
 // Right: toolbar inside the card (DG-15, DG-16, DG-17)
 import {
-  DataGridPremium as DataGrid, Toolbar, ToolbarButton, ColumnsPanelTrigger, FilterPanelTrigger, ExportCsv,
+  DataGridPremium as DataGrid, Toolbar, ToolbarButton, ColumnsPanelTrigger, FilterPanelTrigger, ExportCsv, ExportExcel,
   QuickFilter, QuickFilterTrigger, QuickFilterControl, useGridApiContext,
 } from '@mui/x-data-grid-premium';
 
 function GridToolbar({ view, onView, onAdd, onRefresh }) {
   const apiRef = useGridApiContext();
   const [moreEl, setMoreEl] = useState(null); // ⋮ with Save layout / Reset layout (DG-17)
+  const [exportEl, setExportEl] = useState(null); // Export menu: CSV / Excel (DG-25)
   // Saved per user; columns, order and widths come from apiRef.current.exportState()
   const saveLayout = () => { saveUserLayout(apiRef.current.exportState().columns); setMoreEl(null); };
   const resetLayout = () => { clearUserLayout(); apiRef.current.restoreState(defaultState); setMoreEl(null); };
@@ -69,7 +71,12 @@ function GridToolbar({ view, onView, onAdd, onRefresh }) {
           </ToolbarButton>
         )} />
       </Tooltip>
-      <Tooltip title="Export"><ExportCsv render={<ToolbarButton />}><FileDownload fontSize="small" /></ExportCsv></Tooltip>
+      {/* Export: icon button with CSV / Excel (DG-25) */}
+      <Tooltip title="Export"><ToolbarButton aria-label="Export" onClick={(e) => setExportEl(e.currentTarget)}><FileDownload fontSize="small" /></ToolbarButton></Tooltip>
+      <Menu anchorEl={exportEl} open={!!exportEl} onClose={() => setExportEl(null)}>
+        <ExportCsv render={<MenuItem />} onClick={() => setExportEl(null)}>Download as CSV</ExportCsv>
+        <ExportExcel render={<MenuItem />} onClick={() => setExportEl(null)}>Download as Excel</ExportExcel>
+      </Menu>
       <QuickFilter>
         <QuickFilterTrigger render={<ToolbarButton aria-label="Search" />}><Search fontSize="small" /></QuickFilterTrigger>
         <QuickFilterControl placeholder="Search" />
@@ -209,6 +216,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
 - [ ] With a filter set, the Filters icon shows a blue dot; with none, no dot (DG-23)
 - [ ] Filter panel allows several filters (Add filter, Remove all, And/Or), not turned off per table (DG-24)
+- [ ] Export is the Export icon in the toolbar with Download as CSV / Download as Excel, not an item in ⋮ (DG-25)
 - [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
 - [ ] Each variant loads once with skeleton rows, is kept when switching, and Refresh reloads it (DG-19)
 - [ ] No search field, primary button or redundant title above the table

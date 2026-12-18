@@ -27,6 +27,7 @@ Principle: one clear main action per area, everything else quieter. The button l
 | BTN-15 | Size: default (`medium`) in dialogs, drawers and forms. `size="small"` in toolbars, table cells and dense panels. Never `large`. | Proposed |
 | BTN-16 | An icon in the button text (`startIcon`) only to make an action stand out: an action that is easy to miss and matters on the page (for example Customize on a dashboard), and the action buttons in a DataGrid toolbar (DG-15: `Add`, +, or a link to a related page). Use it sparingly: most buttons have text only, and the same action always has the same icon. | Adopted |
 | BTN-17 | Sentence case: "Add user", not "ADD USER" or "Add User". | Adopted |
+| BTN-18 | **⋮ and other icon buttons follow the size of the buttons next to them.** Next to small buttons (page header actions such as Send, a DataGrid toolbar, BTN-15): `<IconButton size="small">` with the icon in `fontSize="small"`, so the row has one height. Default size only where the neighbours are default size or the button stands alone. | Adopted |
 
 ```jsx
 // Right: right-aligned (dialog/drawer)
