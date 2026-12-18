@@ -4,9 +4,14 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
-## 1.73 · 2026-12-18
+## 1.74 · 2026-12-18
 
 - Card: CRD-13 changed and now Adopted (GUI/UX team decision). Every card with a title has a divider between header and content, also when the content is fields or text, so all cards on a page look the same. SPN-05 and the settings overview (PAT-6) now point to the same rule.
+- DataGrid: new DG-25 (Adopted, GUI/UX team decision). Export is always the Export icon button in the toolbar (between Filters and Search, DG-15), which opens a small menu "Download as CSV" / "Download as Excel" (`ExportCsv`, `ExportExcel`). Never in ⋮, never as a text button. Other output such as account statements or reports stays in ⋮.
+
+## 1.73 · 2026-12-18
+
+- Colour: new CLR-08 (Adopted, GUI/UX team decision). Floating surfaces (Menu, Select and Autocomplete lists, date picker, Popover) get MUI elevation 8 (the MUI default, no border), set in the theme (`MuiPopover`, `MuiAutocomplete`, `MuiPickersPopper`). The weak production shadow (`0 1px 4px` 8 %) made white menus disappear on a white page. Token `shape.popoverShadow` replaced by `shape.floating`. Menus checklist names it.
 
 ## 1.72 · 2026-12-17
 
