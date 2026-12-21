@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.79 · 2026-12-21
+
+- Data grid: new DG-31 (Adopted, GUI/UX team decision). Title or result text at the left of the toolbar lines up with the first column's text (`pl: 0.5`).
+
 ## 1.78 · 2026-12-21
 
 - Data grid: new DG-27 (sort only where meaningful, default sort per table, sorting covers all data when paginated), DG-28 (column menu limited to what the table supports), DG-29 (no results overlay with Clear search / Reset filters), DG-30 (selected rows and count visible). All Adopted, from the GUI/UX team's data grid guidelines.
