@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.77 · 2026-12-21
+
+- Data grid: new DG-26 (Adopted, GUI/UX team decision). The column that opens or identifies the row has `hideable: false`, so the user cannot hide it.
+
 ## 1.76 · 2026-12-21
 
 - Data grid: DG-17 extended (Adopted, GUI/UX team decision). Tables with a saved layout let the user move columns by drag and drop, so they choose the order they save. Needs DataGridPro/Premium.

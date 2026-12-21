@@ -31,6 +31,7 @@ Applies to `DataGridPremium` from `@mui/x-data-grid-premium`: IS Suite has an MU
 | DG-23 | **Active filters show a dot on the Filters button.** When one or more filters are set in the filter panel, the Filters icon in the toolbar carries a small blue dot: `<Badge color="primary" variant="dot">` around the icon, driven by `filterCount` from `FilterPanelTrigger` (`render={(props, state) => …}`), as in the MUI X toolbar. With no filter set the icon is neutral, with no dot. The dot shows that rows are hidden even when the filter panel is closed. Quick filter search (DG-16) and segmented quick filters (DG-18) do not count. Tooltip "Filters". GUI/UX team decision. | Adopted |
 | DG-24 | **Several filters at once is the standard.** Every DataGrid uses the built-in filter panel with multiple filters (MUI X Premium): "Add filter" and "Remove all" are always there, and the user chooses And/Or between the rows. Do not turn it off per table (`disableMultipleColumnsFiltering`) and do not build a one-filter panel of your own, so the panel is the same in every table. With server-side filtering the API must accept the whole filter model (several items and the And/Or operator). The Filters dot (DG-23) shows while at least one filter is set. GUI/UX team decision. | Adopted |
 | DG-25 | **Export is an icon button with a small menu.** The Export icon (`FileDownload`, tooltip "Export") sits in its place in the toolbar between Filters and Search (DG-15) and opens a menu with **Download as CSV** and **Download as Excel** (`ExportCsv`, `ExportExcel` from MUI X Premium, each as a `MenuItem`). It exports the rows as filtered and sorted. Export is never in ⋮ and never a text button. Other output that is not the table itself (account statement, report, letter) stays in ⋮. As in production (Case Management). GUI/UX team decision. | Adopted |
+| DG-26 | **Essential columns cannot be hidden.** The column that opens the row (the link to the case, customer or item) and the column that identifies the row have `hideable: false`, so the Columns panel cannot remove them and the user cannot lock themselves out. They can still be moved and resized (DG-17). GUI/UX team decision. | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -95,7 +96,7 @@ function GridToolbar({ view, onView, onAdd, onRefresh }) {
     <DataGrid
       rows={rows}
       columns={[
-        { field: 'id', headerName: 'Case', width: 110 },
+        { field: 'id', headerName: 'Case', width: 110, hideable: false }, // opens the case: cannot be hidden (DG-26)
         { field: 'title', headerName: 'Title', width: 280 },
         { field: 'team', headerName: 'Team', width: 160, renderCell: ({ value }) => value || <Dash /> },
       ]}
@@ -215,6 +216,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 - [ ] Table edited in place: Edit, Save, Undo at the left; view tools at the right; nothing moves when edit mode turns on (DG-22)
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
 - [ ] Tables with a saved layout let the user move columns by drag and drop (DG-17)
+- [ ] The column that opens or identifies the row has `hideable: false` (DG-26)
 - [ ] With a filter set, the Filters icon shows a blue dot; with none, no dot (DG-23)
 - [ ] Filter panel allows several filters (Add filter, Remove all, And/Or), not turned off per table (DG-24)
 - [ ] Export is the Export icon in the toolbar with Download as CSV / Download as Excel, not an item in ⋮ (DG-25)
