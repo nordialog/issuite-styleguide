@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.76 · 2026-12-21
+
+- Data grid: DG-17 extended (Adopted, GUI/UX team decision). Tables with a saved layout let the user move columns by drag and drop, so they choose the order they save. Needs DataGridPro/Premium.
+
 ## 1.75 · 2026-12-18
 
 - Buttons: new BTN-18 (Adopted, GUI/UX team decision). ⋮ and other icon buttons follow the size of the buttons next to them: next to small buttons (page header actions, DataGrid toolbar) `size="small"` with `fontSize="small"` icon, so the row has one height.
