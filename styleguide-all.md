@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.79 · 2026-12-21 · content c8b88fce9be9
+Version: 1.80 · 2026-12-21 · content b75b30ad0d5c
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1215,6 +1215,7 @@ Applies to `DataGridPremium` from `@mui/x-data-grid-premium`: IS Suite has an MU
 | DG-29 | **No results offers the way back.** When a search or filter leaves no rows, the overlay says why and has one text button that undoes it: search: "No results for “term”." with **Clear search**; filters: "No results with the current filters." with **Reset filters**; both: "No results for “term” with the current filters." with **Clear search and filters**. Use `slots.noResultsOverlay`. A table that is empty without search or filter uses `noRowsLabel` (STA-01, STA-02). GUI/UX team guidelines. | Adopted |
 | DG-30 | **Selected rows and their count are always visible.** When rows can be selected (checkboxes for bulk actions, DG-11), selected rows keep the selected row style and the footer shows the count at the left: "3 selected" (the built-in footer does this; a custom footer adds it, never `hideFooterSelectedRowCount`). The bulk actions in the toolbar act on exactly that selection. GUI/UX team guidelines. | Adopted |
 | DG-31 | **Text in the toolbar lines up with the column text below.** A title or result text at the left of the toolbar ("Results for «term»") starts at the same x as the text in the first column. The toolbar has a smaller inner padding than the cells, so give the text `pl: 0.5` (toolbar padding + 0.5 = cell padding). Buttons and segmented quick filters (DG-18) keep their own frame and get no extra padding. GUI/UX team decision. | Adopted |
+| DG-32 | **Expand is always a chevron.** Every row that opens to show more below it uses the same icons: `ChevronRight` when closed, `ExpandMore` when open, `fontSize="small"`. This applies to tree data (child rows) and to the detail panel (`slots={{ detailPanelExpandIcon: ChevronRight, detailPanelCollapseIcon: ExpandMore }}`), so users never see MUI's plus and minus. To the user both mean the same: show more under this row. GUI/UX team decision. | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -1392,6 +1393,18 @@ const height = useFillHeight(ref);
 useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect().top), []);
 ```
 
+```jsx
+// Right: detail panel with the same chevron as tree data (DG-32)
+<DataGridPremium
+  getDetailPanelContent={({ row }) => <Detail row={row} />}
+  getDetailPanelHeight={() => 'auto'}
+  slots={{ detailPanelExpandIcon: ChevronRight, detailPanelCollapseIcon: ExpandMore }}
+/>
+
+// Wrong: MUI's default plus and minus next to tree data with chevrons
+<DataGridPremium getDetailPanelContent={({ row }) => <Detail row={row} />} />
+```
+
 ## Check before PR
 
 - [ ] `density="compact"`; small data: all rows and the count in the footer; large data: server-side pagination
@@ -1405,6 +1418,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 - [ ] No results from search/filters has a Clear search / Reset filters button (DG-29)
 - [ ] With selectable rows the selected count shows in the footer (DG-30)
 - [ ] Toolbar title or result text lines up with the first column's text (`pl: 0.5`, DG-31)
+- [ ] Rows that expand (tree data or detail panel) show a chevron, not plus/minus (DG-32)
 - [ ] With a filter set, the Filters icon shows a blue dot; with none, no dot (DG-23)
 - [ ] Filter panel allows several filters (Add filter, Remove all, And/Or), not turned off per table (DG-24)
 - [ ] Export is the Export icon in the toolbar with Download as CSV / Download as Excel, not an item in ⋮ (DG-25)
