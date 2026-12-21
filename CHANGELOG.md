@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.80 · 2026-12-21
+
+- Data grid: new DG-32 (Adopted, GUI/UX team decision). Rows that expand show a chevron (`ChevronRight` / `ExpandMore`) for both tree data and the detail panel, never MUI's plus and minus.
+
 ## 1.79 · 2026-12-21
 
 - Data grid: new DG-31 (Adopted, GUI/UX team decision). Title or result text at the left of the toolbar lines up with the first column's text (`pl: 0.5`).
