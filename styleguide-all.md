@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.77 · 2026-12-21 · content 6af738d0fcb1
+Version: 1.78 · 2026-12-21 · content 1d4b2d91cf5c
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1210,6 +1210,10 @@ Applies to `DataGridPremium` from `@mui/x-data-grid-premium`: IS Suite has an MU
 | DG-24 | **Several filters at once is the standard.** Every DataGrid uses the built-in filter panel with multiple filters (MUI X Premium): "Add filter" and "Remove all" are always there, and the user chooses And/Or between the rows. Do not turn it off per table (`disableMultipleColumnsFiltering`) and do not build a one-filter panel of your own, so the panel is the same in every table. With server-side filtering the API must accept the whole filter model (several items and the And/Or operator). The Filters dot (DG-23) shows while at least one filter is set. GUI/UX team decision. | Adopted |
 | DG-25 | **Export is an icon button with a small menu.** The Export icon (`FileDownload`, tooltip "Export") sits in its place in the toolbar between Filters and Search (DG-15) and opens a menu with **Download as CSV** and **Download as Excel** (`ExportCsv`, `ExportExcel` from MUI X Premium, each as a `MenuItem`). It exports the rows as filtered and sorted. Export is never in ⋮ and never a text button. Other output that is not the table itself (account statement, report, letter) stays in ⋮. As in production (Case Management). GUI/UX team decision. | Adopted |
 | DG-26 | **Essential columns cannot be hidden.** The column that opens the row (the link to the case, customer or item) and the column that identifies the row have `hideable: false`, so the Columns panel cannot remove them and the user cannot lock themselves out. They can still be moved and resized (DG-17). GUI/UX team decision. | Adopted |
+| DG-27 | **Sort only where it makes sense, with a default sort per table.** Columns where sorting means nothing (icons, actions, free-text notes) have `sortable: false`. Every table sets its default sort in `initialState.sorting` (e.g. newest first), so the first view has a clear order. With pagination the sort covers the whole data set, never just the current page: with server-side pagination, sort on the server too (`sortingMode="server"`). GUI/UX team guidelines. | Adopted |
+| DG-28 | **Keep the column menu to what the table supports.** Filter only where it makes sense (`filterable: false` elsewhere, like `sortable`, DG-27). Aggregation only on number columns (`aggregable: false` on the rest, or `disableAggregation` when the table has no totals). Row grouping only where the table explicitly supports it (otherwise `disableRowGrouping`); pivoting off (`disablePivoting`) unless supported. Column pinning only where it clearly helps, such as keeping the name visible in a wide table (otherwise `disableColumnPinning`). Hiding essential columns: DG-26. GUI/UX team guidelines. | Adopted |
+| DG-29 | **No results offers the way back.** When a search or filter leaves no rows, the overlay says why and has one text button that undoes it: search: "No results for “term”." with **Clear search**; filters: "No results with the current filters." with **Reset filters**; both: "No results for “term” with the current filters." with **Clear search and filters**. Use `slots.noResultsOverlay`. A table that is empty without search or filter uses `noRowsLabel` (STA-01, STA-02). GUI/UX team guidelines. | Adopted |
+| DG-30 | **Selected rows and their count are always visible.** When rows can be selected (checkboxes for bulk actions, DG-11), selected rows keep the selected row style and the footer shows the count at the left: "3 selected" (the built-in footer does this; a custom footer adds it, never `hideFooterSelectedRowCount`). The bulk actions in the toolbar act on exactly that selection. GUI/UX team guidelines. | Adopted |
 
 ```jsx
 // Segmented quick filter (DG-18)
@@ -1395,6 +1399,10 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 - [ ] Important tables: ⋮ has Save layout and Reset layout (DG-17)
 - [ ] Tables with a saved layout let the user move columns by drag and drop (DG-17)
 - [ ] The column that opens or identifies the row has `hideable: false` (DG-26)
+- [ ] Meaningless columns have `sortable: false`; the table has a default sort; paginated sorting covers all data (DG-27)
+- [ ] Column menu shows only what the table supports: filter, aggregation (numbers only), grouping, pivoting, pinning (DG-28)
+- [ ] No results from search/filters has a Clear search / Reset filters button (DG-29)
+- [ ] With selectable rows the selected count shows in the footer (DG-30)
 - [ ] With a filter set, the Filters icon shows a blue dot; with none, no dot (DG-23)
 - [ ] Filter panel allows several filters (Add filter, Remove all, And/Or), not turned off per table (DG-24)
 - [ ] Export is the Export icon in the toolbar with Download as CSV / Download as Excel, not an item in ⋮ (DG-25)
