@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.81 · 2026-12-21
+
+- New file `components/chip.md` with CHP-01–CHP-07 (Proposed): when to use a chip (status, removable value, count), small outlined status chips, one colour per meaning (success, primary, warning, error, default), chips only for deviating statuses, same status chip in header, search hits and recent lists, no own height.
+
 ## 1.80 · 2026-12-21
 
 - Data grid: new DG-32 (Adopted, GUI/UX team decision). Rows that expand show a chevron (`ChevronRight` / `ExpandMore`) for both tree data and the detail panel, never MUI's plus and minus.
