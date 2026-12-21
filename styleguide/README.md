@@ -33,6 +33,7 @@ An AI cannot follow "use buttons consistently". It can follow "Cancel is a `<But
 | | [`components/alert-snackbar.md`](components/alert-snackbar.md) | Alert or snackbar, variants and placement |
 | | [`components/menus.md`](components/menus.md) | ⋮ menus: content, order, destructive items |
 | | [`components/accordion.md`](components/accordion.md) | Accordion: when to use, theme defaults, summary text |
+| | [`components/chip.md`](components/chip.md) | Chips: status, removable values, counts; status colours |
 | | [`components/tabs.md`](components/tabs.md) | Tabs: divider line, when to use, horizontal or vertical, URL |
 | | [`components/splitter.md`](components/splitter.md) | Resizable panels: handle look, keyboard, accessibility |
 | | [`components/keyboard-shortcuts.md`](components/keyboard-shortcuts.md) | Global shortcuts: Shift+F fullscreen, Shift+M map |
@@ -94,6 +95,7 @@ Agents working in this repository itself: see [`AGENTS.md`](../AGENTS.md).
 | DTP | components/date-picker.md | CHT | components/charts.md |
 | SPN | components/side-panel.md | ACC | components/accordion.md |
 | CMT | components/comments.md | UPL | components/file-upload.md |
+| CHP | components/chip.md | | |
 | A11Y | requirements/accessibility.md | RES | requirements/responsiveness.md |
 
 ## How the guide grows
