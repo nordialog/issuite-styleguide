@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.83 · 2026-12-22
+
+- Breadcrumbs: new BRC-10 (Adopted, GUI/UX team decision). A page in beta or alpha has `(beta)` or `(alpha)` after its name in the breadcrumbs, as plain text.
+
 ## 1.82 · 2026-12-22
 
 - Selection controls: new SEL-12 (Adopted, GUI/UX team decision). A segmented button group keeps its natural width at the left and is never stretched to full width.

@@ -13,6 +13,7 @@ Principle: the user always sees where they are and can go one level up.
 | BRC-07 | Detail page: the last crumb is the object's name or ID ("GSRN 707057500012345678"). | Adopted |
 | BRC-08 | Menus have at most two levels. A submenu never opens another submenu. | Proposed (source: WIP draft) |
 | BRC-09 | The start page (Home, the dashboard) has no breadcrumbs. It is the top of the hierarchy, so a trail would only point to itself. The content starts where the breadcrumbs would have been. | Adopted |
+| BRC-10 | A page in beta or alpha has `(beta)` or `(alpha)` in lowercase after the page name in the breadcrumbs, as plain text in the crumb's own style, no chip or colour. On subpages it stays on the page that is in beta or alpha, not on the last crumb. The menu already groups these pages under Beta and Alpha, so the menu item has no suffix. | Adopted |
 
 ```jsx
 // Right
@@ -22,6 +23,12 @@ Principle: the user always sees where they are and can go one level up.
   <Link component={RouterLink} to="/admin/iam">Users and access</Link>
   <Typography color="text.secondary" aria-current="page">Anna Berg</Typography>
 </Breadcrumbs>
+
+// Right: page in beta (BRC-10)
+<Typography color="text.secondary" aria-current="page">Measurement (beta)</Typography>
+
+// Wrong: chip in the breadcrumbs
+<Typography color="text.secondary" aria-current="page">Measurement <Chip label="BETA" color="warning" /></Typography>
 
 // Wrong: last crumb is a link, custom colour, decorative icon
 <Breadcrumbs>
