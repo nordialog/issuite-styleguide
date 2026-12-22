@@ -6,7 +6,7 @@ Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main
 
 ## 1.83 · 2026-12-22
 
-- Breadcrumbs: new BRC-10 (Adopted, GUI/UX team decision). A page in beta or alpha has `(beta)` or `(alpha)` after its name in the breadcrumbs, as plain text.
+- Breadcrumbs: new BRC-10 (Adopted, GUI/UX team decision). Every page not approved for production is marked after its name in the breadcrumbs: `(alpha)` for internal access only, `(beta)` for customer access for testing. The mark is removed only when the page is approved.
 
 ## 1.82 · 2026-12-22
 
