@@ -15,6 +15,7 @@ Principle: pick the control from whether the user picks one or several, how many
 | SEL-09 | A framed group of checkboxes or radio buttons is a `fieldset` with the group name as `legend` in the frame (notch), like the label of an outlined field. Not a separate heading above the frame. Screen readers then read the group by its name. Use it when the group stands among outlined fields (From/To, selects). Without a frame, use a plain `FormLabel` heading (SEL-02). Not for a single checkbox, and not for a card with mixed content, which gets a card title (TYP-06). | – | Adopted |
 | SEL-10 | Several of 9–30 options: checkboxes with the most used options first and the rest behind a "Show more" text button. Options the user has selected stay visible when the list is collapsed. | `<Checkbox>` list + `<Button>` Show more / Show fewer | Adopted |
 | SEL-11 | No multi-select in a drop-down (`<TextField select>` with `multiple`). The user cannot see what is selected without opening it. Use SEL-03, SEL-10 or SEL-05 by the number of options. | – | Adopted |
+| SEL-12 | A segmented button group (`ToggleButtonGroup`) keeps its natural width and sits at the left, however wide its container is. It is never stretched to full width: a table that fills the width shows more content, a stretched button group shows nothing more and only makes the pointer travel longer. | No `fullWidth`; in a flex column `alignSelf: 'flex-start'` | Adopted |
 
 Size and text of radio buttons and checkboxes in forms: see FRM-13 in [form-fields.md](form-fields.md).
 
@@ -83,6 +84,19 @@ const shown = more ? ALL : ALL.filter((s) => COMMON.includes(s) || sensors.inclu
 </TextField>
 ```
 
+### Segmented button group (SEL-12)
+
+```jsx
+// Right: natural width, at the left
+<ToggleButtonGroup size="small" exclusive value={period} onChange={onPeriod} aria-label="Period" sx={{ ...segmentedSx, alignSelf: 'flex-start' }}>
+  <ToggleButton value="day">Yesterday</ToggleButton>
+  <ToggleButton value="week">Last week</ToggleButton>
+</ToggleButtonGroup>
+
+// Wrong: the buttons stretch with the card
+<ToggleButtonGroup size="small" exclusive fullWidth value={period} onChange={onPeriod} aria-label="Period" sx={segmentedSx}>…</ToggleButtonGroup>
+```
+
 ### Framed group with legend (SEL-09)
 
 ```jsx
@@ -110,3 +124,4 @@ const shown = more ? ALL : ALL.filter((s) => COMMON.includes(s) || sensors.inclu
 - [ ] No `<TextField select multiple>` (SEL-11)
 - [ ] Every `<Autocomplete multiple>` has a checkbox in front of each option (SEL-08)
 - [ ] A framed group of checkboxes or radio buttons has its name as `legend` in the frame, not as a heading above it (SEL-09)
+- [ ] Segmented button groups have their natural width at the left, no `fullWidth` (SEL-12)

@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.82 · 2026-12-22
+
+- Selection controls: new SEL-12 (Adopted, GUI/UX team decision). A segmented button group keeps its natural width at the left and is never stretched to full width.
+
 ## 1.81 · 2026-12-21
 
 - New file `components/chip.md` with CHP-01–CHP-07 (Proposed): when to use a chip (status, removable value, count), small outlined status chips, one colour per meaning (success, primary, warning, error, default), chips only for deviating statuses, same status chip in header, search hits and recent lists, no own height.
