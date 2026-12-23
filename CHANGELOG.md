@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.84 · 2026-12-23
+
+- Top menu: new TOP-11 (Adopted, GUI/UX team decision). Favorites: a star next to Notifications, filled when the current page is a favorite, opens the list where the page is added or removed. TOP-01 includes the star, and TOP-06 the "Use favorites" switch in Settings.
+
 ## 1.83 · 2026-12-22
 
 - Breadcrumbs: new BRC-10 (Adopted, GUI/UX team decision). Every page not approved for production is marked after its name in the breadcrumbs: `(alpha)` for internal access only, `(beta)` for customer access for testing. The mark is removed only when the page is approved.
