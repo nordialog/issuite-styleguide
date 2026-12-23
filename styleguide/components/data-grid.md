@@ -7,7 +7,7 @@ Applies to `DataGridPremium` from `@mui/x-data-grid-premium`: IS Suite has an MU
 | ID | Rule | Status |
 |---|---|---|
 | DG-01 | `density="compact"`. There is no density button in the toolbar: all tables use compact. | Adopted |
-| DG-02 | Columns have a fixed `width` that fits the content. Not `flex` on every column. One long text column may have `flex: 1` with a `minWidth`. | Adopted |
+| DG-02 | **Readability first: columns sit together at the left.** Every column has a fixed `width` that fits its content, and spare space on a wide screen stays empty to the right of the last column. Never stretch a column just to fill the table: a wide gap makes it hard to follow a row. Exception, use judgement: one column whose text really is long (description, comment, reason) may have `flex: 1`, with a `minWidth` and a `maxWidth` close to the longest normal text. | Adopted |
 | DG-03 | The table fills the window height down to the bottom (at least 320px) and the page itself does not scroll. Use the shared `useFillHeight` hook. | Adopted |
 | DG-04 | The footer depends on data volume and query cost, decided by the developer per table. **Small or cheap data:** show all rows, no pagination; the footer shows only the count on the right: "78 users", with a filter "2 of 78 users" (`CountFooter`). **Large data** (thousands or millions of hits) **or expensive queries:** MUI pagination with "Rows per page", server-side (`paginationMode="server"`, `rowCount`). Rule of thumb in mockups: under 100 rows, show all; over 100, paginate. | Adopted |
 | DG-05 | Use the built-in column menu (⋮ in the column header) and filter panel. No custom filter fields above the table. Search is the toolbar's quick filter (DG-15). | Adopted |
@@ -163,6 +163,16 @@ function GridToolbar({ view, onView, onAdd, onRefresh }) {
 ```
 
 ```jsx
+// Right (DG-02): fixed widths, spare space ends up to the right of the last column
+{ field: 'address', headerName: 'Address', width: 230 }
+// Right: the text really is long, so it may grow, but only as far as it needs
+{ field: 'description', headerName: 'Description', flex: 1, minWidth: 260, maxWidth: 560 }
+
+// Wrong: a short text takes all spare space, and the next column ends up far away
+{ field: 'address', headerName: 'Address', flex: 1, minWidth: 220 }
+```
+
+```jsx
 // Fill height (DG-03, DG-20): one shared hook, the page only passes the box around the grid
 function spaceBelow(el) { // margin, padding and borders of the parents + siblings below, up to <body>
   const px = (v) => parseFloat(v) || 0;
@@ -247,7 +257,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 - [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
 - [ ] Each variant loads once with skeleton rows, is kept when switching, and Refresh reloads it (DG-19)
 - [ ] No search field, primary button or redundant title above the table
-- [ ] No `flex: 1` on more than one column
+- [ ] Columns sit together at the left on a wide screen; `flex` only on one long text column, with a `maxWidth` (DG-02)
 - [ ] `noRowsLabel` and `noResultsOverlayLabel` are set and specific
 - [ ] Empty cells show `–`
 - [ ] Full-page table uses the shared `useFillHeight`; reload with a deep link and a late top menu leaves no empty space and no page scrollbar (DG-03, DG-20)

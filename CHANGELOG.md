@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.85 · 2026-12-23
+
+- Data grid: DG-02 is stricter (Adopted, GUI/UX team decision). Readability first: columns sit together at the left with fixed widths, and spare space on a wide screen stays empty to the right of the last column. Only one column with really long text may grow, and only up to a `maxWidth`.
+
 ## 1.84 · 2026-12-23
 
 - Top menu: new TOP-11 (Adopted, GUI/UX team decision). Favorites: a star next to Notifications, filled when the current page is a favorite, opens the list where the page is added or removed. TOP-01 includes the star, and TOP-06 the "Use favorites" switch in Settings.
