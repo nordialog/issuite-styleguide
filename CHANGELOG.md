@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.86 · 2026-12-24
+
+- Data grid: new DG-33 (Adopted, GUI/UX team decision). With two segmented quick filters in a toolbar, the one that decides whose data comes first (Mine / All), then status. Counts in the second follow the first.
+
 ## 1.85 · 2026-12-23
 
 - Data grid: DG-02 is stricter (Adopted, GUI/UX team decision). Readability first: columns sit together at the left with fixed widths, and spare space on a wide screen stays empty to the right of the last column. Only one column with really long text may grow, and only up to a `maxWidth`.
