@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.87 · 2026-12-24 · content 40606df5ef1e
+Version: 1.86 · 2026-12-24 · content 40606df5ef1e
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
