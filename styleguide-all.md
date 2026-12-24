@@ -1,6 +1,6 @@
 # IS Suite style guide, all in one file
 
-Version: 1.85 · 2026-12-23 · content 14b54a680d5a
+Version: 1.86 · 2026-12-24 · content 40606df5ef1e
 
 Newest version: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 Changes: https://github.com/nordialog/issuite-styleguide/blob/main/CHANGELOG.md
@@ -1219,6 +1219,7 @@ Applies to `DataGridPremium` from `@mui/x-data-grid-premium`: IS Suite has an MU
 | DG-16 | Search is the toolbar's quick filter: a search icon that expands into a field (`QuickFilter`). No search field and no primary button above or outside the table. The add action in the toolbar is a text button, not `contained` (exception to BTN-01 for list pages). | Adopted |
 | DG-17 | Important tables (work lists, large data sets) let the user save their own layout: which columns are shown, their order and width. The toolbar's ⋮ (last, at the far right) has **Save layout** and **Reset layout**, in that order. In these tables the user can move columns by drag and drop in the header (column reordering on, never `disableColumnReorder`), so they can choose the order they save, e.g. ID before name. This needs DataGridPro/Premium; the free `DataGrid` cannot reorder columns. Reset goes back to the table's default layout. Small tables and tables in drawers have no saved layout. As in production. | Adopted |
 | DG-18 | **Variants of the same list are a segmented quick filter, not tabs.** When the choices show the same kind of rows from the same source (Ongoing / FASIT, My cases / All), put them as a `ToggleButtonGroup size="small" exclusive` at the left of the toolbar (DG-15), styled as segments: a thin frame around the group, normal case text, the selected segment raised (`segmentedSx` below). Size small: text `body2`, the same size as the cells, and the group about as high as the toolbar icon buttons (32px). Columns and the toolbar action may change with the choice. The choice is kept in the URL. Counts in the segments only when they are small and cheap to get; the footer already shows the count. Tabs are for different content (TAB-09). As in production (Case Management). | Adopted |
+| DG-33 | **Two segmented quick filters: whose first, then status.** The first decides whose data or which data the list covers (Mine / All). The second divides that selection (Needs a look / Monitored / Ended). Read from left to right, it is a sentence: "Mine that need a look". Counts in the second follow the first: Mine shows 3, All shows 4. | Adopted |
 | DG-19 | **Each variant loads once.** With a segmented quick filter (DG-18), each variant fetches its data the first time it is shown, with skeleton rows while it loads (DG-10), and is then kept in memory for the page visit. Switching back is instant, with no new fetch and no skeleton, and the variant keeps its own search, filter, sorting and page. Refresh (the toolbar's first icon, DG-15) loads the current variant again. This matters for slow sources (external systems). | Adopted |
 | DG-20 | **Fill the height again whenever the layout above or below changes.** Measuring once on mount (or only on window resize) is not enough: the top menu, breadcrumbs, tabs, web fonts and lazy components load after the page, so a reload with a deep link measures too early and leaves empty space below the table. Measure again when anything on the page changes size (a `ResizeObserver` on `document.body` and on the table's box), on `resize`, on `load` and when `document.fonts.ready` resolves. Subtract what really lies below the table (card frame, padding, footer links) from the layout, so the page never gets a scrollbar, and keep at least the gap token below. Hide the measuring in one shared hook (`useFillHeight`); pages do not write their own. | Adopted |
 | DG-21 | When the footer shows when the data was loaded, it follows CRD-26: Refresh icon button with tooltip at the left, then "Updated DD.MM.YYYY HH:mm" (`body2`, `text.secondary`); the count or pagination stays on the right (DG-04). | Adopted |
@@ -1241,6 +1242,12 @@ const segmentedSx = {
   '& .MuiToggleButtonGroup-grouped': { border: 0, borderRadius: 1.5, textTransform: 'none', typography: 'body2', px: 1.25, py: 0.25, color: 'text.secondary' },
   '& .MuiToggleButtonGroup-grouped.Mui-selected': { bgcolor: 'action.selected', color: 'text.primary', boxShadow: 1 },
 };
+
+// Two quick filters (DG-33), example from a monitoring list
+// Right: whose first, then status. The counts are for Mine
+//   [ Mine | All ]  [ Needs a look 3 | Monitored 5 | Ended ]
+// Wrong: status first, so it is unclear whose points the counts cover
+//   [ Needs a look 3 | Monitored 5 | Ended ]  [ Mine | All ]
 
 // Right: toolbar inside the card (DG-15, DG-16, DG-17)
 import {
@@ -1450,6 +1457,7 @@ useEffect(() => setHeight(window.innerHeight - ref.current.getBoundingClientRect
 - [ ] Filter panel allows several filters (Add filter, Remove all, And/Or), not turned off per table (DG-24)
 - [ ] Export is the Export icon in the toolbar with Download as CSV / Download as Excel, not an item in ⋮ (DG-25)
 - [ ] Variants of the same list are a segmented quick filter in the toolbar, not tabs (DG-18)
+- [ ] Two quick filters: whose data first, then status, and the counts follow the first (DG-33)
 - [ ] Each variant loads once with skeleton rows, is kept when switching, and Refresh reloads it (DG-19)
 - [ ] No search field, primary button or redundant title above the table
 - [ ] Columns sit together at the left on a wide screen; `flex` only on one long text column, with a `maxWidth` (DG-02)
