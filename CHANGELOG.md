@@ -4,6 +4,10 @@ Versions of [`styleguide-all.md`](styleguide-all.md). The version goes up by one
 
 Newest file: https://raw.githubusercontent.com/nordialog/issuite-styleguide/main/styleguide-all.md
 
+## 1.87 · 2026-12-25
+
+- Buttons: BTN-16 extended (GUI/UX team decision). A create action ("New …") in a card header gets a plus (`startIcon={<Add />}`), the same icon as in the DataGrid toolbar, so it stands apart from the card's other actions. Actions that do not create anything (Edit, Ledger, Show more, View all) stay without an icon.
+
 ## 1.86 · 2026-12-24
 
 - Data grid: new DG-33 (Adopted, GUI/UX team decision). With two segmented quick filters in a toolbar, the one that decides whose data comes first (Mine / All), then status. Counts in the second follow the first.
